@@ -365,8 +365,8 @@ html.galon,html.galon body{overflow:hidden}
 .qzbtn{display:inline-flex;align-items:center;justify-content:center;min-width:190px;margin-top:22px;border:0;border-radius:40px;padding:15px 30px;background:var(--ink);color:#fff;font:500 16px/1 var(--sans);letter-spacing:.04em;cursor:pointer}
 .qzbtn:disabled{opacity:.3;cursor:default}
 .qzbar{height:4px;border-radius:4px;background:var(--soft);overflow:hidden;margin:0 0 16px}.qzbar i{display:block;height:100%;background:var(--hy);transition:width .4s ease}
-.qzq{font:400 clamp(20px,4.2vw,24px)/1.4 var(--serif);margin:0 0 18px;color:var(--ink)}
-.qzo{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;margin:0 0 10px;border:1.5px solid var(--line);border-radius:16px;padding:15px 16px;background:#fff;text-align:left;font:400 17px/1.35 var(--sans);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.qzq{font:400 clamp(23px,5.4vw,28px)/1.4 var(--serif);margin:0 0 18px;color:var(--ink)}
+.qzo{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;margin:0 0 10px;border:1.5px solid var(--line);border-radius:16px;padding:18px 18px;background:#fff;text-align:left;font:500 19px/1.35 var(--sans);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
 .qzo b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #cfcac2;font:600 14px/1 var(--sans);color:var(--mute)}
 .qzo:hover{border-color:#cfcac2}
 .qzo.on{border-color:var(--ink);background:var(--soft)}.qzo.on b{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -374,9 +374,13 @@ html.galon,html.galon body{overflow:hidden}
 .qznav .qzbtn{margin-top:8px;min-width:150px;margin-left:auto}
 .qzback{border:0;background:none;padding:12px 6px;font:400 15px/1 var(--sans);color:var(--mute);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .qzback[hidden]{display:inline-block;visibility:hidden}
-.qzbig{font:400 64px/1 var(--serif);margin:6px 0 10px;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
-.qzbig small{font-size:28px;color:var(--mute)}
-@media (max-width:760px){.qzc{padding:34px 18px 22px;border-radius:18px}.qzpins span{width:52px;height:62px}.qzkp{grid-template-columns:repeat(3,74px)}.qzo{font-size:16px;padding:14px}.qzbtn{min-width:150px}}
+.qzbig{font:400 84px/1 var(--serif);margin:6px 0 10px;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.qzbig small{font-size:36px;color:var(--mute)}
+.qzunit{font:400 17px/1.4 var(--sans);color:var(--mute);margin:-2px 0 18px}
+.qzres .qzh{font-size:clamp(26px,5.6vw,32px)}.qzres .qzp{font-size:17px;color:var(--ink)}
+.qzres.all .qzbig{color:var(--hy)}
+.qzres .qzbtn{margin:10px 6px 0}.qzres .qzbtn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
+@media (max-width:760px){.qzc{padding:34px 18px 22px;border-radius:18px}.qzpins span{width:52px;height:62px}.qzkp{grid-template-columns:repeat(3,74px)}.qzo{font-size:18px;padding:16px 14px}.qzbtn{min-width:150px}}
 .tl{list-style:none;margin:0;padding:0;max-width:600px;margin-inline:auto}
 .tl li{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
 .tl time{font:400 26px/1 var(--serif);font-variant-numeric:tabular-nums}
@@ -1239,7 +1243,7 @@ body{font:400 15.5px/1.75 var(--sans)}
           <li class="tli"><span class="tli-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20.5V4.5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v16"/><path d="M4 20.5h16"/><circle cx="14.6" cy="12.5" r=".9" fill="currentColor"/></svg></span><span class="tli-nd"><i></i><b></b></span><span class="tli-tx"><time>17:30</time><span data-t="lt.1h"></span></span></li>
           <li class="tli"><span class="tli-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg></span><span class="tli-nd"><i></i><b></b></span><span class="tli-tx"><time>18:30</time><span data-t="lt.2h"></span></span></li>
           <li class="tli"><span class="tli-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M9 3v6"/><path d="M16.5 21V3c-2 1.5-3 4-3 7v3h3"/></svg></span><span class="tli-nd"><i></i><b></b></span><span class="tli-tx"><time>19:00</time><span data-t="lt.3h"></span></span></li>
-          <li class="tli"><span class="tli-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="4" rx="1"/><path d="M5 13v7.5h14V13M12 9v11.5"/><path d="M12 9c-1.5-3.6-5.5-4.2-5.5-1.8C6.5 9 12 9 12 9zM12 9c1.5-3.6 5.5-4.2 5.5-1.8C17.5 9 12 9 12 9z"/></svg></span><span class="tli-nd"><i></i><b></b></span><span class="tli-tx"><time>20:00</time><span data-t="lt.qh">???</span><button type="button" class="qzopen" id="qzopen" data-t="qz.open" data-ta="qz.opena" aria-label="Bất ngờ lúc 20:00">???</button></span></li>
+          <li class="tli"><span class="tli-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="4" rx="1"/><path d="M5 13v7.5h14V13M12 9v11.5"/><path d="M12 9c-1.5-3.6-5.5-4.2-5.5-1.8C6.5 9 12 9 12 9zM12 9c1.5-3.6 5.5-4.2 5.5-1.8C17.5 9 12 9 12 9z"/></svg></span><span class="tli-nd"><i></i><b></b></span><span class="tli-tx"><time>20:00</time><button type="button" class="qzopen" id="qzopen" data-t="qz.open" data-ta="qz.opena" aria-label="Trò chơi bất ngờ">???</button></span></li>
           <li class="tli"><span class="tli-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14c0 4-2.6 7-6.5 7-2.5 0-4.2-1.3-5.4-3.4L3.6 15a1.5 1.5 0 0 1 2.5-1.6L8 15.5"/></svg></span><span class="tli-nd"><i></i><b></b></span><span class="tli-tx"><time>21:00</time><span data-t="lt.4h"></span></span></li>
         </ol>
         <p class="tree-note" data-t="lt.note">Đón khách từ 17:30. Lễ cưới bắt đầu lúc 18:30, sau đó là tiệc tối.</p>
@@ -1531,34 +1535,26 @@ var T={
 "lt.2h":["Làm lễ","Ceremony","Cérémonie"],
 "lt.3h":["Khai tiệc","Dinner","Dîner"],
 "lt.4h":["Kết thúc","Farewell","Au revoir"],
-"lt.qh":["???","???","???"],
 "qz.open":["???","???","???"],
-"qz.opena":["Bất ngờ lúc 20:00","A surprise at 8 PM","Une surprise à 20 h"],
-"qz.k":["Đố vui có thưởng","Quiz with prizes","Quiz avec cadeaux"],
+"qz.opena":["Trò chơi bất ngờ","A surprise game","Un jeu surprise"],
+"qz.k":["Đố vui có quà","Quiz with gifts","Quiz avec cadeaux"],
 "qz.close":["Đóng","Close","Fermer"],
 "qz.codeh":["Nhập mã để bắt đầu","Enter the Code to Start","Saisissez le code pour commencer"],
-"qz.codep":["Mã 4 số đang hiện trên màn hình ở sân tiệc.","The 4-digit code is on the screen at the party.","Le code à 4 chiffres s’affiche sur l’écran de la réception."],
+"qz.codep":["Mã 4 số có ở khu ảnh cưới trên sân tiệc.","The 4-digit code is at the photo gallery on the lawn.","Le code à 4 chiffres se trouve à la galerie photo, sur la pelouse."],
 "qz.del":["Xóa số","Delete","Effacer"],
 "qz.typed":["Đã nhập {n} / 4 số","{n} of 4 digits entered","{n} chiffres saisis sur 4"],
-"qz.codebad":["Mã chưa đúng, bạn nhìn lại màn hình nhé.","That’s not the code. Please check the screen again.","Ce n’est pas le bon code, regardez à nouveau l’écran."],
-"qz.nameh":["Bạn tên gì nè?","What’s Your Name?","Comment vous appelez-vous ?"],
-"qz.namep":["Để tụi mình biết ai thắng mà trao quà. Có 10 câu, không tính giờ, cứ thong thả nhé!","So we know who gets the prize. 10 questions, no timer, so take your time!","Pour savoir à qui remettre le cadeau. 10 questions, sans chrono : prenez votre temps !"],
-"qz.nameph":["Họ và tên","Your name","Votre nom"],
-"qz.start":["Bắt đầu","Start","Commencer"],
+"qz.codebad":["Mã chưa đúng, bạn xem lại nhé.","That’s not the code. Please check again.","Ce n’est pas le bon code, vérifiez à nouveau."],
 "qz.of":["Câu {n} / {t}","Question {n} of {t}","Question {n} sur {t}"],
 "qz.prev":["Câu trước","Back","Précédente"],
 "qz.next":["Câu tiếp","Next","Suivante"],
-"qz.bonusk":["Câu phụ","Bonus question","Question bonus"],
-"qz.bonusq":["Theo bạn, tối nay có bao nhiêu khách tới dự?","How many guests do you think are here tonight?","Selon vous, combien d’invités sont présents ce soir ?"],
-"qz.bonusp":["Chỉ dùng khi có người bằng điểm: ai đoán gần nhất sẽ thắng.","Only used for ties: the closest guess wins.","Seulement en cas d’égalité : l’estimation la plus proche l’emporte."],
-"qz.bonusph":["Số khách","Number of guests","Nombre d’invités"],
-"qz.send":["Nộp bài","Submit","Envoyer"],
-"qz.sending":["Đang gửi…","Sending…","Envoi…"],
-"qz.err":["Chưa gửi được, bạn bấm thử lại nhé.","Couldn’t send. Please try again.","L’envoi a échoué, veuillez réessayer."],
-"qz.closed":["Trò chơi đã khép lại. Cảm ơn bạn nhiều!","The quiz is now closed. Thank you!","Le quiz est terminé. Merci beaucoup !"],
+"qz.see":["Xem kết quả","See My Score","Voir le résultat"],
+"qz.score":["Bạn đúng","You got","Vous avez trouvé"],
+"qz.unit":["câu","right","bonnes réponses"],
+"qz.allh":["Tuyệt vời, đúng hết!","Amazing, All Correct!","Bravo, sans faute !"],
+"qz.allp":["Đưa màn hình này cho nhân viên ở khu ảnh cưới để nhận quà nhé (dành cho 20 người đầu tiên).","Show this screen to our staff at the photo gallery to get your gift (for the first 20 guests).","Montrez cet écran à notre équipe près de la galerie photo pour recevoir votre cadeau (pour les 20 premiers invités)."],
 "qz.doneh":["Cảm ơn bạn đã chơi!","Thanks for Playing!","Merci d’avoir joué !"],
-"qz.score":["Bạn trả lời đúng","You got","Bonnes réponses"],
-"qz.donep":["Người thắng sẽ được công bố trên sân khấu. Chúc bạn may mắn!","The winner will be announced on stage. Good luck!","Le gagnant sera annoncé sur scène. Bonne chance !"],
+"qz.morep":["Ngắm lại các bức ảnh quanh đây rồi chơi lại nhé!","Take another look at the photos around you and try again!","Regardez encore les photos autour de vous et réessayez !"],
+"qz.again":["Chơi lại","Play Again","Rejouer"],
 
 "lt.note":["Đón khách từ 17:30. Lễ cưới bắt đầu lúc 18:30, sau đó là tiệc tối.","Doors open at 5:30 PM. The ceremony begins at 6:30 PM, followed by dinner.","Accueil des invités dès 17 h 30. La cérémonie commence à 18 h 30, suivie du dîner."],
 "td.cap":["Đang hoàn thiện cùng khách sạn","Being finalised with the hotel","En cours de finalisation avec l’hôtel"],
@@ -1885,7 +1881,7 @@ function b53render(key){
 }
 /* Strip albums (Bottega53 style). Desktop: the grid is made as tall as the track is wide and the track is pinned, so normal page scrolling (wheel, keys, auto-scroll) slides it sideways.
    Phone: plain full-screen slides with scroll-snap. The number bottom-left rolls to the photo nearest the centre. Set wed:true to use it for the Tiệc cưới album too. */
-var B53STRIP={family:true},B53K=1.5/* sideways px per scrolled px */,b53S={g:null,x:0,tx:0,raf:0,i:-1,lay:0};
+var B53STRIP={family:true,wed:true},B53K=1.5/* sideways px per scrolled px */,b53S={g:null,x:0,tx:0,raf:0,i:-1,lay:0};
 function b53lay(){var g=null;$$(".b53grid.strip").forEach(function(e){if(e.offsetParent)g=e});b53S.g=g;
   var m=matchMedia("(max-width:760px)").matches,top=$("#wtabs").offsetHeight;
   document.documentElement.classList.toggle("b53snap",!!g&&m);document.documentElement.classList.toggle("b53end",!!g);if(!g)return;
@@ -1948,85 +1944,55 @@ function stab(k){if(k==="hoidap")k="chitiet";
   sizeStrips();onScroll();
 }
 
-/* ---------- 20:00 quiz: code shown on the screen at the party → name → 15 questions (no timer) → bonus guess → score.
-   The answer key lives only in the Apps Script (tools/guest-upload/Code.gs), which scores and stores each entry in the Sheet. ---------- */
-var QUIZ_API=/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?"quizapi":GUEST_API;   /* local preview: a fake scorer */
+/* ---------- the "???" game (Lịch trình › 20:00), played in front of the photo gallery on the lawn: code → 6 questions (easy → hard, no timer)
+   → "You got 5/6". Scored right here on the phone, nothing is sent anywhere. Staff hand a gift to the first 20 guests who show 6/6. ---------- */
 var QZ=[
- {q:["Huy và Trang biết tới nhau lần đầu ở đâu?","Where did Huy and Trang first get to know each other?","Où Huy et Trang se sont-ils connus pour la première fois ?"],
-  o:[["Trường Trần Đại Nghĩa","Trần Đại Nghĩa High School","Lycée Trần Đại Nghĩa"],["Trường Lê Hồng Phong","Lê Hồng Phong High School","Lycée Lê Hồng Phong"],["Trường Nguyễn Thị Minh Khai","Nguyễn Thị Minh Khai High School","Lycée Nguyễn Thị Minh Khai"],["Trường Gia Định","Gia Định High School","Lycée Gia Định"]]},
- {q:["Hồi cấp 3, Trang làm Huy “say nắng” nhờ chơi giỏi môn gì?","Back in high school, which sport was Trang so good at that Huy fell for her?","Au lycée, dans quel sport Trang brillait-elle au point de faire craquer Huy ?"],
-  o:[["Cầu lông","Badminton","Badminton"],["Bơi lội","Swimming","Natation"],["Bóng chuyền","Volleyball","Volley-ball"],["Bóng rổ","Basketball","Basket-ball"]]},
- {q:["Trang sang Canada năm nào?","In what year did Trang move to Canada?","En quelle année Trang est-elle partie au Canada ?"],
-  o:[["2009","2009","2009"],["2010","2010","2010"],["2011","2011","2011"],["2013","2013","2013"]]},
- {q:["Từ 2018 đến 2020, Huy sống ở đâu?","Where did Huy live from 2018 to 2020?","Où Huy a-t-il vécu de 2018 à 2020 ?"],
-  o:[["Tokyo, Nhật Bản","Tokyo, Japan","Tokyo, Japon"],["Seoul, Hàn Quốc","Seoul, South Korea","Séoul, Corée du Sud"],["Singapore","Singapore","Singapour"],["Sydney, Úc","Sydney, Australia","Sydney, Australie"]]},
- {q:["Huy và Trang gặp lại nhau ở Sài Gòn khi nào?","When did Huy and Trang meet again in Saigon?","Quand Huy et Trang se sont-ils retrouvés à Saïgon ?"],
-  o:[["Tết 2019","Lunar New Year 2019","Au Têt 2019"],["Giáng sinh 2020","Christmas 2020","À Noël 2020"],["Hè 2022","Summer 2022","À l’été 2022"],["Hè 2023","Summer 2023","À l’été 2023"]]},
- {q:["Bé mèo Bébé có tính tình như thế nào?","What is Bébé the cat like?","Quel est le caractère de la chatte Bébé ?"],
-  o:[["Cực kỳ tình cảm, mê thịt kho","Super cuddly and crazy about braised pork","Très câline et folle de porc caramélisé"],["Hiếu động, chạy nhảy suốt ngày","Hyperactive, running around all day","Turbulente, elle court toute la journée"],["Ồn ào, hay kêu meo meo đòi ăn","Noisy, always meowing for food","Bruyante, elle miaule sans cesse pour manger"],["Độc lập nhưng rất nhút nhát","Independent yet very shy","Indépendante mais très timide"]]},
- {q:["Huy sang Canada khi nào?","When did Huy move to Canada?","Quand Huy est-il parti au Canada ?"],
-  o:[["Tháng 1/2023","January 2023","En janvier 2023"],["Tháng 8/2023","August 2023","En août 2023"],["Tháng 8/2022","August 2022","En août 2022"],["Tháng 12/2024","December 2024","En décembre 2024"]]},
- {q:["Huy và Trang ký giấy đăng ký kết hôn ở đâu?","Where did Huy and Trang sign their marriage certificate?","Où Huy et Trang ont-ils signé leur acte de mariage ?"],
-  o:[["Tòa án Montréal (Palais de justice de Montréal)","Montreal Courthouse (Palais de justice de Montréal)","Palais de justice de Montréal"],["Một nhà thờ ở Seoul","A church in Seoul","Une église à Séoul"],["Một bãi biển ở Philippines","A beach in the Philippines","Une plage aux Philippines"],["Las Vegas","Las Vegas","Las Vegas"]]},
- {q:["Hai “nhân vật” mèo trong nhà Huy và Trang tên là gì?","What are the names of Huy and Trang’s two cats?","Comment s’appellent les deux chats de Huy et Trang ?"],
-  o:[["Mochi & Bơ","Mochi & Bơ","Mochi & Bơ"],["Danou & Bébé","Danou & Bébé","Danou & Bébé"],["Mimi & Miu","Mimi & Miu","Mimi & Miu"],["Kem & Bông","Kem & Bông","Kem & Bông"]]},
- {q:["Món khoái khẩu nhất của bé mèo Danou là gì?","What is Danou the cat’s very favorite food?","Quel est le plat préféré entre tous du chat Danou ?"],
-  o:[["Cá hấp","Steamed fish","Poisson vapeur"],["Pate","Pâté","Pâté"],["Thịt kho","Braised pork","Porc caramélisé"],["Sữa","Milk","Lait"]]}
+ {q:["Huy và Trang gặp nhau lần đầu ở trường nào?","At which school did Huy and Trang first meet?","Dans quel lycée Huy et Trang se sont-ils rencontrés ?"],
+  o:[["Trường Trần Đại Nghĩa","Trần Đại Nghĩa High School","Lycée Trần Đại Nghĩa"],["Trường Lê Hồng Phong","Lê Hồng Phong High School","Lycée Lê Hồng Phong"],["Trường Gia Định","Gia Định High School","Lycée Gia Định"]],k:1},
+ {q:["Tiệc cưới của Huy và Trang là ngày nào?","On what date is Huy and Trang’s wedding party?","À quelle date a lieu la fête de mariage de Huy et Trang ?"],
+  o:[["26.07.2025","26.07.2025","26.07.2025"],["14.02.2026","14.02.2026","14.02.2026"],["29.12.2026","29.12.2026","29.12.2026"]],k:2},
+ {q:["Hai bạn gặp lại nhau ở Sài Gòn vào năm nào?","In what year did they meet again in Saigon?","En quelle année se sont-ils retrouvés à Saïgon ?"],
+  o:[["2022","2022","2022"],["2018","2018","2018"],["2024","2024","2024"]],k:0},
+ {q:["Trang sang Canada sống ở thành phố nào?","Which Canadian city did Trang move to?","Dans quelle ville du Canada Trang s’est-elle installée ?"],
+  o:[["Toronto","Toronto","Toronto"],["Montréal","Montreal","Montréal"],["Vancouver","Vancouver","Vancouver"]],k:1},
+ {q:["Hai bé mèo nhà Huy và Trang tên là gì?","What are the names of Huy and Trang’s two cats?","Comment s’appellent les deux chats de Huy et Trang ?"],
+  o:[["Mimi & Miu","Mimi & Miu","Mimi & Miu"],["Kem & Bông","Kem & Bông","Kem & Bông"],["Danou & Bébé","Danou & Bébé","Danou & Bébé"]],k:2},
+ {q:["Từ năm 2018 đến 2020, Huy sống ở thành phố nào?","Which city did Huy live in from 2018 to 2020?","Dans quelle ville Huy a-t-il vécu de 2018 à 2020 ?"],
+  o:[["Seoul","Seoul","Séoul"],["Tokyo","Tokyo","Tokyo"],["Singapore","Singapore","Singapour"]],k:0}
 ];
 var QZ_H=830512,QZ_N=QZ.length,qzEl=$("#qz"),qzB=$("#qzb");
-var qz={st:"code",i:0,a:[],name:"",guess:"",code:"",res:null};
-try{var qsv=JSON.parse(localStorage.getItem("qhtt-quiz")||"null");if(qsv&&qsv.a)for(var qk in qsv)qz[qk]=qsv[qk]}catch(e){}
-var qzDev="";try{qzDev=localStorage.getItem("qhtt-dev")||"";if(!qzDev){qzDev=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem("qhtt-dev",qzDev)}}catch(e){qzDev=Math.random().toString(36).slice(2)}
-function qzSave(){try{localStorage.setItem("qhtt-quiz",JSON.stringify(qz))}catch(e){}}
+var qz={st:"code",i:0,a:[],code:""};
+try{var qsv=JSON.parse(localStorage.getItem("qhtt-quiz6")||"null");if(qsv&&qsv.a)for(var qk in qsv)qz[qk]=qsv[qk]}catch(e){}
+function qzSave(){try{localStorage.setItem("qhtt-quiz6",JSON.stringify(qz))}catch(e){}}
 function qzHash(s){var h=7;for(var i=0;i<s.length;i++)h=(h*131+s.charCodeAt(i))%1000003;return h}
 function qzEsc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function qzT(k,v){var s=tr(k);for(var x in v)s=s.replace("{"+x+"}",v[x]);return s}
-function qzQ(i){var it=QZ[i],L=LI[lang];
-  return{q:it.q[L],o:it.o.map(function(o){return o[L]})}}
-function qzRender(focus){var h="",st=qz.st;
+function qzScore(){var n=0;QZ.forEach(function(it,i){if(qz.a[i]===it.k)n++});return n}
+function qzRender(focus){var h="",st=qz.st,L=LI[lang];
   if(st==="code"){
     h='<p class="qzk">'+tr("qz.k")+'</p><h2 class="qzh" id="qzh">'+tr("qz.codeh")+'</h2><p class="qzp">'+tr("qz.codep")+'</p>'+
       '<div class="qzpins" id="qzpins" role="img" aria-label="'+qzEsc(qzT("qz.typed",{n:0}))+'"><span class="cur"></span><span></span><span></span><span></span></div><p class="qzerr" id="qzerr" aria-live="polite"></p>'+
       '<div class="qzkp" id="qzkp">'+[1,2,3,4,5,6,7,8,9].map(function(d){return '<button type="button" data-d="'+d+'">'+d+'</button>'}).join("")+
       '<i></i><button type="button" data-d="0">0</button><button type="button" class="del" data-d="x" aria-label="'+qzEsc(tr("qz.del"))+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/></svg></button></div>';
-  }else if(st==="name"){
-    h='<p class="qzk">'+tr("qz.k")+'</p><h2 class="qzh" id="qzh">'+tr("qz.nameh")+'</h2><p class="qzp">'+tr("qz.namep")+'</p>'+
-      '<input class="qzin" id="qzname" maxlength="60" autocomplete="name" placeholder="'+qzEsc(tr("qz.nameph"))+'" value="'+qzEsc(qz.name)+'">'+
-      '<button type="button" class="qzbtn" id="qzgo"'+(qz.name.trim()?'':' disabled')+'>'+tr("qz.start")+'</button>';
-  }else if(st==="q"){var Q=qzQ(qz.i),sel=qz.a[qz.i];
-    h='<div class="qzbar"><i style="width:'+((qz.i+1)/(QZ_N+1)*100)+'%"></i></div><p class="qzk">'+qzT("qz.of",{n:qz.i+1,t:QZ_N})+'</p><h2 class="qzq" id="qzh">'+qzEsc(Q.q)+'</h2>'+
-      Q.o.map(function(o,j){return '<button type="button" class="qzo'+(sel===j?' on':'')+'" data-j="'+j+'" aria-pressed="'+(sel===j)+'"><b>'+"ABCD"[j]+'</b><span>'+qzEsc(o)+'</span></button>'}).join("")+
-      '<div class="qznav"><button type="button" class="qzback" id="qzprev"'+(qz.i?'':' hidden')+'>‹ '+tr("qz.prev")+'</button><button type="button" class="qzbtn" id="qznext"'+(sel===undefined||sel===null?' disabled':'')+'>'+tr("qz.next")+' ›</button></div>';
-  }else if(st==="bonus"){
-    h='<div class="qzbar"><i style="width:100%"></i></div><p class="qzk">'+tr("qz.bonusk")+'</p><h2 class="qzq" id="qzh">'+tr("qz.bonusq")+'</h2><p class="qzp">'+tr("qz.bonusp")+'</p>'+
-      '<input class="qzin" id="qzguess" inputmode="numeric" maxlength="4" placeholder="'+qzEsc(tr("qz.bonusph"))+'" value="'+qzEsc(qz.guess)+'"><p class="qzerr" id="qzerr" aria-live="polite"></p>'+
-      '<div class="qznav"><button type="button" class="qzback" id="qzprev">‹ '+tr("qz.prev")+'</button><button type="button" class="qzbtn" id="qzsend"'+(qz.guess?'':' disabled')+'>'+tr("qz.send")+'</button></div>';
-  }else if(st==="done"){var r=qz.res||{};
-    h='<p class="qzk">'+tr("qz.k")+'</p><h2 class="qzh" id="qzh">'+tr("qz.doneh")+'</h2>'+
-      (r.closed?'<p class="qzp">'+tr("qz.closed")+'</p>':'<p class="qzp" style="margin-bottom:4px">'+tr("qz.score")+'</p><p class="qzbig">'+r.s+'<small> / '+r.t+'</small></p><p class="qzp">'+tr("qz.donep")+'</p>')+
-      '<button type="button" class="qzbtn" id="qzend">'+tr("qz.close")+'</button>';
+  }else if(st==="q"){var it=QZ[qz.i],sel=qz.a[qz.i],last=qz.i===QZ_N-1;
+    h='<div class="qzbar"><i style="width:'+((qz.i+1)/QZ_N*100)+'%"></i></div><p class="qzk">'+qzT("qz.of",{n:qz.i+1,t:QZ_N})+'</p><h2 class="qzq" id="qzh">'+qzEsc(it.q[L])+'</h2>'+
+      it.o.map(function(o,j){return '<button type="button" class="qzo'+(sel===j?' on':'')+'" data-j="'+j+'" aria-pressed="'+(sel===j)+'"><b>'+"ABC"[j]+'</b><span>'+qzEsc(o[L])+'</span></button>'}).join("")+
+      '<div class="qznav"><button type="button" class="qzback" id="qzprev"'+(qz.i?'':' hidden')+'>‹ '+tr("qz.prev")+'</button><button type="button" class="qzbtn" id="qznext"'+(sel===undefined||sel===null?' disabled':'')+'>'+tr(last?"qz.see":"qz.next")+(last?'':' ›')+'</button></div>';
+  }else if(st==="done"){var sc=qzScore(),all=sc===QZ_N;
+    h='<div class="qzres'+(all?' all':'')+'"><p class="qzk">'+tr("qz.k")+'</p><h2 class="qzh" id="qzh">'+tr(all?"qz.allh":"qz.doneh")+'</h2>'+
+      '<p class="qzp" style="margin-bottom:6px">'+tr("qz.score")+'</p><p class="qzbig">'+sc+'<small> / '+QZ_N+'</small></p><p class="qzunit">'+qzT("qz.unit",{t:QZ_N})+'</p>'+
+      '<p class="qzp">'+tr(all?"qz.allp":"qz.morep")+'</p>'+
+      '<button type="button" class="qzbtn" id="qzagain">'+tr("qz.again")+'</button><button type="button" class="qzbtn ghost" id="qzend">'+tr("qz.close")+'</button></div>';
   }
-  qzB.innerHTML=h;qzBind();
-  if(focus){var f=$("#qzname")||$("#qzguess");if(f&&matchMedia("(hover:hover)").matches)f.focus()}}
+  qzB.innerHTML=h;qzBind()}
 function qzGo(st,i){qz.st=st;if(i!==undefined)qz.i=i;qzSave();qzRender(true);$(".qzc").scrollTop=0}
 function qzBind(){
   qzBuf="";var kp=$("#qzkp");if(kp)kp.addEventListener("click",function(e){var b=e.target.closest("button");if(b)qzKey(b.dataset.d)});
-  var n=$("#qzname");if(n){n.addEventListener("input",function(){qz.name=n.value;$("#qzgo").disabled=!n.value.trim();qzSave()});
-    n.addEventListener("keydown",function(e){if(e.key==="Enter"&&n.value.trim())qzGo("q",0)})}
-  var g=$("#qzgo");if(g)g.onclick=function(){qzGo("q",0)};
   $$(".qzo",qzB).forEach(function(b){b.onclick=function(){qz.a[qz.i]=+b.dataset.j;qzSave();qzRender()}});
-  var nx=$("#qznext");if(nx)nx.onclick=function(){if(qz.i<QZ_N-1)qzGo("q",qz.i+1);else qzGo("bonus")};
-  var pv=$("#qzprev");if(pv)pv.onclick=function(){if(qz.st==="bonus")qzGo("q",QZ_N-1);else if(qz.i>0)qzGo("q",qz.i-1)};
-  var gs=$("#qzguess");if(gs)gs.addEventListener("input",function(){gs.value=gs.value.replace(/\D/g,"").slice(0,4);qz.guess=gs.value;$("#qzsend").disabled=!gs.value;qzSave()});
-  var sd=$("#qzsend");if(sd)sd.onclick=qzSend;
+  var nx=$("#qznext");if(nx)nx.onclick=function(){if(qz.i<QZ_N-1)qzGo("q",qz.i+1);else qzGo("done")};
+  var pv=$("#qzprev");if(pv)pv.onclick=function(){if(qz.i>0)qzGo("q",qz.i-1)};
+  var ag=$("#qzagain");if(ag)ag.onclick=function(){qz.a=[];qzGo("q",0)};       /* play again: answers cleared, the code is not asked again */
   var en=$("#qzend");if(en)en.onclick=qzClose}
-function qzSend(){var b=$("#qzsend"),e=$("#qzerr");b.disabled=true;b.textContent=tr("qz.sending");e.textContent="";
-  var body={action:"quiz",code:qz.code,dev:qzDev,name:qz.name.trim(),lang:lang,a:qz.a.slice(0,QZ_N),guess:qz.guess};
-  fetch(QUIZ_API,{method:"POST",body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(d){
-    if(d&&d.ok){qz.res={s:d.score,t:d.total};qzGo("done")}
-    else if(d&&d.err==="closed"){qz.res={closed:true};qzGo("done")}
-    else if(d&&d.err==="code"){qz.code="";qzGo("code")}
-    else throw 0}).catch(function(){e.textContent=tr("qz.err");b.disabled=false;b.textContent=tr("qz.send")})}
 /* the code: four boxes that each show a big dot once a digit is in; typed on the number pad (or a keyboard) */
 var qzBuf="",qzBusy=false;
 function qzPins(){var w=$("#qzpins");if(!w)return;$$("span",w).forEach(function(sp,i){sp.className=i<qzBuf.length?"on":i===qzBuf.length?"cur":""});
@@ -2035,7 +2001,7 @@ function qzKey(d){if(qz.st!=="code"||qzBusy)return;var w=$("#qzpins"),e=$("#qzer
   if(d==="x")qzBuf=qzBuf.slice(0,-1);else if(/^\d$/.test(d)&&qzBuf.length<4)qzBuf+=d;else return;
   e.textContent="";w.classList.remove("bad");qzPins();
   if(qzBuf.length===4){qzBusy=true;
-    if(qzHash(qzBuf)===QZ_H){qz.code=qzBuf;setTimeout(function(){qzBusy=false;qzGo("name")},250)}
+    if(qzHash(qzBuf)===QZ_H){qz.code=qzBuf;setTimeout(function(){qzBusy=false;qzGo("q",0)},250)}
     else{void w.offsetWidth;w.classList.add("bad");e.textContent=tr("qz.codebad");setTimeout(function(){qzBuf="";qzBusy=false;w.classList.remove("bad");qzPins()},700)}}}
 document.addEventListener("keydown",function(e){if(!qzEl.classList.contains("on")||qz.st!=="code")return;
   var d=/^\d$/.test(e.key)?e.key:e.key==="Backspace"?"x":null;if(!d)return;e.preventDefault();
@@ -2426,7 +2392,8 @@ var G=window.G=(function(){
     var STM={"journey_1":0,"journey_2":1,"journey_3":2,"journey_4-5":3,"journey_6":4,"journey_7":5,"journey_8":7},arts=$$("#tline .ti");
     (M["journey/story"]||[]).forEach(function(u){var k=u.split("/").pop().replace(/\.[^.]+$/,""),a=arts[STM[k]];if(STM[k]===undefined||!a)return;var f=a.querySelector(".ti-img");if(f)f.innerHTML='<img'+(k==="journey_4-5"?' class="tall"':'')+' src="'+u+'" alt="" loading="lazy" decoding="async">'});
     /* family ceremony + wedding albums */
-    Object.keys(ALBDIR).forEach(function(set){var dir=set==="wed"?"wedding":"family";Object.keys(ALBDIR[set]).forEach(function(c){var l=M[dir+"/"+ALBDIR[set][c]];if(l)ALBUMS[set][c]=l});b53render(set)});
+    var HIDE=/\/photo_2026-10-12_17-48-58\.[a-z]+$/i;   /* test photo in family/bride-groom: kept in the folder, not shown */
+    Object.keys(ALBDIR).forEach(function(set){var dir=set==="wed"?"wedding":"family";Object.keys(ALBDIR[set]).forEach(function(c){var l=M[dir+"/"+ALBDIR[set][c]];if(l)ALBUMS[set][c]=l.filter(function(u){return !HIDE.test(typeof u==="string"?u:u.src||"")})});b53render(set)});
     /* civil ceremony: editorial columns */
     var cv=(M["civil"]||[]).filter(function(u){return !/22-35-13\./.test(u)});
     if(cv.length&&typeof civSet==="function"){var key=function(u){return u.split("/").pop().replace(/\.[^.]+$/,"").replace(/^photo_2026-10-26_/,"")};
