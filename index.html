@@ -1537,7 +1537,6 @@ var T={
 "lt.4h":["Kết thúc","Farewell","Au revoir"],
 "qz.open":["???","???","???"],
 "qz.opena":["Trò chơi bất ngờ","A surprise game","Un jeu surprise"],
-"qz.k":["Đố vui có quà","Quiz with gifts","Quiz avec cadeaux"],
 "qz.close":["Đóng","Close","Fermer"],
 "qz.codeh":["Nhập mã để bắt đầu","Enter the Code to Start","Saisissez le code pour commencer"],
 "qz.codep":["Mã 4 số có ở khu ảnh cưới trên sân tiệc.","The 4-digit code is at the photo gallery on the lawn.","Le code à 4 chiffres se trouve à la galerie photo, sur la pelouse."],
@@ -1551,7 +1550,6 @@ var T={
 "qz.score":["Bạn đúng","You got","Vous avez trouvé"],
 "qz.unit":["câu","right","bonnes réponses"],
 "qz.allh":["Tuyệt vời, đúng hết!","Amazing, All Correct!","Bravo, sans faute !"],
-"qz.allp":["Đưa màn hình này cho nhân viên ở khu ảnh cưới để nhận quà nhé (dành cho 20 người đầu tiên).","Show this screen to our staff at the photo gallery to get your gift (for the first 20 guests).","Montrez cet écran à notre équipe près de la galerie photo pour recevoir votre cadeau (pour les 20 premiers invités)."],
 "qz.doneh":["Cảm ơn bạn đã chơi!","Thanks for Playing!","Merci d’avoir joué !"],
 "qz.morep":["Ngắm lại các bức ảnh quanh đây rồi chơi lại nhé!","Take another look at the photos around you and try again!","Regardez encore les photos autour de vous et réessayez !"],
 "qz.again":["Chơi lại","Play Again","Rejouer"],
@@ -1754,7 +1752,7 @@ var LB=(function(){
 /* ---------- music ---------- */
 /* the 38-minute album is split into 3 parts; each visit starts at a random moment, and entering Wedding jumps to another */
 var PARTS=[{u:"assets/music/part0.mp4",d:780},{u:"assets/music/part1.mp4",d:780},{u:"assets/music/part2.mp4",d:721}];
-var au=$("#music"),snd=$("#snd"),hasMusic=true,VOL=.36/* default volume (was .6) */,partI=0,fadeT=0;
+var au=$("#music"),snd=$("#snd"),hasMusic=true,VOL=.25/* default volume (was .6, then .36) */,partI=0,fadeT=0;
 function seekWhenReady(t){if(au.readyState>=1){try{au.currentTime=t}catch(e){}}else au.addEventListener("loadedmetadata",function h(){au.removeEventListener("loadedmetadata",h);try{au.currentTime=t}catch(e){}})}
 function pickRandom(){var tot=PARTS.reduce(function(s,p){return s+p.d},0),r=Math.random()*tot;for(var i=0;i<PARTS.length;i++){if(r<PARTS[i].d||i===PARTS.length-1){return [i,Math.max(0,Math.min(PARTS[i].d-90,r))]}r-=PARTS[i].d}}
 function loadAt(i,t){partI=i;if(au.getAttribute("src")!==PARTS[i].u){au.src=PARTS[i].u;au.load()}seekWhenReady(t)}
@@ -1949,8 +1947,8 @@ function stab(k){if(k==="hoidap")k="chitiet";
 var QZ=[
  {q:["Huy và Trang gặp nhau lần đầu ở trường nào?","At which school did Huy and Trang first meet?","Dans quel lycée Huy et Trang se sont-ils rencontrés ?"],
   o:[["Trường Trần Đại Nghĩa","Trần Đại Nghĩa High School","Lycée Trần Đại Nghĩa"],["Trường Lê Hồng Phong","Lê Hồng Phong High School","Lycée Lê Hồng Phong"],["Trường Gia Định","Gia Định High School","Lycée Gia Định"]],k:1},
- {q:["Tiệc cưới của Huy và Trang là ngày nào?","On what date is Huy and Trang’s wedding party?","À quelle date a lieu la fête de mariage de Huy et Trang ?"],
-  o:[["26.07.2025","26.07.2025","26.07.2025"],["14.02.2026","14.02.2026","14.02.2026"],["29.12.2026","29.12.2026","29.12.2026"]],k:2},
+ {q:["Huy và Trang đăng ký kết hôn ngày nào?","On what date did Huy and Trang sign their marriage certificate?","À quelle date Huy et Trang ont-ils signé leur acte de mariage ?"],
+  o:[["26.07.2025","26.07.2025","26.07.2025"],["14.02.2026","14.02.2026","14.02.2026"],["29.12.2026","29.12.2026","29.12.2026"]],k:0},
  {q:["Hai bạn gặp lại nhau ở Sài Gòn vào năm nào?","In what year did they meet again in Saigon?","En quelle année se sont-ils retrouvés à Saïgon ?"],
   o:[["2022","2022","2022"],["2018","2018","2018"],["2024","2024","2024"]],k:0},
  {q:["Trang sang Canada sống ở thành phố nào?","Which Canadian city did Trang move to?","Dans quelle ville du Canada Trang s’est-elle installée ?"],
@@ -1970,7 +1968,7 @@ function qzT(k,v){var s=tr(k);for(var x in v)s=s.replace("{"+x+"}",v[x]);return 
 function qzScore(){var n=0;QZ.forEach(function(it,i){if(qz.a[i]===it.k)n++});return n}
 function qzRender(focus){var h="",st=qz.st,L=LI[lang];
   if(st==="code"){
-    h='<p class="qzk">'+tr("qz.k")+'</p><h2 class="qzh" id="qzh">'+tr("qz.codeh")+'</h2><p class="qzp">'+tr("qz.codep")+'</p>'+
+    h='<h2 class="qzh" id="qzh">'+tr("qz.codeh")+'</h2><p class="qzp">'+tr("qz.codep")+'</p>'+
       '<div class="qzpins" id="qzpins" role="img" aria-label="'+qzEsc(qzT("qz.typed",{n:0}))+'"><span class="cur"></span><span></span><span></span><span></span></div><p class="qzerr" id="qzerr" aria-live="polite"></p>'+
       '<div class="qzkp" id="qzkp">'+[1,2,3,4,5,6,7,8,9].map(function(d){return '<button type="button" data-d="'+d+'">'+d+'</button>'}).join("")+
       '<i></i><button type="button" data-d="0">0</button><button type="button" class="del" data-d="x" aria-label="'+qzEsc(tr("qz.del"))+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/></svg></button></div>';
@@ -1979,9 +1977,9 @@ function qzRender(focus){var h="",st=qz.st,L=LI[lang];
       it.o.map(function(o,j){return '<button type="button" class="qzo'+(sel===j?' on':'')+'" data-j="'+j+'" aria-pressed="'+(sel===j)+'"><b>'+"ABC"[j]+'</b><span>'+qzEsc(o[L])+'</span></button>'}).join("")+
       '<div class="qznav"><button type="button" class="qzback" id="qzprev"'+(qz.i?'':' hidden')+'>‹ '+tr("qz.prev")+'</button><button type="button" class="qzbtn" id="qznext"'+(sel===undefined||sel===null?' disabled':'')+'>'+tr(last?"qz.see":"qz.next")+(last?'':' ›')+'</button></div>';
   }else if(st==="done"){var sc=qzScore(),all=sc===QZ_N;
-    h='<div class="qzres'+(all?' all':'')+'"><p class="qzk">'+tr("qz.k")+'</p><h2 class="qzh" id="qzh">'+tr(all?"qz.allh":"qz.doneh")+'</h2>'+
+    h='<div class="qzres'+(all?' all':'')+'"><h2 class="qzh" id="qzh">'+tr(all?"qz.allh":"qz.doneh")+'</h2>'+
       '<p class="qzp" style="margin-bottom:6px">'+tr("qz.score")+'</p><p class="qzbig">'+sc+'<small> / '+QZ_N+'</small></p><p class="qzunit">'+qzT("qz.unit",{t:QZ_N})+'</p>'+
-      '<p class="qzp">'+tr(all?"qz.allp":"qz.morep")+'</p>'+
+      (all?'':'<p class="qzp">'+tr("qz.morep")+'</p>')+
       '<button type="button" class="qzbtn" id="qzagain">'+tr("qz.again")+'</button><button type="button" class="qzbtn ghost" id="qzend">'+tr("qz.close")+'</button></div>';
   }
   qzB.innerHTML=h;qzBind()}
