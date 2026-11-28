@@ -978,31 +978,19 @@ for(let i=0;i<34;i++){const g=new THREE.Group(),mat=new THREE.MeshStandardMateri
   g.visible=false;city.add(g);puffs.push({m:g,mat,t:-99,sz:1})}
 /* the plane's usual loop round the city */
 let loopOff=0;const loopAt=t=>{const a=t*.08+loopOff;return V3(cx(500)+Math.cos(a)*300,150+10*Math.sin(t*.7),cz(340)+Math.sin(a)*300)};
-/* opening fly-by (once, with the city intro). The path is laid out in the camera's final frame (in front of Lotte, desktop or phone):
-   the plane comes in past the top-left edge (the Bến Thành / Bitexco side), curves down across the middle of the frame (just above
-   Công trường Mê Linh, a little left of the Lotte marker) right as the camera settles, and leaves past the bottom-right edge.
-   It is hidden while the camera swings round. */
-const FLY_MID=11.5,FLY_IN=5;let flyReq=false,fly=null;
-const flyRay=new THREE.Raycaster(),flyV2=new THREE.Vector2(),flyPl=new THREE.Plane(V3(0,1,0),0);
-function flyBuild(et0){const [p1,t1]=VIEWS.city(isM()),cam=camera.clone();cam.position.copy(p1);cam.lookAt(t1);cam.updateMatrixWorld();cam.updateProjectionMatrix();
-  const at=(x,y,h)=>{flyV2.set(x,y);flyRay.setFromCamera(flyV2,cam);flyPl.constant=-h;return flyRay.ray.intersectPlane(flyPl,V3(0,0,0))};
-  /* after leaving the frame it swings round and joins its usual loop: the loop's phase is set so it starts where the curve ends */
-  const P=[at(-1.45,1.05,150),at(-.62,.56,128),at(-.12,.13,110),at(.5,-.4,92),at(1.5,-1.25,78)],E=P[4],aE=Math.atan2(E.z-cz(340),E.x-cx(500));
-  const t0=et0+FLY_MID-FLY_IN;let te=t0+FLY_IN*3,cv;
-  for(let k=0;k<5;k++){loopOff=aE+.35-te*.08;cv=new THREE.CatmullRomCurve3(P.concat([loopAt(te-2.5),loopAt(te)]),false,'centripetal');
-    const Ls=cv.getLengths(600),sMid=Ls[200]/Ls[600];te=t0+FLY_IN/sMid}
-  loopOff=aE+.35-te*.08;cv=new THREE.CatmullRomCurve3(P.concat([loopAt(te-2.5),loopAt(te)]),false,'centripetal');   // the curve ends exactly on the loop at te
-  return {cv,t0,te}}
+/* the plane keeps its usual loop; with the city intro its phase on the loop is set (once) so that it reaches the middle of the frame,
+   right as the camera slows down into the view in front of Lotte (the end of the intro's orbit) */
+let flyReq=false;
+function flyPhase(et){const [p1,t1]=VIEWS.city(isM()),cam=camera.clone();cam.position.copy(p1);cam.lookAt(t1);cam.updateMatrixWorld();cam.updateProjectionMatrix();
+  const tm=et+(anim&&anim.orb?(anim.s+anim.d-performance.now())/1000:11.5),goal=new THREE.Vector2(0,-.1),v=new THREE.Vector3();let best=0,bd=1e9;
+  for(let k=0;k<360;k++){const a=k*Math.PI/180;v.set(cx(500)+Math.cos(a)*300,150+10*Math.sin(tm*.7),cz(340)+Math.sin(a)*300).project(cam);
+    if(v.z>1)continue;const d=Math.hypot(v.x-goal.x,v.y-goal.y);if(d<bd){bd=d;best=a}}
+  loopOff=best-tm*.08}
 function planeTick(et){
-  if(flyReq){flyReq=false;fly=flyBuild(et);plane.visible=false}
-  if(fly&&et<fly.te){if(et<fly.t0){plane.visible=false}else{plane.visible=true;const u=(et-fly.t0)/(fly.te-fly.t0);fly.cv.getPointAt(u,plane.position);
-    const d=fly.cv.getTangentAt(Math.min(u,.999));plane.rotation.set(.2,Math.atan2(-d.z,d.x),.05*Math.sin(et*.7))}}
-  else{fly=null;
-    const a=et*.08+loopOff;plane.position.copy(loopAt(et));plane.rotation.set(.34,Math.atan2(-Math.cos(a),-Math.sin(a)),.05*Math.sin(et*.7));
-    plane.visible=true}
-  planeBeam.visible=planeSpot.visible=plane.visible;
+  if(flyReq){flyReq=false;flyPhase(et)}
+  const a=et*.08+loopOff;plane.position.copy(loopAt(et));plane.rotation.set(.34,Math.atan2(-Math.cos(a),-Math.sin(a)),.05*Math.sin(et*.7));
   prop.rotation.x=et*28;scarf.rotation.x=.35*Math.sin(et*9);
-  if(plane.visible&&et>puffNext){puffNext=et+.42+Math.random()*.25;const p=puffs[puffI++%puffs.length];p.t=et;p.sz=4+Math.random()*6;p.m.visible=true;
+  if(et>puffNext){puffNext=et+.42+Math.random()*.25;const p=puffs[puffI++%puffs.length];p.t=et;p.sz=4+Math.random()*6;p.m.visible=true;
     p.m.position.copy(plane.localToWorld(V3(-6.2,.2,0)));p.m.rotation.set(Math.random()*3,Math.random()*3,0);p.y0=p.m.position.y}
   for(const p of puffs){if(!p.m.visible)continue;const k=(et-p.t)/9;if(k>=1){p.m.visible=false;continue}
     p.m.scale.setScalar(p.sz*(.55+Math.min(1,k*5)*.45+k*.5));p.mat.opacity=.92*(k<.6?1:1-(k-.6)/.4);p.m.position.y=p.y0+k*10;p.m.rotation.y+=.002}
@@ -1159,6 +1147,8 @@ function askShow(){if(asked||mode!=='venue')return;asked=true;ask.classList.add(
 function askHide(){ask.classList.remove('on')}
 document.getElementById('askX').onclick=askHide;
 addEventListener('keydown',e=>{if(e.key==='Escape')askHide()});
+/* opened inside the wedding site (overlay iframe): the back arrow closes the overlay instead of reloading the site */
+if(window.parent!==window){const bk=document.querySelector('.bk');if(bk)bk.addEventListener('click',e=>{e.preventDefault();try{parent.postMessage('v3d-close','*')}catch(_){}})}
 ask.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{askHide();hideHint();showRoute(b.dataset.go)});
 document.querySelectorAll('.ctl [data-r]').forEach(b=>b.onclick=()=>{hideHint();showRoute(b.dataset.r)});
 

@@ -338,6 +338,7 @@ html.galon,html.galon body{overflow:hidden}
 /* 20:00 quiz: the timeline button, then a pop-up (code → name → 15 questions one by one → bonus guess → result) */
 .qzopen{margin-top:12px;min-width:84px;border:1px solid var(--ink);background:none;color:var(--ink);border-radius:40px;padding:9px 20px;font:500 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s}
 .qzopen:hover{background:var(--ink);color:var(--bg)}
+.v3ov{position:fixed;inset:0;z-index:420;background:#b4d2de;display:none}.v3ov.on{display:block}.v3ov iframe{display:block;width:100%;height:100%;border:0}
 .qz{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(22,21,20,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .qz.on{display:flex;animation:vin .35s ease}
 .qzc{position:relative;width:min(540px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg);border-radius:22px;padding:38px 30px 28px;box-shadow:0 30px 80px -20px rgba(0,0,0,.45);text-align:center;box-sizing:border-box}
@@ -1752,7 +1753,7 @@ var LB=(function(){
 /* ---------- music ---------- */
 /* the 38-minute album is split into 3 parts; each visit starts at a random moment, and entering Wedding jumps to another */
 var PARTS=[{u:"assets/music/part0.mp4",d:780},{u:"assets/music/part1.mp4",d:780},{u:"assets/music/part2.mp4",d:721}];
-var au=$("#music"),snd=$("#snd"),hasMusic=true,VOL=.25/* default volume (was .6, then .36) */,partI=0,fadeT=0;
+var au=$("#music"),snd=$("#snd"),hasMusic=true,VOL=.2/* default volume (was .6, then .36, then .25) */,partI=0,fadeT=0;
 function seekWhenReady(t){if(au.readyState>=1){try{au.currentTime=t}catch(e){}}else au.addEventListener("loadedmetadata",function h(){au.removeEventListener("loadedmetadata",h);try{au.currentTime=t}catch(e){}})}
 function pickRandom(){var tot=PARTS.reduce(function(s,p){return s+p.d},0),r=Math.random()*tot;for(var i=0;i<PARTS.length;i++){if(r<PARTS[i].d||i===PARTS.length-1){return [i,Math.max(0,Math.min(PARTS[i].d-90,r))]}r-=PARTS[i].d}}
 function loadAt(i,t){partI=i;if(au.getAttribute("src")!==PARTS[i].u){au.src=PARTS[i].u;au.load()}seekWhenReady(t)}
@@ -1908,7 +1909,17 @@ $$(".b53").forEach(function(box){var key=box.dataset.set;b53render(key);
 addEventListener("keydown",function(e){if(e.key==="Escape")$$(".b53ov").forEach(function(o){if(!o.hidden)b53open(o.closest(".b53"),false)})});
 
 /* links to the 3D map (venue3d/) open it in the language the visitor is using */
-$$("a[data-v3d]").forEach(function(a){a.addEventListener("click",function(){var u=a.dataset.v3d;a.href=u+(u.indexOf("?")<0?"?":"&")+"lang="+lang})});
+$$("a[data-v3d]").forEach(function(a){a.addEventListener("click",function(e){var u=a.dataset.v3d;u+=(u.indexOf("?")<0?"?":"&")+"lang="+lang;a.href=u;
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();v3dOpen(u)})});
+/* the 3D map opens in a full-screen layer on this page (not a new page), so the background music keeps playing */
+var v3ov=null,v3hist=false;
+function v3dOpen(u){if(!v3ov){v3ov=document.createElement("div");v3ov.className="v3ov";v3ov.innerHTML='<iframe allow="fullscreen" allowfullscreen></iframe>';document.body.appendChild(v3ov)}
+  var f=v3ov.querySelector("iframe");f.src=u;f.title=tr("d.3d");v3ov.classList.add("on");document.documentElement.style.overflow="hidden";
+  try{var st={},h=history.state||{};for(var k in h)st[k]=h[k];st.v3d=1;history.pushState(st,"");v3hist=true}catch(_){v3hist=false}setTimeout(function(){try{f.focus()}catch(_){}},50)}
+function v3dClose(fromPop){if(!v3ov||!v3ov.classList.contains("on"))return;v3ov.classList.remove("on");document.documentElement.style.overflow="";
+  var f=v3ov.querySelector("iframe");f.src="about:blank";if(!fromPop&&v3hist){v3hist=false;history.back()}v3hist=false}
+addEventListener("message",function(e){if(e.data==="v3d-close")v3dClose(false)});
+addEventListener("popstate",function(){if(v3ov&&v3ov.classList.contains("on"))v3dClose(true)});
 /* ---------- wedding tabs ---------- */
 function upPlace(){var wt=$("#wtabs"),w=$("#wedding"),ic=$(".upicon");if(!wt||!w||!ic)return;
   w.style.setProperty("--uptop",(parseFloat(getComputedStyle(w).paddingTop)+wt.offsetHeight+9)+"px");
