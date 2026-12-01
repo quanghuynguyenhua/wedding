@@ -344,7 +344,11 @@ html.galon,html.galon body{overflow:hidden}
 .qzc{position:relative;width:min(540px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg);border-radius:22px;padding:38px 30px 28px;box-shadow:0 30px 80px -20px rgba(0,0,0,.45);text-align:center;box-sizing:border-box}
 .qzx{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:none;font:300 26px/1 var(--sans);color:var(--mute);cursor:pointer}
 .qzx:hover{background:var(--soft)}
-.qzk{font:500 11px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--hy);margin:0 0 12px}
+.qzk{font:500 11px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--hy);margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.qztm{display:inline-flex;align-items:center;gap:6px;letter-spacing:.04em;font:500 15px/1 var(--sans);font-variant-numeric:tabular-nums lining-nums;color:var(--ink)}.qztm svg{width:16px;height:16px}
+.qztm.low{color:var(--hy)}
+.qzpill{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:250;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:40px;padding:13px 22px;background:var(--ink);color:#fff;font:500 15px/1 var(--sans);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;box-shadow:0 8px 24px rgba(22,21,20,.28);cursor:pointer;animation:vin .35s ease}
+.qzpill[hidden]{display:none}.qzpill svg{width:17px;height:17px;flex:none}.qzpill.low{background:var(--hy)}
 .qzh{font:400 clamp(22px,4.6vw,28px)/1.3 var(--serif);margin:0 0 12px;color:var(--ink)}
 .qzp{font:400 16px/1.6 var(--sans);color:var(--mute);margin:0 0 22px}
 .qzpins{display:flex;justify-content:center;gap:12px;margin:4px 0 0}
@@ -380,7 +384,12 @@ html.galon,html.galon body{overflow:hidden}
 .qzunit{font:400 17px/1.4 var(--sans);color:var(--mute);margin:-2px 0 18px}
 .qzres .qzh{font-size:clamp(26px,5.6vw,32px)}.qzres .qzp{font-size:17px;color:var(--ink)}
 .qzres.all .qzbig{color:var(--hy)}
-.qzres .qzbtn{margin:10px 6px 0}.qzres .qzbtn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
+.qzres .qzbtn{margin:10px 6px 0}.qzbtn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
+.qzintro .qzh{font-size:clamp(28px,6.4vw,36px);margin:6px 0 10px}.qzintro .qzp{margin-bottom:6px}
+.qzrow{display:flex;gap:12px;justify-content:center;margin-top:22px}.qzrow .qzbtn{flex:1 1 0;min-width:0;margin:0;padding:15px 12px}
+.qzrules{text-align:left;margin:4px 0 0;padding-left:22px;font:400 16px/1.6 var(--sans);color:var(--ink)}.qzrules li{margin:0 0 10px}
+.qzwin{margin:6px 0 4px;padding:14px 16px;border-radius:14px;background:#f7e9e7;color:var(--ink);font:500 16px/1.55 var(--sans)}
+.qzfx{position:fixed;inset:0;z-index:340;pointer-events:none;width:100%;height:100%}
 @media (max-width:760px){.qzc{padding:34px 18px 22px;border-radius:18px}.qzpins span{width:52px;height:62px}.qzkp{grid-template-columns:repeat(3,74px)}.qzo{font-size:18px;padding:16px 14px}.qzbtn{min-width:150px}}
 .tl{list-style:none;margin:0;padding:0;max-width:600px;margin-inline:auto}
 .tl li{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
@@ -1244,7 +1253,7 @@ body{font:400 15.5px/1.75 var(--sans)}
           <li class="tli"><span class="tli-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20.5V4.5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v16"/><path d="M4 20.5h16"/><circle cx="14.6" cy="12.5" r=".9" fill="currentColor"/></svg></span><span class="tli-nd"><i></i><b></b></span><span class="tli-tx"><time>17:30</time><span data-t="lt.1h"></span></span></li>
           <li class="tli"><span class="tli-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg></span><span class="tli-nd"><i></i><b></b></span><span class="tli-tx"><time>18:30</time><span data-t="lt.2h"></span></span></li>
           <li class="tli"><span class="tli-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M9 3v6"/><path d="M16.5 21V3c-2 1.5-3 4-3 7v3h3"/></svg></span><span class="tli-nd"><i></i><b></b></span><span class="tli-tx"><time>19:00</time><span data-t="lt.3h"></span></span></li>
-          <li class="tli"><span class="tli-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="4" rx="1"/><path d="M5 13v7.5h14V13M12 9v11.5"/><path d="M12 9c-1.5-3.6-5.5-4.2-5.5-1.8C6.5 9 12 9 12 9zM12 9c1.5-3.6 5.5-4.2 5.5-1.8C17.5 9 12 9 12 9z"/></svg></span><span class="tli-nd"><i></i><b></b></span><span class="tli-tx"><time>20:00</time><button type="button" class="qzopen" id="qzopen" data-t="qz.open" data-ta="qz.opena" aria-label="Trò chơi bất ngờ">???</button></span></li>
+          <li class="tli"><span class="tli-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="4" rx="1"/><path d="M5 13v7.5h14V13M12 9v11.5"/><path d="M12 9c-1.5-3.6-5.5-4.2-5.5-1.8C6.5 9 12 9 12 9zM12 9c1.5-3.6 5.5-4.2 5.5-1.8C17.5 9 12 9 12 9z"/></svg></span><span class="tli-nd"><i></i><b></b></span><span class="tli-tx"><time>20:00</time><button type="button" class="qzopen" id="qzopen" data-t="qz.open" data-ta="qz.opena" aria-label="Đố vui trúng thưởng">???</button></span></li>
           <li class="tli"><span class="tli-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14c0 4-2.6 7-6.5 7-2.5 0-4.2-1.3-5.4-3.4L3.6 15a1.5 1.5 0 0 1 2.5-1.6L8 15.5"/></svg></span><span class="tli-nd"><i></i><b></b></span><span class="tli-tx"><time>21:00</time><span data-t="lt.4h"></span></span></li>
         </ol>
         <p class="tree-note" data-t="lt.note">Đón khách từ 17:30. Lễ cưới bắt đầu lúc 18:30, sau đó là tiệc tối.</p>
@@ -1537,7 +1546,7 @@ var T={
 "lt.3h":["Khai tiệc","Dinner","Dîner"],
 "lt.4h":["Kết thúc","Farewell","Au revoir"],
 "qz.open":["???","???","???"],
-"qz.opena":["Trò chơi bất ngờ","A surprise game","Un jeu surprise"],
+"qz.opena":["Đố vui trúng thưởng","Win-a-Prize Quiz","Le quiz à cadeaux"],
 "qz.close":["Đóng","Close","Fermer"],
 "qz.codeh":["Nhập mã để bắt đầu","Enter the Code to Start","Saisissez le code pour commencer"],
 "qz.codep":["Mã 4 số có ở khu ảnh cưới trên sân tiệc.","The 4-digit code is at the photo gallery on the lawn.","Le code à 4 chiffres se trouve à la galerie photo, sur la pelouse."],
@@ -1552,8 +1561,20 @@ var T={
 "qz.unit":["câu","right","bonnes réponses"],
 "qz.allh":["Tuyệt vời, đúng hết!","Amazing, All Correct!","Bravo, sans faute !"],
 "qz.doneh":["Cảm ơn bạn đã chơi!","Thanks for Playing!","Merci d’avoir joué !"],
-"qz.morep":["Ngắm lại các bức ảnh quanh đây rồi chơi lại nhé!","Take another look at the photos around you and try again!","Regardez encore les photos autour de vous et réessayez !"],
-"qz.again":["Chơi lại","Play Again","Rejouer"],
+"qz.timea":["Thời gian còn lại","Time left","Temps restant"],
+"qz.title":["Đố vui trúng thưởng","Win-a-Prize Quiz","Le quiz à cadeaux"],
+"qz.introp":["{t} câu hỏi về Huy & Trang trong {s} phút. Đúng hết là có quà!","{t} questions about Huy & Trang in {s} minutes. Get them all right to win a prize!","{t} questions sur Huy et Trang en {s} minutes. Sans faute ? Un cadeau vous attend !"],
+"qz.rules":["Luật chơi","How to Play","Règles du jeu"],
+"qz.start":["Bắt đầu","Start","Commencer"],
+"qz.back":["Quay lại","Back","Retour"],
+"qz.r1":["Xem gallery wall và lướt trang web cưới trước. Đáp án nằm ở đó, đồng hồ chưa chạy.","Look around the gallery wall and browse the wedding site first. The answers are there, and the clock isn’t running yet.","Regardez d’abord la galerie photo et parcourez le site du mariage : les réponses s’y trouvent, et le chrono n’a pas encore démarré."],
+"qz.r2":["Bấm “Bắt đầu” rồi nhập mã 4 số. Đồng hồ {s} phút bắt đầu chạy.","Tap “Start” and enter the 4-digit code. The {s}-minute clock starts.","Appuyez sur « Commencer » et saisissez le code à 4 chiffres : le chrono de {s} minutes démarre."],
+"qz.r3":["Trả lời {t} câu, chọn A, B hoặc C. Cần tra thêm thì đóng game, xem web, rồi bấm “Quay lại trò chơi”.","Answer {t} questions by picking A, B or C. Need to check something? Close the game, look on the site, then tap “Back to the Game”.","Répondez aux {t} questions en choisissant A, B ou C. Besoin de vérifier ? Fermez le jeu, consultez le site, puis appuyez sur « Retour au jeu »."],
+"qz.r4":["Mỗi điện thoại chỉ chơi 1 lượt. Đúng cả {t} câu thì đưa màn hình cho nhân viên ở gallery wall để nhận quà.","One try per phone. Get all {t} right and show your screen to the staff at the gallery wall to collect your prize.","Une seule partie par téléphone. {t} bonnes réponses ? Montrez votre écran à l’équipe près de la galerie photo pour recevoir votre cadeau."],
+"qz.winp":["Chúc mừng bạn đã hoàn thành xuất sắc phần chơi này! Bạn hãy đưa thông báo này cho nhân viên ở gallery wall để nhận quà nhé.","Congratulations, you aced it! Show this message to the staff at the gallery wall to collect your prize.","Félicitations, un sans-faute ! Montrez ce message à l’équipe près de la galerie photo pour recevoir votre cadeau."],
+"qz.resume":["Quay lại trò chơi","Back to the Game","Retour au jeu"],
+"qz.timeh":["Hết giờ rồi!","Time’s Up!","Temps écoulé !"],
+"qz.thanksp":["Cảm ơn bạn đã chơi cùng tụi mình. Mỗi người chỉ chơi một lượt thôi nha!","Thanks for playing with us. Everyone gets just one try!","Merci d’avoir joué avec nous. Une seule partie par personne !"],
 
 "lt.note":["Đón khách từ 17:30. Lễ cưới bắt đầu lúc 18:30, sau đó là tiệc tối.","Doors open at 5:30 PM. The ceremony begins at 6:30 PM, followed by dinner.","Accueil des invités dès 17 h 30. La cérémonie commence à 18 h 30, suivie du dîner."],
 "td.cap":["Đang hoàn thiện cùng khách sạn","Being finalised with the hotel","En cours de finalisation avec l’hôtel"],
@@ -1959,49 +1980,83 @@ var QZ=[
  {q:["Huy và Trang gặp nhau lần đầu ở trường nào?","At which school did Huy and Trang first meet?","Dans quel lycée Huy et Trang se sont-ils rencontrés ?"],
   o:[["Trường Trần Đại Nghĩa","Trần Đại Nghĩa High School","Lycée Trần Đại Nghĩa"],["Trường Lê Hồng Phong","Lê Hồng Phong High School","Lycée Lê Hồng Phong"],["Trường Gia Định","Gia Định High School","Lycée Gia Định"]],k:1},
  {q:["Huy và Trang đăng ký kết hôn ngày nào?","On what date did Huy and Trang sign their marriage certificate?","À quelle date Huy et Trang ont-ils signé leur acte de mariage ?"],
-  o:[["26.07.2025","26.07.2025","26.07.2025"],["14.02.2026","14.02.2026","14.02.2026"],["29.12.2026","29.12.2026","29.12.2026"]],k:0},
- {q:["Hai bạn gặp lại nhau ở Sài Gòn vào năm nào?","In what year did they meet again in Saigon?","En quelle année se sont-ils retrouvés à Saïgon ?"],
-  o:[["2022","2022","2022"],["2018","2018","2018"],["2024","2024","2024"]],k:0},
+  o:[["19.07.2025","19.07.2025","19.07.2025"],["26.07.2025","26.07.2025","26.07.2025"],["29.07.2025","29.07.2025","29.07.2025"]],k:1},
+ {q:["Hai bạn gặp LẠI nhau ở Sài Gòn vào năm nào?","In what year did they meet AGAIN in Saigon?","En quelle année se sont-ils RETROUVÉS à Saïgon ?"],
+  o:[["2022","2022","2022"],["2018","2018","2018"],["2010","2010","2010"]],k:0},
  {q:["Trang sang Canada sống ở thành phố nào?","Which Canadian city did Trang move to?","Dans quelle ville du Canada Trang s’est-elle installée ?"],
   o:[["Toronto","Toronto","Toronto"],["Montréal","Montreal","Montréal"],["Vancouver","Vancouver","Vancouver"]],k:1},
  {q:["Hai bé mèo nhà Huy và Trang tên là gì?","What are the names of Huy and Trang’s two cats?","Comment s’appellent les deux chats de Huy et Trang ?"],
-  o:[["Mimi & Miu","Mimi & Miu","Mimi & Miu"],["Kem & Bông","Kem & Bông","Kem & Bông"],["Danou & Bébé","Danou & Bébé","Danou & Bébé"]],k:2},
+  o:[["Danou & BuBu","Danou & BuBu","Danou & BuBu"],["Danou & Bébé","Danou & Bébé","Danou & Bébé"],["Douna & Bébé","Douna & Bébé","Douna & Bébé"]],k:1},
  {q:["Từ năm 2018 đến 2020, Huy sống ở thành phố nào?","Which city did Huy live in from 2018 to 2020?","Dans quelle ville Huy a-t-il vécu de 2018 à 2020 ?"],
-  o:[["Seoul","Seoul","Séoul"],["Tokyo","Tokyo","Tokyo"],["Singapore","Singapore","Singapour"]],k:0}
+  o:[["Jeonju","Jeonju","Jeonju"],["Incheon","Incheon","Incheon"],["Seoul","Seoul","Séoul"]],k:2}
 ];
 var QZ_H=830512,QZ_N=QZ.length,qzEl=$("#qz"),qzB=$("#qzb");
-var qz={st:"code",i:0,a:[],code:""};
-try{var qsv=JSON.parse(localStorage.getItem("qhtt-quiz6")||"null");if(qsv&&qsv.a)for(var qk in qsv)qz[qk]=qsv[qk]}catch(e){}
-function qzSave(){try{localStorage.setItem("qhtt-quiz6",JSON.stringify(qz))}catch(e){}}
+/* one try per phone (the state is kept in this browser), 2 minutes from the moment the code is accepted */
+var QZ_KEY="qhtt-quiz7",QZ_SEC=120;
+try{if(/[?&]qzreset\b/.test(location.search))localStorage.removeItem(QZ_KEY)}catch(e){}   /* for testing: ?qzreset clears this phone's try */
+var qz={st:"code",i:0,a:[],code:"",t0:0,to:false};
+try{var qsv=JSON.parse(localStorage.getItem(QZ_KEY)||"null");if(qsv&&qsv.a)for(var qk in qsv)qz[qk]=qsv[qk]}catch(e){}
+function qzSave(){try{localStorage.setItem(QZ_KEY,JSON.stringify(qz))}catch(e){}}
+function qzLeft(){return qz.t0?Math.max(0,QZ_SEC-Math.floor((Date.now()-qz.t0)/1000)):QZ_SEC}
+function qzFmt(n){return Math.floor(n/60)+":"+("0"+n%60).slice(-2)}
+var qzTimer=0,qzView="intro";
+function qzTick(){if(qz.st!=="q"||!qzEl.classList.contains("on"))return;var n=qzLeft(),t=$("#qztm");
+  if(n<=0){qz.to=true;qzGo("done");return}
+  if(t){$("span",t).textContent=qzFmt(n);t.classList.toggle("low",n<=20)}}
 function qzHash(s){var h=7;for(var i=0;i<s.length;i++)h=(h*131+s.charCodeAt(i))%1000003;return h}
 function qzEsc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function qzT(k,v){var s=tr(k);for(var x in v)s=s.replace("{"+x+"}",v[x]);return s}
 function qzScore(){var n=0;QZ.forEach(function(it,i){if(qz.a[i]===it.k)n++});return n}
-function qzRender(focus){var h="",st=qz.st,L=LI[lang];
-  if(st==="code"){
+function qzRender(focus){var h="",st=qz.st,L=LI[lang],tv={t:QZ_N,s:QZ_SEC/60};
+  if(st==="code"&&qzView==="intro"){
+    h='<div class="qzintro"><h2 class="qzh" id="qzh">'+tr("qz.title")+'</h2><p class="qzp">'+qzEsc(qzT("qz.introp",tv))+'</p>'+
+      '<div class="qzrow"><button type="button" class="qzbtn ghost" id="qzrules">'+tr("qz.rules")+'</button><button type="button" class="qzbtn" id="qzstart">'+tr("qz.start")+'</button></div></div>';
+  }else if(st==="code"&&qzView==="rules"){
+    h='<h2 class="qzh" id="qzh">'+tr("qz.rules")+'</h2><ol class="qzrules">'+["qz.r1","qz.r2","qz.r3","qz.r4"].map(function(k){return '<li>'+qzEsc(qzT(k,tv))+'</li>'}).join("")+'</ol>'+
+      '<div class="qzrow"><button type="button" class="qzbtn ghost" id="qzrback">'+tr("qz.back")+'</button><button type="button" class="qzbtn" id="qzstart">'+tr("qz.start")+'</button></div>';
+  }else if(st==="code"){
     h='<h2 class="qzh" id="qzh">'+tr("qz.codeh")+'</h2><p class="qzp">'+tr("qz.codep")+'</p>'+
       '<div class="qzpins" id="qzpins" role="img" aria-label="'+qzEsc(qzT("qz.typed",{n:0}))+'"><span class="cur"></span><span></span><span></span><span></span></div><p class="qzerr" id="qzerr" aria-live="polite"></p>'+
       '<div class="qzkp" id="qzkp">'+[1,2,3,4,5,6,7,8,9].map(function(d){return '<button type="button" data-d="'+d+'">'+d+'</button>'}).join("")+
       '<i></i><button type="button" data-d="0">0</button><button type="button" class="del" data-d="x" aria-label="'+qzEsc(tr("qz.del"))+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/></svg></button></div>';
   }else if(st==="q"){var it=QZ[qz.i],sel=qz.a[qz.i],last=qz.i===QZ_N-1;
-    h='<div class="qzbar"><i style="width:'+((qz.i+1)/QZ_N*100)+'%"></i></div><p class="qzk">'+qzT("qz.of",{n:qz.i+1,t:QZ_N})+'</p><h2 class="qzq" id="qzh">'+qzEsc(it.q[L])+'</h2>'+
+    h='<div class="qzbar"><i style="width:'+((qz.i+1)/QZ_N*100)+'%"></i></div><p class="qzk"><span>'+qzT("qz.of",{n:qz.i+1,t:QZ_N})+'</span><span class="qztm'+(qzLeft()<=20?' low':'')+'" id="qztm" role="timer" aria-label="'+qzEsc(tr("qz.timea"))+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2.5h4"/></svg><span>'+qzFmt(qzLeft())+'</span></span></p><h2 class="qzq" id="qzh">'+qzEsc(it.q[L])+'</h2>'+
       it.o.map(function(o,j){return '<button type="button" class="qzo'+(sel===j?' on':'')+'" data-j="'+j+'" aria-pressed="'+(sel===j)+'"><b>'+"ABC"[j]+'</b><span>'+qzEsc(o[L])+'</span></button>'}).join("")+
       '<div class="qznav"><button type="button" class="qzback" id="qzprev"'+(qz.i?'':' hidden')+'>‹ '+tr("qz.prev")+'</button><button type="button" class="qzbtn" id="qznext"'+(sel===undefined||sel===null?' disabled':'')+'>'+tr(last?"qz.see":"qz.next")+(last?'':' ›')+'</button></div>';
   }else if(st==="done"){var sc=qzScore(),all=sc===QZ_N;
-    h='<div class="qzres'+(all?' all':'')+'"><h2 class="qzh" id="qzh">'+tr(all?"qz.allh":"qz.doneh")+'</h2>'+
+    h='<div class="qzres'+(all?' all':'')+'"><h2 class="qzh" id="qzh">'+tr(all?"qz.allh":qz.to?"qz.timeh":"qz.doneh")+'</h2>'+
       '<p class="qzp" style="margin-bottom:6px">'+tr("qz.score")+'</p><p class="qzbig">'+sc+'<small> / '+QZ_N+'</small></p><p class="qzunit">'+qzT("qz.unit",{t:QZ_N})+'</p>'+
-      (all?'':'<p class="qzp">'+tr("qz.morep")+'</p>')+
-      '<button type="button" class="qzbtn" id="qzagain">'+tr("qz.again")+'</button><button type="button" class="qzbtn ghost" id="qzend">'+tr("qz.close")+'</button></div>';
+      (all?'<p class="qzwin">'+tr("qz.winp")+'</p>':'<p class="qzp">'+tr("qz.thanksp")+'</p>')+
+      '<button type="button" class="qzbtn" id="qzend">'+tr("qz.close")+'</button></div>';
   }
   qzB.innerHTML=h;qzBind()}
-function qzGo(st,i){qz.st=st;if(i!==undefined)qz.i=i;qzSave();qzRender(true);$(".qzc").scrollTop=0}
+function qzGo(st,i){var was=qz.st;qz.st=st;if(i!==undefined)qz.i=i;qzSave();qzRender(true);$(".qzc").scrollTop=0;
+  if(st==="done"&&was!=="done"&&qzScore()===QZ_N)qzCelebrate()}
 function qzBind(){
   qzBuf="";var kp=$("#qzkp");if(kp)kp.addEventListener("click",function(e){var b=e.target.closest("button");if(b)qzKey(b.dataset.d)});
   $$(".qzo",qzB).forEach(function(b){b.onclick=function(){qz.a[qz.i]=+b.dataset.j;qzSave();qzRender()}});
   var nx=$("#qznext");if(nx)nx.onclick=function(){if(qz.i<QZ_N-1)qzGo("q",qz.i+1);else qzGo("done")};
   var pv=$("#qzprev");if(pv)pv.onclick=function(){if(qz.i>0)qzGo("q",qz.i-1)};
-  var ag=$("#qzagain");if(ag)ag.onclick=function(){qz.a=[];qzGo("q",0)};       /* play again: answers cleared, the code is not asked again */
-  var en=$("#qzend");if(en)en.onclick=qzClose}
+  var en=$("#qzend");if(en)en.onclick=qzClose;
+  var ru=$("#qzrules");if(ru)ru.onclick=function(){qzView="rules";qzRender(true)};
+  var rb=$("#qzrback");if(rb)rb.onclick=function(){qzView="intro";qzRender(true)};
+  var sa=$("#qzstart");if(sa)sa.onclick=function(){qzView=null;qzRender(true)}}
+/* 6/6: fireworks over the whole screen and a short cheer (made with Web Audio, no sound file) */
+function qzCheer(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var c=new A(),t=c.currentTime,g=c.createGain();g.gain.value=.22;g.connect(c.destination);
+  [523.25,659.25,783.99,1046.5,1318.5].forEach(function(f,i){var o=c.createOscillator(),e=c.createGain();o.type="triangle";o.frequency.value=f;
+    e.gain.setValueAtTime(0,t+i*.11);e.gain.linearRampToValueAtTime(.9,t+i*.11+.02);e.gain.exponentialRampToValueAtTime(.001,t+i*.11+.9);o.connect(e);e.connect(g);o.start(t+i*.11);o.stop(t+i*.11+1)});
+  for(var k=0;k<7;k++){var at=t+.7+k*.32+Math.random()*.15,n=c.createBufferSource(),b=c.createBuffer(1,c.sampleRate*.25,c.sampleRate),d=b.getChannelData(0);
+    for(var j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*Math.pow(1-j/d.length,3);n.buffer=b;var ne=c.createGain();ne.gain.value=.5;n.connect(ne);ne.connect(g);n.start(at)}
+  setTimeout(function(){c.close()},4500)}catch(e){}}
+function qzCelebrate(){qzCheer();if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var cv=document.createElement("canvas");cv.className="qzfx";cv.setAttribute("aria-hidden","true");document.body.appendChild(cv);
+  var x=cv.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1),W=cv.width=innerWidth*dpr,H=cv.height=innerHeight*dpr,P=[],cols=["#b3261e","#f2c14e","#ffffff","#e98a7a","#7fb7a4","#f6d7a7"],t0=performance.now(),next=0;
+  function burst(){var bx=W*(.15+Math.random()*.7),by=H*(.15+Math.random()*.4),col=cols[Math.random()*cols.length|0],n=70;
+    for(var i=0;i<n;i++){var a=Math.PI*2*i/n,v=(2.2+Math.random()*3.2)*dpr;P.push({x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:Math.random()<.25?"#ffffff":col})}}
+  (function frame(now){var el=now-t0;if(el<3200&&now>next){burst();next=now+260+Math.random()*260}
+    x.clearRect(0,0,W,H);for(var i=P.length-1;i>=0;i--){var q=P[i];q.vx*=.985;q.vy=q.vy*.985+.06*dpr;q.x+=q.vx;q.y+=q.vy;q.l-=.012;
+      if(q.l<=0){P.splice(i,1);continue}x.globalAlpha=Math.max(0,q.l);x.fillStyle=q.c;x.beginPath();x.arc(q.x,q.y,2.2*dpr,0,7);x.fill()}
+    if(el<3200||P.length)requestAnimationFrame(frame);else cv.remove()})(t0)}
 /* the code: four boxes that each show a big dot once a digit is in; typed on the number pad (or a keyboard) */
 var qzBuf="",qzBusy=false;
 function qzPins(){var w=$("#qzpins");if(!w)return;$$("span",w).forEach(function(sp,i){sp.className=i<qzBuf.length?"on":i===qzBuf.length?"cur":""});
@@ -2010,17 +2065,29 @@ function qzKey(d){if(qz.st!=="code"||qzBusy)return;var w=$("#qzpins"),e=$("#qzer
   if(d==="x")qzBuf=qzBuf.slice(0,-1);else if(/^\d$/.test(d)&&qzBuf.length<4)qzBuf+=d;else return;
   e.textContent="";w.classList.remove("bad");qzPins();
   if(qzBuf.length===4){qzBusy=true;
-    if(qzHash(qzBuf)===QZ_H){qz.code=qzBuf;setTimeout(function(){qzBusy=false;qzGo("q",0)},250)}
+    if(qzHash(qzBuf)===QZ_H){qz.code=qzBuf;qz.t0=Date.now();qz.to=false;setTimeout(function(){qzBusy=false;qzGo("q",0)},250)}
     else{void w.offsetWidth;w.classList.add("bad");e.textContent=tr("qz.codebad");setTimeout(function(){qzBuf="";qzBusy=false;w.classList.remove("bad");qzPins()},700)}}}
 document.addEventListener("keydown",function(e){if(!qzEl.classList.contains("on")||qz.st!=="code")return;
   var d=/^\d$/.test(e.key)?e.key:e.key==="Backspace"?"x":null;if(!d)return;e.preventDefault();
   var b=$('#qzkp [data-d="'+d+'"]');if(b){b.classList.add("hit");setTimeout(function(){b.classList.remove("hit")},120)}qzKey(d)});
 var qzBack=null;
-function qzOpen(){qzBack=document.activeElement;qzEl.classList.add("on");document.documentElement.style.overflow="hidden";qzRender(true)}
-function qzClose(){qzEl.classList.remove("on");document.documentElement.style.overflow="";if(qzBack&&qzBack.focus)qzBack.focus()}
+function qzOpen(){qzBack=document.activeElement;qzEl.classList.add("on");document.documentElement.style.overflow="hidden";
+  if(qz.st==="q"&&qzLeft()<=0){qz.to=true;qz.st="done";qzSave()}
+  if(qz.st==="code")qzView="intro";
+  qzRender(true);clearInterval(qzTimer);qzTimer=setInterval(qzTick,250)}
+function qzClose(){clearInterval(qzTimer);qzEl.classList.remove("on");document.documentElement.style.overflow="";if(qzBack&&qzBack.focus)qzBack.focus()}
 function qzLang(){if(qzEl&&qzEl.classList.contains("on"))qzRender()}
 $("#qzopen").addEventListener("click",qzOpen);$("#qzx").addEventListener("click",qzClose);
 qzEl.addEventListener("click",function(e){if(e.target===qzEl)qzClose()});
+/* while a game is running and the popup is closed (the guest is browsing the site for an answer), a pill at the top brings them back, with the time left */
+var qzPill=document.createElement("button");qzPill.type="button";qzPill.className="qzpill";qzPill.hidden=true;document.body.appendChild(qzPill);
+qzPill.addEventListener("click",qzOpen);
+function qzPillUp(){var on=qz.st==="q"&&!qzEl.classList.contains("on");qzPill.hidden=!on;if(!on)return;var n=qzLeft();
+  var h='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2.5h4"/></svg><span>'+(n>0?tr("qz.resume")+" · "+qzFmt(n):tr("qz.see"))+'</span>';
+  if(qzPill.innerHTML!==h)qzPill.innerHTML=h;qzPill.classList.toggle("low",n<=20)}
+qzPillUp();setInterval(qzPillUp,500);
+/* the QR code at the booth points to ?game: the game opens straight away (its landing screen) */
+if(/[?&]game\b/.test(location.search))setTimeout(qzOpen,400);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&qzEl.classList.contains("on"))qzClose()});
 
 /* ---------- countdown ---------- */
