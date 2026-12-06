@@ -960,8 +960,8 @@ body{font:400 15.5px/1.75 var(--sans)}
       <article class="ti r"><div class="ti-yr"><span>2020</span></div><div class="ti-txt rv"><h3 data-t="st.2020h"></h3><p data-t="st.2020p"></p></div><figure class="ti-img rv"><img class="tall" src="assets/photos/journey/story/journey_4-5.jpg?v=9d67ee1b" alt="" loading="lazy" decoding="async"></figure></article>
       <article class="ti"><div class="ti-yr"><span>2022</span></div><div class="ti-txt rv"><h3 data-t="st.2022h"></h3><p data-t="st.2022p"></p></div><figure class="ti-img rv"><img src="assets/photos/journey/story/journey_6.jpg" alt="" loading="lazy" decoding="async"></figure></article>
       <article class="ti r"><div class="ti-yr"><span>2023</span></div><div class="ti-txt rv"><h3 data-t="st.2023h"></h3><p data-t="st.2023p"></p></div><figure class="ti-img rv"><img src="assets/photos/journey/story/journey_7.jpg" alt="" loading="lazy" decoding="async"></figure></article>
-      <article class="ti"><div class="ti-yr"><span>26.07.2025</span></div><div class="ti-txt rv"><h3 data-t="st.2025h"></h3><p data-t="st.2025p"></p></div><figure class="ti-img rv"><img src="assets/photos/civil/photo_2026-10-26_22-35-20.jpg" alt="" loading="lazy" decoding="async"></figure></article>
-      <article class="ti r"><div class="ti-yr"><span>29.12.2026</span></div><div class="ti-txt rv"><h3 data-t="st.29122026h"></h3><p data-t="st.29122026p"></p></div><figure class="ti-img rv"><img src="assets/photos/journey/story/journey_8.jpg" alt="" loading="lazy" decoding="async"></figure></article>
+      <article class="ti"><div class="ti-yr"><span>26.07.2025</span></div><div class="ti-txt rv"><h3 data-t="st.2025h"></h3><p data-t="st.2025p"></p></div><figure class="ti-img rv"><img src="assets/photos/journey/story/journey_8.jpg" alt="" loading="lazy" decoding="async"></figure></article>
+      <article class="ti r"><div class="ti-yr"><span>29.12.2026</span></div><div class="ti-txt rv"><h3 data-t="st.29122026h"></h3><p data-t="st.29122026p"></p></div><figure class="ti-img rv"><img src="assets/photos/journey/story/journey_9.jpg" alt="" loading="lazy" decoding="async"></figure></article>
       
     </div>
     <div class="st-end"><button class="pill" data-go="wedding"><span data-t="st.go">Đến đám cưới</span> →</button></div>
@@ -2465,7 +2465,7 @@ var G=window.G=(function(){
     CITIES.forEach(function(ct){var l=M["journey/"+CITYDIR[ct.k]]||(ct.k==="yyc"&&M["journey/calgary"]);if(l&&l.length)ct.img=l});
     if(M["journey/cats"]&&M["journey/cats"].length&&G.cat)G.cat.img=M["journey/cats"];
     /* story timeline photos: journey/story/journey_1, journey_2 ... in timeline order */
-    var STM={"journey_1":0,"journey_2":1,"journey_3":2,"journey_4-5":3,"journey_6":4,"journey_7":5,"journey_8":7},arts=$$("#tline .ti");
+    var STM={"journey_1":0,"journey_2":1,"journey_3":2,"journey_4-5":3,"journey_6":4,"journey_7":5,"journey_8":6,"journey_9":7},arts=$$("#tline .ti");
     (M["journey/story"]||[]).forEach(function(u){var k=u.split("/").pop().replace(/\.[^.]+$/,""),a=arts[STM[k]];if(STM[k]===undefined||!a)return;var f=a.querySelector(".ti-img");if(f)f.innerHTML='<img'+(k==="journey_4-5"?' class="tall"':'')+' src="'+u+'" alt="" loading="lazy" decoding="async">'});
     /* family ceremony + wedding albums */
     var HIDE=/\/photo_2026-10-12_17-48-58\.[a-z]+$/i;   /* test photo in family/bride-groom: kept in the folder, not shown */
