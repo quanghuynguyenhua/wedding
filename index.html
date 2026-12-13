@@ -1399,7 +1399,7 @@ body{font:400 15.5px/1.75 var(--sans)}
         <label class="uf"><span data-t="up.msg">Lời nhắn</span><textarea name="msg" rows="3" maxlength="500"></textarea></label>
         <p class="upreq" data-t="up.req">* Bắt buộc</p>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="upfile"><input type="file" id="upfiles" accept="image/*" multiple><span class="upbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5.2-5.2a1 1 0 0 0-1.4 0L5 20"/></svg><span data-t="up.pick">Chọn ảnh</span></span><span class="upsel" id="upsel"></span></label>
+        <label class="upfile"><input type="file" id="upfiles" accept="image/*,video/*" multiple><span class="upbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5.2-5.2a1 1 0 0 0-1.4 0L5 20"/></svg><span data-t="up.pick">Chọn ảnh</span></span><span class="upsel" id="upsel"></span></label>
         <p class="uplim" data-t="up.lim"></p>
         <label class="upok"><input type="checkbox" name="ok"><span data-t="up.ok"></span></label>
         <div class="upbtns"><button class="pill upgo" type="submit"><span data-t="up.go">Gửi ảnh</span> →</button><button class="pill upsee" type="button" data-w="photos" data-ptab="wed"><span data-t="up.see">Xem Ảnh từ khách</span> →</button></div>
@@ -1655,8 +1655,8 @@ var T={
 "lb.map":["Kéo để xem các phần khác của bản đồ","Drag to explore the map","Faites glisser pour explorer la carte"],
 "b.close":["Đóng","Close","Fermer"],
 "a4l":["Chú thích sơ đồ: Motorbike parking = bãi giữ xe máy · Car parking = bãi giữ xe ô tô · Main Entrance = cổng chính · City Entrance = lối vào phía trung tâm thành phố.","","Légende : Motorbike parking = parking motos · Car parking = parking voitures · Main Entrance = entrée principale · City Entrance = entrée côté centre-ville."],
-"up.t":["Chia sẻ ảnh từ quý khách","Share Your Photos","Partagez vos photos"],
-"up.intro":["Quý khách có ảnh đẹp trong đám cưới, hãy gửi cho Huy & Trang nhé. Khi được chọn, ảnh sẽ hiện trong mục Ảnh từ khách của album Lễ gia tiên hoặc Tiệc cưới và quý khách sẽ nhận được email thông báo.","Have lovely photos from the wedding? Please send them to Huy & Trang. Once selected, they’ll appear under From our guests in the Family Ceremony or Wedding album and you’ll receive an email.","Vous avez de belles photos du mariage ? Envoyez-les à Huy & Trang. Une fois sélectionnées, elles apparaîtront dans la rubrique Photos de nos invités de l’album Cérémonie familiale ou Mariage et vous recevrez un e-mail."],
+"up.t":["Chia sẻ ảnh & clip từ quý khách","Share Your Photos & Videos","Partagez vos photos et vidéos"],
+"up.intro":["Quý khách có ảnh hay clip đẹp trong đám cưới, hãy gửi cho Huy & Trang nhé. Khi được chọn, ảnh và clip sẽ hiện trong mục Ảnh từ khách của album Lễ gia tiên hoặc Tiệc cưới và quý khách sẽ nhận được email thông báo.","Have lovely photos or videos from the wedding? Please send them to Huy & Trang. Once selected, they’ll appear under From our guests in the Family Ceremony or Wedding album and you’ll receive an email.","Vous avez de belles photos ou vidéos du mariage ? Envoyez-les à Huy & Trang. Une fois sélectionnées, elles apparaîtront dans la rubrique Photos de nos invités de l’album Cérémonie familiale ou Mariage et vous recevrez un e-mail."],
 "up.name":["Họ tên *","Your name *","Votre nom *"],
 "up.req":["* Bắt buộc","* Required","* Obligatoire"],
 "up.eName":["Quý khách vui lòng nhập họ tên.","Please enter your name.","Veuillez saisir votre nom."],
@@ -1664,21 +1664,24 @@ var T={
 "up.seem":["Ảnh từ khách","Guests’ photos","Photos des invités"],
 "up.email":["Email *","Email *","E-mail *"],
 "up.msg":["Lời nhắn","Message","Message"],
-"up.pick":["Chọn ảnh","Choose photos","Choisir des photos"],
-"up.none":["Chưa chọn ảnh nào","No photos chosen","Aucune photo choisie"],
-"up.sel":["Đã chọn {n} ảnh","{n} photo(s) chosen","{n} photo(s) choisie(s)"],
-"up.lim":["Tối đa 50 ảnh mỗi lần, mỗi ảnh tối đa 35 MB","Up to 50 photos at a time, 35 MB each","Jusqu’à 50 photos à la fois, 35 Mo chacune"],
-"up.ok":["Tôi đồng ý để Huy & Trang đăng ảnh này lên website sau khi duyệt.","I agree that Huy & Trang may post these photos on the website after review.","J’accepte que Huy & Trang publient ces photos sur le site après validation."],
-"up.go":["Gửi ảnh","Send","Envoyer"],
+"up.pick":["Chọn ảnh / clip","Choose photos / videos","Choisir photos / vidéos"],
+"up.none":["Chưa chọn ảnh hay clip nào","Nothing chosen yet","Aucun fichier choisi"],
+"up.sel":["Đã chọn {n} tệp","{n} file(s) chosen","{n} fichier(s) choisi(s)"],
+"up.lim":["Tối đa 50 tệp mỗi lần. Ảnh tối đa 35 MB, clip tối đa 2 GB (clip lớn nên gửi bằng wifi nhé).","Up to 50 files at a time. Photos up to 35 MB, videos up to 2 GB (use Wi-Fi for big videos).","Jusqu’à 50 fichiers à la fois. Photos jusqu’à 35 Mo, vidéos jusqu’à 2 Go (le Wi-Fi est conseillé pour les grosses vidéos)."],
+"up.ok":["Tôi đồng ý để Huy & Trang đăng ảnh và clip này lên website sau khi duyệt.","I agree that Huy & Trang may post these photos and videos on the website after review.","J’accepte que Huy & Trang publient ces photos et vidéos sur le site après validation."],
+"up.go":["Gửi","Send","Envoyer"],
 "up.eEmail":["Quý khách vui lòng nhập email hợp lệ.","Please enter a valid email address.","Veuillez saisir une adresse e-mail valide."],
-"up.eFiles":["Quý khách chưa chọn ảnh nào.","Please choose at least one photo.","Veuillez choisir au moins une photo."],
-"up.eMany":["Mỗi lần gửi tối đa 50 ảnh.","You can send up to 50 photos at a time.","Vous pouvez envoyer 50 photos maximum à la fois."],
+"up.eFiles":["Quý khách chưa chọn ảnh hay clip nào.","Please choose at least one photo or video.","Veuillez choisir au moins une photo ou une vidéo."],
+"up.eMany":["Mỗi lần gửi tối đa 50 tệp.","You can send up to 50 files at a time.","Vous pouvez envoyer 50 fichiers maximum à la fois."],
 "up.eOk":["Quý khách vui lòng tick vào ô đồng ý.","Please tick the consent box.","Veuillez cocher la case d’accord."],
 "up.eBig":["{f}: ảnh lớn hơn 35 MB, quý khách chọn ảnh khác nhé.","{f}: larger than 35 MB, please choose another photo.","{f} : plus de 35 Mo, merci de choisir une autre photo."],
-"up.eType":["{f}: không phải ảnh. Hiện tại chỉ nhận ảnh thôi nhé.","{f}: not a photo. Only photos can be shared.","{f} : ce n’est pas une photo. Seules les photos sont acceptées."],
+"up.eType":["{f}: không phải ảnh hay clip, quý khách chọn tệp khác nhé.","{f}: not a photo or video, please choose another file.","{f} : ni photo ni vidéo, merci de choisir un autre fichier."],
+"up.eBigV":["{f}: clip lớn hơn 2 GB, quý khách cắt ngắn rồi gửi lại nhé.","{f}: video larger than 2 GB, please trim it and try again.","{f} : vidéo de plus de 2 Go, merci de la raccourcir puis de réessayer."],
+"up.sendv":["Đang gửi clip {i}/{n} · {p}%. Quý khách giữ trang này mở đến khi xong nhé.","Sending video {i} of {n} · {p}%. Please keep this page open until it’s done.","Envoi de la vidéo {i} sur {n} · {p} %. Gardez cette page ouverte jusqu’à la fin."],
+"up.wait":["Mạng đang chập chờn, tụi mình sẽ gửi tiếp clip {i}/{n} khi có mạng lại…","Connection lost, video {i} of {n} will resume when you’re back online…","Connexion perdue, la vidéo {i} sur {n} reprendra dès le retour du réseau…"],
 "up.sending":["Đang gửi {i}/{n}…","Sending {i} of {n}…","Envoi {i} sur {n}…"],
-"up.done":["Cảm ơn quý khách! Tụi mình đã nhận {n} ảnh. Khi ảnh được duyệt, quý khách sẽ nhận được email báo.","Thank you! We’ve received {n} photo(s). You’ll get an email once they’re approved.","Merci ! Nous avons bien reçu {n} photo(s). Vous recevrez un e-mail dès leur validation."],
-"up.part":["Đã gửi {ok}/{n} ảnh. Những ảnh bị lỗi, quý khách thử gửi lại sau nhé.","{ok} of {n} photos sent. Please try the failed ones again later.","{ok} photo(s) sur {n} envoyée(s). Réessayez plus tard pour les autres."],
+"up.done":["Cảm ơn quý khách! Tụi mình đã nhận {n} tệp. Khi được duyệt, quý khách sẽ nhận được email báo.","Thank you! We’ve received {n} file(s). You’ll get an email once they’re approved.","Merci ! Nous avons bien reçu {n} fichier(s). Vous recevrez un e-mail dès leur validation."],
+"up.part":["Đã gửi {ok}/{n} tệp. Những tệp bị lỗi, quý khách thử gửi lại sau nhé.","{ok} of {n} files sent. Please try the failed ones again later.","{ok} fichier(s) sur {n} envoyé(s). Réessayez plus tard pour les autres."],
 "up.fail":["Chưa gửi được. Quý khách kiểm tra mạng rồi thử lại nhé.","Couldn’t send. Please check your connection and try again.","Échec de l’envoi. Vérifiez votre connexion et réessayez."],
 "a5l":["","Map key: KHU VỰC TỔ CHỨC TIỆC CƯỚI NGOÀI TRỜI = outdoor reception area · KHU VỰC HỒ BƠI = pool · Sảnh chờ = waiting lounge · Sảnh đón khách = reception lobby · Cầu thang = stairs.","Légende : KHU VỰC TỔ CHỨC TIỆC CƯỚI NGOÀI TRỜI = espace de réception extérieur · KHU VỰC HỒ BƠI = piscine · Sảnh chờ = salon d’attente · Sảnh đón khách = hall d’accueil · Cầu thang = escalier."]
 };
@@ -1910,6 +1913,8 @@ asBtn.addEventListener("click",function(){AS.on=!AS.on;if(AS.on)asStart();else a
 /* Thêm ảnh vào từng danh mục: đường dẫn ảnh trong mảng tương ứng. */
 var ALBUMS={family:{bw:[],bg:[],ff:[],det:[],more:[],fromguests:[]},wed:{bw:[],bg:[],guests:[],det:[],more:[],fromguests:[]}};
 var B53={};
+/* video whose Drive thumbnail is not ready yet: a plain dark 16:9 tile (the ▶ sits on top) */
+var VIDPH="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Crect width='16' height='9' fill='%23222'/%3E%3C/svg%3E";
 function b53render(key){
   var box=$("#b53-"+key),st=B53[key]||(B53[key]={c:null}),grid=$(".b53grid",box),al=ALBUMS[key],cats=Object.keys(al);
   grid.innerHTML="";grid.classList.remove("strip");grid.style.height="";grid.classList.toggle("land",!st.c);grid.classList.toggle("n5",!st.c&&cats.length===5);
@@ -1931,7 +1936,7 @@ function b53render(key){
       hd.children[0].textContent=tr(key==="wed"?"p.wed":"p.fam");hd.children[1].textContent=tr("b."+st.c);hd.children[2].textContent=list.length+" "+tr("b.count");
       hd.children[3].textContent=tr(matchMedia("(max-width:760px)").matches?"b.scrollm":"b.scroll");host.appendChild(hd)}
     list.forEach(function(x){var f=document.createElement("figure");var im=document.createElement("img");im.loading="lazy";im.decoding="async";im.alt=tr("b."+x[0]);var e=x[1];
-    if(typeof e==="string")im.src=e;else{im.src=e.src;if(e.vid){im.dataset.lbVid=e.vid;f.className="v"}else if(e.full)im.dataset.full=e.full;if(e.fb)im.onerror=function(){if(!im.dataset.fb){im.dataset.fb=1;im.src=e.fb}}}
+    if(typeof e==="string")im.src=e;else{im.src=e.src;if(e.vid){im.dataset.lbVid=e.vid;f.className="v"}else if(e.full)im.dataset.full=e.full;if(e.fb)im.onerror=function(){if(!im.dataset.fb){im.dataset.fb=1;im.src=e.fb}else if(e.vid&&!im.dataset.ph){im.dataset.ph=1;im.src=VIDPH}}}
     if(strip){figs.push(f);im.addEventListener("load",function(){if(im.naturalWidth){f.style.aspectRatio=im.naturalWidth+"/"+im.naturalHeight;b53relay()}})}
     f.appendChild(im);host.appendChild(f)});
     if(strip){var nx=null,ci=cats.indexOf(st.c);for(var q=1;q<cats.length;q++){var cc=cats[(ci+q)%cats.length];if(al[cc].length){nx=cc;break}}
@@ -2597,11 +2602,13 @@ var G=window.G=(function(){
   tab.hidden=false;
   var form=$("#upform"),inp=$("#upfiles"),sel=$("#upsel"),msg=$("#upmsg"),ring=$("#upring"),ov=$("#upov"),bar=$("#upbar"),pct=$("#uppct"),cnt=$("#upcnt"),go=$(".upgo",form);
   var RG={done:0,n:1,t0:0,shown:0,raf:0};
-  function ringDraw(){var cur=RG.done<RG.n?.9*(1-Math.exp(-(performance.now()-RG.t0)/5000)):0,target=Math.min(1,(RG.done+cur)/RG.n);
+  function ringDraw(){var cur=RG.done<RG.n?(RG.real!=null?RG.real:.9*(1-Math.exp(-(performance.now()-RG.t0)/5000))):0,target=Math.min(1,(RG.done+cur)/RG.n);
     RG.shown+=(target-RG.shown)*.12;if(target>=1&&RG.shown>.995)RG.shown=1;bar.style.strokeDashoffset=(326.7*(1-RG.shown)).toFixed(1);pct.textContent=Math.round(RG.shown*100)+"%";
     if(RG.shown<1||RG.done<RG.n)RG.raf=requestAnimationFrame(ringDraw)}
   $(".upsee").addEventListener("click",function(){setTimeout(function(){if(typeof B53!=="undefined"&&B53.wed){B53.wed.c="fromguests";b53render("wed")}},0)});
-  var MAXN=50,MAXV=35*1024*1024,last=null;
+  var MAXN=50,MAXV=35*1024*1024,MAXVID=2*1024*1024*1024,last=null,busy=false;
+  /* leaving the page mid-upload loses the video in flight: ask first */
+  addEventListener("beforeunload",function(e){if(busy){e.preventDefault();e.returnValue=""}});
   function fmt(k,o){var t=tr(k);for(var x in o)t=t.split("{"+x+"}").join(o[x]);return t}
   function say(t,cls){msg.textContent=t;msg.className="upmsg"+(cls?" "+cls:"")}
   var PICK=[];
@@ -2609,13 +2616,37 @@ var G=window.G=(function(){
   upLang=function(){selText();if(last)say(fmt(last[0],last[1]),last[2])};
   selText();
   function isImg(f){return /^image\//.test(f.type)||/\.(heic|heif|jpe?g|png|webp|gif)$/i.test(f.name)}
+  function isVid(f){return /^video\//.test(f.type)||/\.(mp4|mov|m4v|webm|3gp|mkv|avi)$/i.test(f.name)}
+  function tooBig(f){return f.size>(isVid(f)?MAXVID:MAXV)}
   inp.addEventListener("change",function(){var big=null,many=false,bad=null;last=null;say("");
     [].slice.call(inp.files).forEach(function(f){if(PICK.some(function(g){return g.name===f.name&&g.size===f.size&&g.lastModified===f.lastModified}))return;
-      if(!isImg(f)){bad=bad||f.name;return}if(f.size>MAXV){big=big||f.name;return}if(PICK.length>=MAXN){many=true;return}PICK.push(f)});
+      if(!isImg(f)&&!isVid(f)){bad=bad||f.name;return}if(tooBig(f)){big=big||f;return}if(PICK.length>=MAXN){many=true;return}PICK.push(f)});
     inp.value="";selText();
-    if(bad){last=["up.eType",{f:bad},"err"];say(fmt("up.eType",{f:bad}),"err")}else if(big){last=["up.eBig",{f:big},"err"];say(fmt("up.eBig",{f:big}),"err")}else if(many){last=["up.eMany",{},"err"];say(tr("up.eMany"),"err")}});
+    if(bad){last=["up.eType",{f:bad},"err"];say(fmt("up.eType",{f:bad}),"err")}else if(big){var bk=isVid(big)?"up.eBigV":"up.eBig";last=[bk,{f:big.name},"err"];say(fmt(bk,{f:big.name}),"err")}else if(many){last=["up.eMany",{},"err"];say(tr("up.eMany"),"err")}});
   /* photos are re-drawn at max 2560 px as JPEG: smaller uploads, and the GPS location stored inside the photo is dropped */
-  function mimeOf(f){if(f.type)return f.type;var x=(f.name.match(/\.(\w+)$/)||[])[1]||"";x=x.toLowerCase();return x==="heic"||x==="heif"?"image/"+x:x==="png"?"image/png":x==="webp"?"image/webp":x==="gif"?"image/gif":"image/jpeg"}
+  function mimeOf(f){if(f.type)return f.type;var x=(f.name.match(/\.(\w+)$/)||[])[1]||"";x=x.toLowerCase();
+    if(isVid(f))return x==="mov"?"video/quicktime":x==="webm"?"video/webm":x==="3gp"?"video/3gpp":x==="mkv"?"video/x-matroska":x==="avi"?"video/x-msvideo":"video/mp4";
+    return x==="heic"||x==="heif"?"image/"+x:x==="png"?"image/png":x==="webp"?"image/webp":x==="gif"?"image/gif":"image/jpeg"}
+  /* videos skip Apps Script (35 MB cap): the script hands back a Google Drive resumable-upload link and the
+     browser sends the file straight into Drive in 8 MB pieces. A dropped connection resumes from the last piece. */
+  var CH=8*1024*1024;
+  function xput(url,hdr,body,onp){return new Promise(function(res){var x=new XMLHttpRequest();x.open("PUT",url);for(var h in hdr)x.setRequestHeader(h,hdr[h]);
+    if(onp&&x.upload)x.upload.onprogress=function(e){onp(e.loaded)};
+    x.onload=function(){res({s:x.status,r:x.status===308?x.getResponseHeader("Range"):null,t:x.responseText})};x.onerror=x.ontimeout=function(){res({s:0})};x.timeout=300000;x.send(body)})}
+  function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+  function sendVideo(f,o,j,n){var size=f.size,url=null,at=0,want=0,tries=0;
+    function prog(b){RG.real=Math.min(.999,b/size);var p=Math.floor(RG.real*100);last=["up.sendv",{i:j+1,n:n,p:p},""];say(fmt("up.sendv",{i:j+1,n:n,p:p}))}
+    function next(r){/* 308 = piece kept, Range tells how far Drive has; 200/201 = whole file in, body has its id */
+      if(r.s===200||r.s===201){try{return JSON.parse(r.t).id}catch(e){throw 0}}
+      if(r.s===308){tries=0;at=r.r?Number(r.r.split("-")[1])+1:want;return step()}
+      if(r.s===404||r.s===410||tries>=12)throw 0;
+      tries++;if(!r.s||r.s>=500){last=["up.wait",{i:j+1,n:n},""];say(fmt("up.wait",{i:j+1,n:n}))}
+      return sleep(Math.min(30000,1500*Math.pow(2,tries))).then(function(){want=at;return xput(url,{"Content-Range":"bytes */"+size},null)}).then(next)}
+    function step(){var end=Math.min(size,at+CH);want=end;prog(at);
+      return xput(url,{"Content-Range":"bytes "+at+"-"+(end-1)+"/"+size},f.slice(at,end),function(b){prog(at+b)}).then(next)}
+    var q={};for(var k in o)q[k]=o[k];q.act="vstart";q.size=size;q.origin=location.origin;
+    return post(q).then(function(r){if(!r||!r.ok||!r.url)throw 0;url=r.url;return step()})
+      .then(function(id){var d={};for(var k in o)d[k]=o[k];d.act="vdone";d.id=id;return post(d)})}
   function b64(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1]||"")};r.onerror=rej;r.readAsDataURL(f)})}
   /* text/plain body = no CORS preflight; Apps Script answers through a redirect that fetch follows */
   /* each file waits at most 3 min (originals can be large); on a timeout or network error it is sent once more */
@@ -2631,19 +2662,21 @@ var G=window.G=(function(){
     if(files.length>MAXN)return err("up.eMany");
     if(!form.ok.checked)return err("up.eOk");
     for(var j=0;j<files.length;j++){var f=files[j];
-      if(!isImg(f))return err("up.eType",{f:f.name});
-      if(f.size>MAXV)return err("up.eBig",{f:f.name})}
-    go.disabled=true;var ok=0,n=files.length;
+      if(!isImg(f)&&!isVid(f))return err("up.eType",{f:f.name});
+      if(tooBig(f))return err(isVid(f)?"up.eBigV":"up.eBig",{f:f.name})}
+    /* photos first, videos last (the long ones), so the owner email goes out with the last file */
+    files=files.filter(function(f){return !isVid(f)}).concat(files.filter(isVid));
+    go.disabled=true;busy=true;var ok=0,n=files.length;
     cancelAnimationFrame(RG.raf);RG.done=0;RG.n=n;RG.t0=performance.now();RG.shown=0;ring.className="upring";ov.classList.remove("out");ov.hidden=false;cnt.textContent="0/"+n;RG.raf=requestAnimationFrame(ringDraw);
     var base={name:String(fd.get("name")||"").trim(),email:email,msg:String(fd.get("msg")||"").trim(),lang:lang,ok:true,website:String(fd.get("website")||""),batch:Date.now().toString(36)+Math.random().toString(36).slice(2,8),n:n};
     var chain=Promise.resolve();
-    files.forEach(function(f,j){chain=chain.then(function(){last=["up.sending",{i:j+1,n:n},""];say(fmt("up.sending",{i:j+1,n:n}));
-      return b64(f).then(function(d){var o={};for(var k in base)o[k]=base[k];
-          o.fileName=f.name;o.i=j+1;o.mime=mimeOf(f);o.data=d;return post(o)})
+    files.forEach(function(f,j){chain=chain.then(function(){last=["up.sending",{i:j+1,n:n},""];say(fmt("up.sending",{i:j+1,n:n}));RG.real=null;
+      var o={};for(var k in base)o[k]=base[k];o.fileName=f.name;o.i=j+1;o.mime=mimeOf(f);
+      return (isVid(f)?sendVideo(f,o,j,n):b64(f).then(function(d){o.data=d;return post(o)}))
         .then(function(r){if(r&&r.ok)ok++;else throw 0})
         .catch(function(){})
-        .then(function(){RG.done=j+1;RG.t0=performance.now();cnt.textContent=(j+1)+"/"+n;cancelAnimationFrame(RG.raf);RG.raf=requestAnimationFrame(ringDraw)})})});
-    chain.then(function(){go.disabled=false;ring.classList.add(ok===n?"ok":"bad");cnt.textContent=ok+"/"+n;
+        .then(function(){RG.done=j+1;RG.real=null;RG.t0=performance.now();cnt.textContent=(j+1)+"/"+n;cancelAnimationFrame(RG.raf);RG.raf=requestAnimationFrame(ringDraw)})})});
+    chain.then(function(){go.disabled=false;busy=false;ring.classList.add(ok===n?"ok":"bad");cnt.textContent=ok+"/"+n;
       (function wait(){if(RG.shown<1){setTimeout(wait,100);return}setTimeout(function(){ov.classList.add("out");setTimeout(function(){ov.hidden=true},620)},1000)})();
       if(ok===n){last=["up.done",{n:n},"ok"];form.reset();PICK=[];selText()}else if(ok)last=["up.part",{ok:ok,n:n},"err"];else last=["up.fail",{},"err"];
       say(fmt(last[0],last[1]),last[2])})});
@@ -2652,7 +2685,7 @@ var G=window.G=(function(){
 guestLoad=function(){if(!GUEST_API||guestLoad.done)return;guestLoad.done=true;
   fetch(GUEST_API+"?action=list",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
     var all=((d&&d.items)||[]).filter(function(x){return /^[\w-]{10,}$/.test(x.id)}),one=function(x){var t="https://drive.google.com/thumbnail?id="+x.id+"&sz=";
-      return {src:t+"w800",full:t+"w2000",fb:"https://lh3.googleusercontent.com/d/"+x.id+"=w800"}};
+      var o={src:t+"w800",full:t+"w2000",fb:"https://lh3.googleusercontent.com/d/"+x.id+"=w800"};if(x.v)o.vid=x.id;return o};
     ALBUMS.family.fromguests=all.filter(function(x){return x.g}).map(one);
     ALBUMS.wed.fromguests=all.filter(function(x){return !x.g}).map(one);
     b53render("family");b53render("wed")}).catch(function(){guestLoad.done=false})};
