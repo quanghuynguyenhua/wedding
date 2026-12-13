@@ -607,6 +607,7 @@ html.b53end #wedding{padding-bottom:0}
 .b53ttl,.b53fin{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:min(44vw,560px);padding-left:clamp(60px,6vw,96px)}
 .b53ttl small,.b53fin small{font:400 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
 .b53ttl h3,.b53fin button{font:600 clamp(34px,5.2vw,76px)/1 var(--sans);letter-spacing:-.035em;text-transform:uppercase;color:var(--ink);margin:18px 0 0;text-align:left;padding:0}
+.b53ttl h3{max-width:min(48vw,720px)}  /* long album names (EN/FR) wrap instead of running under the first photo */
 .b53ttl p{margin:16px 0 0;font:italic 400 clamp(17px,1.6vw,22px)/1.3 var(--serif);color:var(--mute)}
 .b53ttl i{margin-top:44px;font:400 12px/1 var(--sans);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:12px}
 .b53ttl i::after{content:"";width:54px;height:1px;background:currentColor;transform-origin:left;animation:b53hint 1.8s ease-in-out infinite}
@@ -1402,7 +1403,7 @@ body{font:400 15.5px/1.75 var(--sans)}
         <label class="upfile"><input type="file" id="upfiles" accept="image/*,video/*" multiple><span class="upbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5.2-5.2a1 1 0 0 0-1.4 0L5 20"/></svg><span data-t="up.pick">Chọn ảnh</span></span><span class="upsel" id="upsel"></span></label>
         <p class="uplim" data-t="up.lim"></p>
         <label class="upok"><input type="checkbox" name="ok"><span data-t="up.ok"></span></label>
-        <div class="upbtns"><button class="pill upgo" type="submit"><span data-t="up.go">Gửi ảnh</span> →</button><button class="pill upsee" type="button" data-w="photos" data-ptab="wed"><span data-t="up.see">Xem Ảnh từ khách</span> →</button></div>
+        <div class="upbtns"><button class="pill upgo" type="submit"><span data-t="up.go">Gửi</span> →</button><button class="pill upsee" type="button" data-w="photos" data-ptab="wed"><span data-t="up.see">Xem Ảnh & Clip từ khách</span> →</button></div>
         <div class="upov" id="upov" hidden><div class="upring" id="upring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52"/><circle class="bar" id="upbar" cx="60" cy="60" r="52"/></svg><div class="upnum"><b id="uppct">0%</b><small id="upcnt"></small></div></div></div>
         <p class="upmsg" id="upmsg" role="status" aria-live="polite"></p>
       </form>
@@ -1503,8 +1504,8 @@ var T={
 "b.det":["Chi tiết","Details","Détails"],
 "b.guests":["Khách mời","Guests","Invités"],
 "b.more":["Khác","More","Plus"],
-"b.fromguests":["Ảnh từ khách","From our guests","Photos de nos invités"],
-"b.fromguests2":["Ảnh\ntừ khách","From\nour guests","Photos de\nnos invités"],
+"b.fromguests":["Ảnh & Clip từ khách","Photos & Videos from Our Guests","Photos et vidéos de nos invités"],
+"b.fromguests2":["Ảnh & Clip\ntừ khách","Photos & Videos\nfrom Our Guests","Photos et vidéos\nde nos invités"],
 "up.cta":["Chia sẻ ảnh","Share photos","Partager vos photos"],
 "b.soon":["Sắp có","Coming soon","Bientôt"],
 "b.empty":["Ảnh sẽ được cập nhật sau ngày cưới","Photos will be added after the wedding","Les photos seront ajoutées après le mariage"],
@@ -1656,12 +1657,12 @@ var T={
 "b.close":["Đóng","Close","Fermer"],
 "a4l":["Chú thích sơ đồ: Motorbike parking = bãi giữ xe máy · Car parking = bãi giữ xe ô tô · Main Entrance = cổng chính · City Entrance = lối vào phía trung tâm thành phố.","","Légende : Motorbike parking = parking motos · Car parking = parking voitures · Main Entrance = entrée principale · City Entrance = entrée côté centre-ville."],
 "up.t":["Chia sẻ ảnh & clip từ quý khách","Share Your Photos & Videos","Partagez vos photos et vidéos"],
-"up.intro":["Quý khách có ảnh hay clip đẹp trong đám cưới, hãy gửi cho Huy & Trang nhé. Khi được chọn, ảnh và clip sẽ hiện trong mục Ảnh từ khách của album Lễ gia tiên hoặc Tiệc cưới và quý khách sẽ nhận được email thông báo.","Have lovely photos or videos from the wedding? Please send them to Huy & Trang. Once selected, they’ll appear under From our guests in the Family Ceremony or Wedding album and you’ll receive an email.","Vous avez de belles photos ou vidéos du mariage ? Envoyez-les à Huy & Trang. Une fois sélectionnées, elles apparaîtront dans la rubrique Photos de nos invités de l’album Cérémonie familiale ou Mariage et vous recevrez un e-mail."],
+"up.intro":["Quý khách có ảnh hay clip đẹp trong đám cưới, hãy gửi cho Huy & Trang nhé. Khi được chọn, ảnh và clip sẽ hiện trong mục Ảnh & Clip từ khách của album Lễ gia tiên hoặc Tiệc cưới và quý khách sẽ nhận được email thông báo.","Have lovely photos or videos from the wedding? Please send them to Huy & Trang. Once selected, they’ll appear under Photos & Videos from Our Guests in the Family Ceremony or Wedding album and you’ll receive an email.","Vous avez de belles photos ou vidéos du mariage ? Envoyez-les à Huy & Trang. Une fois sélectionnées, elles apparaîtront dans la rubrique Photos et vidéos de nos invités de l’album Cérémonie familiale ou Mariage et vous recevrez un e-mail."],
 "up.name":["Họ tên *","Your name *","Votre nom *"],
 "up.req":["* Bắt buộc","* Required","* Obligatoire"],
 "up.eName":["Quý khách vui lòng nhập họ tên.","Please enter your name.","Veuillez saisir votre nom."],
-"up.see":["Xem Ảnh từ khách","See guests’ photos","Voir les photos des invités"],
-"up.seem":["Ảnh từ khách","Guests’ photos","Photos des invités"],
+"up.see":["Xem Ảnh & Clip từ khách","See Guests’ Photos & Videos","Voir les photos et vidéos des invités"],
+"up.seem":["Ảnh & Clip từ khách","Guests’ Photos & Videos","Photos et vidéos des invités"],
 "up.email":["Email *","Email *","E-mail *"],
 "up.msg":["Lời nhắn","Message","Message"],
 "up.pick":["Chọn ảnh / clip","Choose photos / videos","Choisir photos / vidéos"],
@@ -1767,7 +1768,8 @@ var LB=(function(){
     if(el.tagName==="VIDEO")return {t:"vid",src:el.currentSrc||el.src};
     if(el.tagName==="svg")return {t:"node",el:el};
     return {t:"img",src:el.dataset.full||el.currentSrc||el.getAttribute("src")||el.dataset.src,alt:el.alt||""}}
-  function render(){var it=items[i],n;stage.classList.remove("zoom");stage.innerHTML="";
+  function render(){var it=items[i],n;stage.classList.remove("zoom");$$("video",stage).forEach(clipFree);stage.innerHTML="";
+    if(it.t==="frame")clipHold("lb");else clipFree("lb");
     if(it.t==="img"){n=new Image();n.alt=it.alt;n.decoding="async";n.src=it.src}
     else if(it.t==="vid"){n=document.createElement("video");n.controls=true;n.playsInline=true;n.setAttribute("playsinline","");n.autoplay=true;n.src=it.src}
     else if(it.t==="frame"){n=document.createElement("iframe");n.allow="autoplay; fullscreen";n.setAttribute("allowfullscreen","");n.src=it.src}
@@ -1783,7 +1785,7 @@ var LB=(function(){
     document.documentElement.classList.add("lbon");
     try{var st={};var h=history.state||{};for(var key in h)st[key]=h[key];st.lb=1;history.pushState(st,"");pushed=true}catch(e){pushed=false}
     $("#lbx").focus({preventScroll:true})}
-  function close(fromPop){if(!isOpen)return;isOpen=false;box.hidden=true;stage.innerHTML="";document.documentElement.classList.remove("lbon");
+  function close(fromPop){if(!isOpen)return;isOpen=false;box.hidden=true;$$("video",stage).forEach(clipFree);stage.innerHTML="";clipFree("lb");document.documentElement.classList.remove("lbon");
     if(pushed&&!fromPop){pushed=false;history.back()}pushed=false}
   function zoomAt(img,e){if(stage.classList.contains("zoom")){stage.classList.remove("zoom");img.style.width="";return}
     var r=img.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height,w=Math.max(r.width*2.2,Math.min(img.naturalWidth||0,r.width*3));
@@ -1841,15 +1843,25 @@ function muteSave(){try{if(userMuted)sessionStorage.setItem("qhtt-mute","1");els
 var bgPaused=false,TOUCHDEV=matchMedia("(hover:none) and (pointer:coarse)").matches;
 /* phones & tablets only: stop the music when the screen locks or the tab is in the background, resume when they come back */
 function bgPause(){if(!TOUCHDEV||!hasMusic||au.paused)return;bgPaused=true;clearInterval(fadeT);au.pause()}
-function bgResume(){if(!bgPaused||userMuted)return;bgPaused=false;au.volume=0;au.play().then(function(){snd.classList.remove("off");fadeTo(VOL,1500)}).catch(function(){bgPaused=true})}
+function bgResume(){if(!bgPaused||userMuted||clipSet.length)return;bgPaused=false;au.volume=0;au.play().then(function(){snd.classList.remove("off");fadeTo(VOL,1500)}).catch(function(){bgPaused=true})}
 document.addEventListener("visibilitychange",function(){if(document.hidden)bgPause();else bgResume()});
 addEventListener("pagehide",bgPause);addEventListener("blur",function(){if(document.hidden)bgPause()});
 addEventListener("pointerdown",function(){if(bgPaused&&!document.hidden)bgResume()});
 /* browsers only allow sound after a real tap/click: phones count touchend/click (not pointerdown), so listen to all of them and keep trying until it plays */
 var started=false,KICK=["pointerdown","pointerup","touchend","click","keydown"];
-function kick(e){if(started||userMuted)return;if(e&&e.target&&e.target.closest&&e.target.closest("#snd"))return;au.volume=0;au.play().then(function(){started=true;snd.classList.remove("off");fadeTo(VOL,1200);KICK.forEach(function(t){removeEventListener(t,kick,true)})}).catch(function(){})}
+function kick(e){if(started||userMuted||clipSet.length)return;if(e&&e.target&&e.target.closest&&e.target.closest("#snd"))return;au.volume=0;au.play().then(function(){started=true;snd.classList.remove("off");fadeTo(VOL,1200);KICK.forEach(function(t){removeEventListener(t,kick,true)})}).catch(function(){})}
 KICK.forEach(function(t){addEventListener(t,kick,{capture:true,passive:true})});
 function playMusic(){au.volume=0;au.play().then(function(){started=true;snd.classList.remove("off");fadeTo(VOL,1200)}).catch(function(){snd.classList.add("off")})}
+/* a clip with sound is showing (Drive player in the lightbox, or a <video> playing unmuted): the music fades out and pauses,
+   and comes back only when no clip is left. The Drive player is cross-origin, so "showing in the lightbox" counts as playing. */
+var clipSet=[],clipPaused=false;
+function clipHold(k){if(clipSet.indexOf(k)>=0)return;clipSet.push(k);if(clipSet.length>1)return;
+  if(!au.paused){clipPaused=true;fadeTo(0,400,function(){if(clipSet.length)au.pause()})}}
+function clipFree(k){var i=clipSet.indexOf(k);if(i<0)return;clipSet.splice(i,1);if(clipSet.length||!clipPaused)return;clipPaused=false;
+  if(userMuted||document.hidden)return;au.volume=0;au.play().then(function(){snd.classList.remove("off");fadeTo(VOL,1500)}).catch(function(){})}
+document.addEventListener("play",function(e){var v=e.target;if(v.tagName==="VIDEO"&&!v.muted)clipHold(v)},true);
+["pause","ended","emptied"].forEach(function(t){document.addEventListener(t,function(e){if(e.target.tagName==="VIDEO")clipFree(e.target)},true)});
+document.addEventListener("volumechange",function(e){var v=e.target;if(v.tagName!=="VIDEO")return;if(v.muted)clipFree(v);else if(!v.paused)clipHold(v)},true);
 snd.addEventListener("click",function(){if(!hasMusic){snd.classList.toggle("off");return}if(au.paused){userMuted=false;playMusic()}else{userMuted=true;au.pause();snd.classList.add("off")}muteSave()});
 
 
