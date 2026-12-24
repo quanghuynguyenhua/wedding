@@ -120,19 +120,22 @@ body.night .load,body.night .hint{color:#c9d3ea}
   .langs button{padding:5px 8px;font-size:11px}
   .modes{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
   .modes button{padding:9px 16px;font-size:13px}
-  /* one column on the right edge: the three route buttons (with their names) on top, the round icon buttons under them */
+  /* round icon buttons in a column on the right edge; the three route dots sit in a row above the map switch */
   .ctl{right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));gap:7px}
   .ctl button,.ctl a{width:44px;height:44px;padding:0;justify-content:center;gap:0;font-size:12px}
   .ctl .tx{display:none}
   #gmaps .gpin{width:20px;height:20px}
-  .ctl .r1 .ln,.ctl .r2 .ln,.ctl .r3 .ln{width:18px;height:18px;border-radius:50%}
+  /* route buttons: tiny coloured dots with a white ring, centred in a row above the map switch, each with a finger-sized tap area */
+  .ctl .r1,.ctl .r2,.ctl .r3{position:fixed;left:calc(50% - 22px);bottom:calc(62px + env(safe-area-inset-bottom,0px));height:40px;border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .ctl .r1{left:calc(50% - 66px)}.ctl .r3{left:calc(50% + 22px)}
+  .ctl .r1 .ln,.ctl .r2 .ln,.ctl .r3 .ln{box-sizing:border-box;width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 5px rgba(40,60,70,.4)}
   .card{left:var(--gut);right:70px;width:auto;bottom:calc(122px + env(safe-area-inset-bottom,0px));padding:10px 40px 10px 14px;border-radius:14px}
   .card p{font-size:12.5px;margin-top:4px}
   .lbl span{font-size:11px;padding:2px 8px 3px}
   .lbl::after{height:10px}
   .hint{top:auto;bottom:calc(122px + env(safe-area-inset-bottom,0px));font-size:11.5px}
   .ts{height:18%}
-  /* bottom left, just above the map switch; after a few seconds it folds into a round magnifier button */
+  /* under the title; after a few seconds it folds into a round magnifier button */
   .seat{left:var(--gut);right:12px;width:auto;padding:5px;border-radius:22px;z-index:7;transition:width .3s,right .3s,border-radius .3s}
   .seat input{font-size:16px;padding:6px 0}
   .seat ul{max-height:38vh}
@@ -246,7 +249,7 @@ const T={
   "z.cocktail":["Bàn cocktail","Cocktail Tables","Mange-debout"],
   "z.gallery":["Tường ảnh","Gallery Wall","Mur de photos"],
   "z.welcome":["Bàn đón khách","Welcome Table","Table d’accueil"],
-  "z.backdrop":["Photobooth Check-in","Check-in Photobooth","Photobooth d’accueil"],
+  "z.backdrop":["Backdrop Check-in","Check-in Backdrop","Photocall d’accueil"],
   "z.gate":["Cổng chính","Main Entrance","Entrée principale"],
   "z.car":["Bãi xe ô tô","Car Parking","Parking voitures"],
   "z.moto":["Bãi xe máy","Motorbike Parking","Parking motos"],
@@ -267,7 +270,7 @@ const T={
   "st.ph":["Tìm tên của bạn…","Find your name…","Cherchez votre nom…"],
   "st.clear":["Xoá tìm kiếm","Clear search","Effacer la recherche"],
   "st.none":["Không thấy tên trong danh sách.","Your name isn’t on the list.","Votre nom n’est pas dans la liste."],
-  "st.ngan":["Khách của Ông Ngạn","Guests of Mr Ngạn","Invités de M. Ngạn"],
+  "st.ngan":["Khách của ba cô dâu","Guests of the Bride’s Father","Invités du père de la mariée"],
   "st.ngan.p":["Chọn nhóm của bạn","Choose your group","Choisissez votre groupe"],
   "st.found":["Chỗ ngồi của bạn","Your Seat","Votre place"],
   "st.table":["Bàn {n}","Table {n}","Table {n}"],
@@ -283,7 +286,7 @@ const T={
   "gn.ng3":["Gia đình ngoại cô dâu","Bride’s Maternal Family","Famille maternelle de la mariée"],
   "gn.ng4":["Nhà nội mẹ cô dâu","Bride’s Mother’s Paternal Family","Famille paternelle de la mère de la mariée"],
   "gn.ng6":["Nhà ngoại mẹ cô dâu","Bride’s Mother’s Maternal Family","Famille maternelle de la mère de la mariée"],
-  "gn.ng7":["Bà Sang & bạn","Mrs Sang & Friends","Mme Sang et ses amis"],
+  "gn.ng7":["Bà Sang và các cháu","Mrs Sang & Family","Mme Sang et sa famille"],
   "gn.ng8":["Bạn BTX mẹ cô dâu","Bride’s Mother’s Bùi Thị Xuân Friends","Amis de lycée (Bùi Thị Xuân) de la mère de la mariée"],
   "gn.nt1":["Gia đình chú rể","Groom’s Family","Famille du marié"],
   "gn.nt2":["Họ hàng chú rể","Groom’s Relatives","Proches du marié"],
@@ -841,7 +844,7 @@ const SNAP={"ng":{"1":["VC chi Tu","Bao Han","chi Lan","Xu (con chi Lan)","chi L
 const SHEET='https://docs.google.com/spreadsheets/d/1C3fFXTiP38kh7UCCh8QMImRCGeD7G_-P8V1Zuu8TK_g/gviz/tq?tqx=out:csv&headers=0&gid=';
 const GTAB={ng:{1:21,2:24,3:1,4:16,5:17,6:23,7:6,8:22},nt:{1:3,2:4,3:5,4:10,5:11,6:9,7:15,8:8}};   // sheet group → table number
 const GKEY={ng:{1:'gn.ng1',2:'gn.ng1',3:'gn.ng3',4:'gn.ng4',5:'gn.ng4',6:'gn.ng6',7:'gn.ng7',8:'gn.ng8'},nt:{1:'gn.nt1',2:'gn.nt2',3:'gn.nt2',4:'gn.nt2',5:'gn.nt5',6:'gn.nt1',7:'gn.nt7',8:'gn.nt8'}};
-const NGAN=[{k:'st.g.fam',t:[2],col:'#5b4fc4'},{k:'st.g.col',t:[7,12,13],col:'#5b4fc4'},{k:'st.g.fri',t:[14,18,19,20],col:'#5b4fc4'}];   // ba Ngạn's guests are not on the sheet
+const NGAN=[{k:'st.g.fam',t:[2,7],col:'#5b4fc4'},{k:'st.g.col',t:[12,13,14,18],col:'#5b4fc4'},{k:'st.g.fri',t:[19,20],col:'#5b4fc4'}];   // ba Ngạn's guests are not on the sheet
 const SIDE_COL={ng:'#c2457a',nt:'#12876a'},NGAN_COL='#5b4fc4';   // the colours of the seating plan: pink = mẹ Hà's guests, teal = groom's side, purple = ba Ngạn's guests
 const TBY={};TABLES.forEach(t=>TBY[t.n]=t);
 /* table numbers on little white discs above each table */
