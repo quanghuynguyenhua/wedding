@@ -429,9 +429,9 @@ html.galon,html.galon body{overflow:hidden}
 .tl p{color:var(--mute);font-size:14.5px}
 .tl .day{display:block;border:0;padding:34px 0 6px;grid-template-columns:1fr}
 .menu{max-width:520px;margin:0 auto;text-align:center;border:1px solid var(--line);padding:clamp(28px,5vw,48px) 20px}
-.menu h3{font-size:15px;font-family:var(--sans);font-weight:500;letter-spacing:.24em;text-transform:uppercase;margin-top:26px}
+.menu h3{font-size:15px;font-family:var(--sans);font-weight:600;letter-spacing:.24em;text-transform:uppercase;margin-top:26px}
 .menu h3:first-of-type{margin-top:6px}
-.menu p{font:400 19px/1.45 var(--serif);color:var(--ink);margin:6px 0 0}
+.menu p{font:400 14px/1.6 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:8px 0 0;text-wrap:balance}
 .menu .mc+.mc{margin-top:44px}
 .menu .mc h3{margin-top:0;margin-bottom:14px}
 .faq{max-width:680px;margin:0 auto}
@@ -441,6 +441,7 @@ html.galon,html.galon body{overflow:hidden}
 .faq summary::after{content:"+";position:absolute;right:4px;top:16px;font:300 24px/1 var(--sans);transition:transform .3s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{padding:0 0 22px;color:#4a4742;max-width:60ch}
+.faq .pal{display:flex;gap:14px;margin:-6px 0 26px}.faq .pal i{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
 .faq .faqmap{display:block;margin:0 0 26px;border:1px solid var(--line);background:#fff;cursor:zoom-in}
 .faq .faqmap img{display:block;width:100%;height:auto}
 .faq .maplegend{padding:0;margin:-14px 0 26px;font-size:14px;color:var(--mute)}.faq .maplegend:empty{display:none}
@@ -671,7 +672,7 @@ html.b53end #wedding{padding-bottom:0}
 @media (min-width:761px){.dfaq .ttl h2{font-size:clamp(18px,1.8vw,24px)}}
 @media (max-width:760px){.mapbtn .pill{width:min(290px,100%);justify-content:center;box-sizing:border-box}}
 .maplink{cursor:pointer}.maplink:hover rect{fill:#fff6ef}
-.maptop{margin:0 0 34px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.maptop .pill{margin-top:0}
+.maptop{margin:0 0 34px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.maptop .pill{margin-top:0}.maptop .brk{flex-basis:100%;height:0}@media (max-width:760px){.maptop .brk{display:none}}
 .pill svg{width:15px;height:15px;flex:none}
 .mapnext{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}.mapnext .pill{margin-top:0}
 .pinbob{animation:bob 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
@@ -836,7 +837,7 @@ body{font:400 15.5px/1.75 var(--sans)}
 .tl h3{font-size:15.5px}
 .tl p{font-size:13px}
 .menu h3{font-size:12.5px}
-.menu p{font:400 15.5px/1.4 var(--serif)}
+.menu p{font-size:12px;letter-spacing:.12em}
 .menu .mc+.mc{margin-top:34px}
 .faq summary{font:400 15.5px/1.35 var(--serif)}
 .faq summary::after{font:300 22px/1 var(--sans)}
@@ -1103,7 +1104,7 @@ body{font:400 15.5px/1.75 var(--sans)}
           <a class="vlogo" href="venue3d/?mode=venue" data-v3d="venue3d/?mode=venue" data-ta="d.3dh" aria-label="Lotte Hotel Saigon: xem khách sạn và sân tiệc 3D"><img src="assets/photos/info/lotte-saigon.webp" alt="Lotte Hotels Saigon" width="640" height="309" decoding="async"></a>
           <p class="vaddr"><span data-t="d.garden">Sân vườn tầng trệt</span><br>2A-4A Tôn Đức Thắng, Phường Sài&nbsp;Gòn,<br>TP.&nbsp;Hồ&nbsp;Chí&nbsp;Minh</p>
           <div class="mapbox" style="margin-top:34px">
-            <div class="mapbtn maptop"><a class="pill" id="addcal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;dates=20261229T103000Z%2F20261229T143000Z" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg><span data-t="d.cal">Thêm vào lịch</span></a><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Lotte+Hotel+Saigon+2A-4A+Ton+Duc+Thang" target="_blank" rel="noopener"><span data-t="d.gm">Mở Google Maps</span> ↗</a><a class="pill" href="venue3d/" data-v3d="venue3d/" data-ta="d.3da" aria-label="Xem bản đồ 3D"><span data-t="d.3d">Mở bản đồ 3D</span></a></div>
+            <div class="mapbtn maptop"><a class="pill" id="addcal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;dates=20261229T103000Z%2F20261229T143000Z" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg><span data-t="d.cal">Thêm vào lịch</span></a><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Lotte+Hotel+Saigon+2A-4A+Ton+Duc+Thang" target="_blank" rel="noopener"><span data-t="d.gm">Mở Google Maps</span> ↗</a><i class="brk" aria-hidden="true"></i><a class="pill" href="venue3d/" data-v3d="venue3d/" data-ta="d.3da" aria-label="Xem bản đồ 3D"><span data-t="d.3d">Mở bản đồ 3D</span></a><a class="pill" href="venue3d/?mode=venue&amp;seat=1" data-v3d="venue3d/?mode=venue&amp;seat=1"><span data-t="d.seat">Tìm vị trí ngồi</span></a></div>
             <div class="ilwrap"><svg class="ilmap" viewBox="0 0 1000 666" role="img" aria-label="Lotte Hotel Saigon map" font-family="'Be Vietnam Pro',system-ui,sans-serif">
   <defs>
     <linearGradient id="q-land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf4e6"/><stop offset="1" stop-color="#f3e6cf"/></linearGradient>
@@ -1293,7 +1294,7 @@ body{font:400 15.5px/1.75 var(--sans)}
           <details><summary data-t="q4">Gửi xe ở đâu?</summary><p data-t="a4"></p><a class="faqmap" href="assets/photos/info/bai-giu-xe.jpg?v=b49459c0" target="_blank" rel="noopener"><img src="assets/photos/info/bai-giu-xe.jpg?v=b49459c0" alt="" loading="lazy" decoding="async"></a><p class="maplegend" data-t="a4l"></p></details>
             <details><summary data-t="q5"></summary><p data-t="a5"></p><a class="faqmap" href="assets/photos/info/loi-di-tiec-cuoi.jpg?v=6777578d" target="_blank" rel="noopener"><img src="assets/photos/info/loi-di-tiec-cuoi.jpg?v=6777578d" alt="" loading="lazy" decoding="async"></a><p class="maplegend" data-t="a5l"></p></details>
             <details><summary data-t="q2">Mấy giờ nên có mặt?</summary><p data-t="a2">Tiệc bắt đầu đón khách lúc 17:30, Thứ Ba 29.12.2026. Quý khách đến sớm một chút để trò chuyện, “thưởng” hoa, nhâm nhi cocktails và chụp hình cùng cô dâu chú rể nhé.</p></details>
-            <details><summary data-t="q3">Nên mặc gì?</summary><p data-t="a3">Tiệc ở sân vườn ngoài trời, buổi tối cuối tháng 12 ở Sài Gòn thường khá mát. Quy định trang phục (nếu có) sẽ được cập nhật tại đây.</p></details>
+            <details><summary data-t="q3">Nên mặc gì?</summary><p data-t="a3">Tiệc ở sân vườn ngoài trời, buổi tối cuối tháng 12 ở Sài Gòn thường khá mát. Tiệc không có dresscode cụ thể, nhưng trang trí và hoa sẽ được chuẩn bị theo tông màu Wimbledon:</p><div class="pal" role="img" data-ta="a3c" aria-label="Tím, xanh lá đậm, vàng, trắng, xanh lá vàng nhạt"><i style="background:#43209c"></i><i style="background:#0b6b3a"></i><i style="background:#f4cf2b"></i><i style="background:#fff"></i><i style="background:#d6e67a"></i></div></details>
             <details><summary data-t="q6">Nếu trời mưa thì sao?</summary><p data-t="a6">Quý khách đừng lo! Khu vực tổ chức tiệc có bạt che mưa nắng. Nếu trời mưa, nhân viên khách sạn Lotte sẽ che ô đưa quý khách từ sảnh khách sạn vào khu vực tiệc cưới. Nếu mưa đúng lúc đang phục vụ món ăn, khách sạn sẽ tạm dừng một chút để đảm bảo chất lượng phục vụ.</p></details>
             </div></div>
           </div>
@@ -1579,6 +1580,7 @@ var T={
 "d.note":["Bản đồ minh họa","Illustrated map","Carte illustrée"],
 "d.gm":["Mở Google Maps","Open in Google Maps","Ouvrir dans Google Maps"],
 "d.3d":["Mở bản đồ 3D","Open the 3D Map","Ouvrir le plan 3D"],
+"d.seat":["Tìm vị trí ngồi","Find Your Seat","Trouver votre place"],
 "d.3da":["Xem bản đồ 3D","See the 3D map","Voir le plan 3D"],
 "d.3dh":["Lotte Hotel Saigon: xem khách sạn và sân tiệc 3D","Lotte Hotel Saigon: see the hotel and garden in 3D","Lotte Hotel Saigon : voir l’hôtel et le jardin en 3D"],
 "m.river":["Sông Sài Gòn","Saigon River","Rivière de Saïgon"],
@@ -1647,7 +1649,8 @@ var T={
 "q2":["Mấy giờ nên có mặt?","What time should I arrive?","À quelle heure arriver ?"],
 "a2":["Tiệc bắt đầu đón khách lúc 17:30, Thứ Ba 29.12.2026. Quý khách đến sớm một chút để trò chuyện, “thưởng” hoa, nhâm nhi cocktails và chụp hình cùng cô dâu chú rể nhé.","Guests are welcomed from 5:30 PM on Tuesday, 29 December 2026. Come a little early to chat, admire the flowers, sip a cocktail and take photos with the bride and groom.","L’accueil commence à 17h30, le mardi 29 décembre 2026. Venez un peu en avance pour discuter, admirer les fleurs, siroter un cocktail et prendre des photos avec les mariés."],
 "q3":["Nên mặc gì?","What should I wear?","Quelle tenue porter ?"],
-"a3":["Tiệc ở sân vườn ngoài trời, buổi tối cuối tháng 12 ở Sài Gòn thường khá mát. Quy định trang phục (nếu có) sẽ được cập nhật tại đây.","The reception is in an outdoor garden; late-December evenings in Saigon are usually mild. Any dress code will be posted here.","La réception a lieu dans un jardin en plein air ; les soirées de fin décembre à Saïgon sont généralement douces. Un éventuel code vestimentaire sera précisé ici."],
+"a3":["Tiệc ở sân vườn ngoài trời, buổi tối cuối tháng 12 ở Sài Gòn thường khá mát. Tiệc không có dresscode cụ thể, nhưng trang trí và hoa sẽ được chuẩn bị theo tông màu Wimbledon:","The reception is in an outdoor garden; late-December evenings in Saigon are usually mild. There is no specific dress code, but the décor and flowers will follow a Wimbledon colour theme:","La réception a lieu dans un jardin en plein air ; les soirées de fin décembre à Saïgon sont généralement douces. Il n’y a pas de code vestimentaire précis, mais la décoration et les fleurs seront aux couleurs de Wimbledon :"],
+"a3c":["Tím, xanh lá đậm, vàng, trắng, xanh lá vàng nhạt","Purple, dark green, yellow, white and pale yellow-green","Violet, vert foncé, jaune, blanc et vert-jaune pâle"],
 "q6":["Nếu trời mưa thì sao?","What if it rains?","Et s’il pleut ?"],
 "a6":["Quý khách đừng lo! Khu vực tổ chức tiệc có bạt che mưa nắng. Nếu trời mưa, nhân viên khách sạn Lotte sẽ che ô đưa quý khách từ sảnh khách sạn vào khu vực tiệc cưới. Nếu mưa đúng lúc đang phục vụ món ăn, khách sạn sẽ tạm dừng một chút để đảm bảo chất lượng phục vụ.","No need to worry! The reception area is covered by a canopy against rain and sun. If it rains, Lotte staff will walk you under umbrellas from the hotel lobby to the reception area. If it rains while food is being served, service will pause briefly to keep everything at its best.","Pas d’inquiétude ! L’espace de réception est abrité par une toile contre la pluie et le soleil. En cas de pluie, le personnel du Lotte vous accompagnera sous parapluie depuis le hall de l’hôtel jusqu’à la réception. S’il pleut pendant le service, celui-ci sera brièvement interrompu afin d’en garantir la qualité."],
 "q4":["Gửi xe ở đâu?","Where can I park?","Où se garer ?"],

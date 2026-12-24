@@ -28,8 +28,7 @@ a{color:inherit;text-decoration:none}
 .ts.b{bottom:0;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
 
 .hd{position:fixed;top:14px;left:var(--gut);padding:12px 16px 11px;border-radius:14px;max-width:calc(100% - 150px);z-index:5}
-.hd h1{font:400 22px/1.15 var(--serif);margin:0;letter-spacing:.01em}
-.hd p{margin:2px 0 0;font-size:12.5px;color:var(--mute)}
+.hd h1{font:400 20px/1.2 var(--serif);margin:0;letter-spacing:.01em;white-space:nowrap}
 .proto{display:inline-block;margin-top:6px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--hy);border:1px solid rgba(179,38,30,.35);border-radius:99px;padding:1px 8px}
 .langs{position:fixed;top:14px;right:16px;border-radius:99px;padding:8px 0;min-width:52px;text-align:center;z-index:5;font-size:12.5px;font-weight:500;letter-spacing:.1em;cursor:pointer}
 .langs:hover{border-color:#cfc8bd}
@@ -95,7 +94,15 @@ body.night .load,body.night .hint{color:#c9d3ea}
 .seat input::placeholder{color:var(--mute)}
 .seat .clr{border:0;background:none;width:30px;height:30px;border-radius:50%;cursor:pointer;color:var(--mute);font-size:18px;line-height:1;flex:none}
 .seat .clr:hover{background:var(--soft)}
-.seat ul{list-style:none;margin:6px 0 0;padding:0;max-height:min(46vh,330px);overflow:auto;border-top:1px solid var(--line)}
+.seat ul{list-style:none;margin:6px 0 0;padding:0;max-height:min(46vh,330px);overflow:auto;border-top:1px solid var(--line);padding-right:12px;scrollbar-width:none;overscroll-behavior:contain}
+.seat ul::-webkit-scrollbar{display:none}
+/* our own scrollbar: phones hide the native one until you scroll */
+.seat .ls{position:relative}
+.seat .sb{position:absolute;right:0;top:12px;bottom:4px;width:12px;cursor:pointer;touch-action:none}
+.seat .sb::before{content:'';position:absolute;left:4px;top:0;bottom:0;width:4px;border-radius:2px;background:var(--line)}
+.seat .sb i{position:absolute;left:3px;width:6px;border-radius:3px;background:#a9a197}
+.seat .nt{margin:6px 10px 4px;font-size:12px;font-style:italic;color:var(--mute)}
+.seat .nt:empty,.seat #seatL[hidden]~.sb{display:none}
 .seat li button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:10px;cursor:pointer}
 .seat li button:hover,.seat li button:focus-visible{background:var(--soft);outline:none}
 .seat li b{display:block;font-weight:500;font-size:14px}
@@ -112,9 +119,8 @@ body.night .load,body.night .hint{color:#c9d3ea}
 .load.off{opacity:0;pointer-events:none}
 
 @media (max-width:760px){
-  .hd{top:10px;padding:9px 12px 8px;max-width:calc(100% - 140px)}
-  .hd h1{font-size:18px}
-  .hd p{font-size:11.5px}
+  .hd{top:10px;padding:9px 12px 8px;max-width:calc(100% - 84px)}
+  .hd h1{font-size:16.5px}
   .proto{font-size:9.5px;margin-top:4px}
   .langs{top:10px;right:12px;padding:7px 0;min-width:46px;font-size:11.5px}
   .langs button{padding:5px 8px;font-size:11px}
@@ -141,7 +147,7 @@ body.night .load,body.night .hint{color:#c9d3ea}
   .seat ul{max-height:38vh}
   .seat.mini{right:auto;width:44px;height:44px;padding:0;border-radius:50%;cursor:pointer}
   .seat.mini .in{padding:0;width:100%;height:100%;justify-content:center}
-  .seat.mini input,.seat.mini .clr,.seat.mini ul,.seat.mini .res{display:none}
+  .seat.mini input,.seat.mini .clr,.seat.mini ul,.seat.mini .res,.seat.mini .nt{display:none}
   .seat .res h3{font-size:19px}
 }
 </style>
@@ -159,8 +165,7 @@ body.night .load,body.night .hint{color:#c9d3ea}
 <div class="fade" id="fade"></div>
 
 <header class="hd glass">
-  <h1><a class="bk" href="../#damcuoi" data-ta="b.back" aria-label="Về trang cưới">←</a><span data-t="title">Đường đến tiệc cưới</span></h1>
-  <p id="sub" data-t="sub.city">Trung tâm Sài Gòn, quanh Lotte Hotel Saigon</p>
+  <h1><a class="bk" href="../#damcuoi" data-ta="b.back" aria-label="Về trang cưới">←</a><span data-t="title">Lotte Hotel Saigon · Sân vườn</span></h1>
 </header>
 
 <button class="langs glass" id="bLang" data-ta="a.lang" aria-label="Đổi ngôn ngữ">VI</button>
@@ -169,8 +174,9 @@ body.night .load,body.night .hint{color:#c9d3ea}
   <div class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
     <input id="seatQ" type="text" enterkeyhint="search" autocomplete="off" spellcheck="false" data-tp="st.ph" placeholder="Tìm tên của bạn…" data-ta="st.a" aria-label="Tìm chỗ ngồi" aria-controls="seatL">
     <button class="clr" id="seatX" hidden data-ta="st.clear" aria-label="Xoá tìm kiếm">×</button></div>
-  <ul id="seatL" hidden></ul>
+  <div class="ls"><ul id="seatL" hidden></ul><div class="sb" id="seatSB" hidden aria-hidden="true"><i></i></div></div>
   <div class="res" id="seatR" hidden aria-live="polite"><div class="k"><i id="seatC"></i><span id="seatK"></span></div><h3 id="seatH"></h3><p id="seatG"></p><p id="seatP"></p></div>
+  <p class="nt" id="seatN" data-t="st.note" hidden>*Chú thích: NT - Nhà trai, NG - Nhà gái</p>
 </section>
 <div class="hint glass" id="hint" data-t="hint">Kéo để xoay · cuộn để phóng to · bấm vào nhãn để bay tới</div>
 
@@ -214,9 +220,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 
 /* ---------- i18n: [vi, en, fr] — same pattern as site/index.html ---------- */
 const T={
-  "title":["Đường đến tiệc cưới","Finding the Party","Venir à la réception"],
-  "sub.city":["Trung tâm Sài Gòn, quanh Lotte Hotel Saigon","Downtown Saigon, around Lotte Hotel Saigon","Centre de Saïgon, autour du Lotte Hotel Saigon"],
-  "sub.venue":["Lotte Hotel Sài Gòn · Sân vườn","Lotte Hotel Saigon · Garden","Lotte Hotel Saïgon · Jardin"],
+  "title":["Lotte Hotel Saigon · Sân vườn","Lotte Hotel Saigon · Garden","Lotte Hotel Saigon · Jardin"],
   "hint":["Kéo để xoay · cuộn để phóng to · bấm vào nhãn để bay tới","Drag to rotate · scroll to zoom · tap a label to fly there","Glissez pour pivoter · molette pour zoomer · touchez une étiquette pour y aller"],
   "hintm":["Một ngón để xoay · hai ngón để phóng to","One finger to rotate · two to zoom","Un doigt pour pivoter · deux pour zoomer"],
   "mode.city":["Thành phố","City","Ville"],
@@ -279,6 +283,7 @@ const T={
   "st.dirN":["Nhóm này ngồi các bàn đang sáng. Đường dẫn chỉ tới bàn gần lối vào nhất, bàn {n}.","This group sits at the lit tables. The line leads to the nearest one, table {n}.","Ce groupe est aux tables éclairées. La ligne mène à la plus proche, la table {n}."],
   "st.ng":["NG nhóm {n}","Bride’s side · group {n}","Côté mariée · groupe {n}"],
   "st.nt":["NT nhóm {n}","Groom’s side · group {n}","Côté marié · groupe {n}"],
+  "st.note":["*Chú thích: NT - Nhà trai, NG - Nhà gái","",""],   // EN and FR labels already spell the sides out, so no note there
   "st.g.fam":["Gia đình nội cô dâu","Bride’s Paternal Family","Famille paternelle de la mariée"],
   "st.g.col":["Đồng nghiệp ba cô dâu","Colleagues of the Bride’s Father","Collègues du père de la mariée"],
   "st.g.fri":["Bạn ba cô dâu","Friends of the Bride’s Father","Amis du père de la mariée"],
@@ -476,12 +481,12 @@ const aPt=(phi,t,off=0)=>V3((W(t)+off)*Math.cos(phi),SPR+(Hh(t)+off)*Math.sin(ph
  for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const v=aPt(Math.PI*i/nu,j/nv);pos.push(v.x,v.y,v.z)}
  for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+1,c=a+nu+1,d=c+1;idx.push(a,c,b,b,c,d)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
- const o=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:'#fffaf0',transparent:true,opacity:.1,side:THREE.DoubleSide,depthWrite:false,roughness:.5}));o.renderOrder=2;arch.add(o)}
-const mTruss=M('#fbf6ea',{roughness:.6});
-function tube(pts,r){const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),Math.max(8,pts.length*2),r,6,false),mTruss);m.castShadow=true;arch.add(m);return m}
+ const o=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:'#fffaf0',transparent:true,opacity:.03,side:THREE.DoubleSide,depthWrite:false,roughness:.5}));o.renderOrder=2;arch.add(o)}
+const mTruss=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.6,transparent:true,opacity:.16,depthWrite:false});   // the white frame, nearly see-through so the tables stay visible
+function tube(pts,r){const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),Math.max(8,pts.length*2),r,6,false),mTruss);m.renderOrder=2;arch.add(m);return m}
 for(const t of [0,.36,.68,1]){const pts=[];for(let i=0;i<=40;i++)pts.push(aPt(Math.PI*i/40,t,.3));tube(pts,.22)}
 for(let k=1;k<12;k++){const phi=Math.PI*k/12,pts=[];for(let j=0;j<=9;j++)pts.push(aPt(phi,j/9,.3));tube(pts,.09)}
-for(const t of [0,.2,.4,.6,.8,1]){const w=W(t)+.3,z=ZF+(ZB-ZF)*t;for(const s of [1,-1])rbox(.7,SPR-LY+.2,.7,mTruss,{x:s*w,y:LY+(SPR-LY)/2,z,p:arch,r:.15})}
+for(const t of [0,.2,.4,.6,.8,1]){const w=W(t)+.3,z=ZF+(ZB-ZF)*t;for(const s of [1,-1]){const o=rbox(.7,SPR-LY+.2,.7,mTruss,{x:s*w,y:LY+(SPR-LY)/2,z,p:arch,r:.15});if(o)o.castShadow=false}}
 {const pts=[];for(let i=1;i<40;i++)pts.push(aPt(Math.PI*i/40,0,-.2));arch.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(pts),new THREE.PointsMaterial({color:'#ffc56e',size:.34})))}
 
 /* ---------- stage ---------- */
@@ -547,7 +552,7 @@ TABLES.sort((a,b)=>a.n-b.n);
 const clothG=new THREE.CylinderGeometry(1.04,1.1,.76,24),topG=new THREE.CylinderGeometry(1.05,1.05,.02,24);
 const NCH=10,total=TABLES.length*NCH;
 const chairG=new RoundedBoxGeometry(.44,.5,.44,2,.1),backG=new RoundedBoxGeometry(.44,.62,.1,2,.05);
-const iSeat=new THREE.InstancedMesh(chairG,M('#fbf9f4'),total),iBack=new THREE.InstancedMesh(backG,M('#fbf9f4'),total);
+const iSeat=new THREE.InstancedMesh(chairG,M('#fcdde2'),total),iBack=new THREE.InstancedMesh(backG,M('#fcdde2'),total);
 [iSeat,iBack].forEach(m=>{m.castShadow=true;m.receiveShadow=true;venue.add(m)});
 const dm=new THREE.Object3D();let ci=0;
 for(const t of TABLES){
@@ -950,11 +955,22 @@ function seatPlace(){seatBox.style.top=Math.round(hdBox.getBoundingClientRect().
 /* phones: show the full box for a moment, then fold it into the round magnifier until someone taps it */
 let seatFold=0;
 const seatIdle=()=>!seatQ.value&&!seatSel&&document.activeElement!==seatQ;
-function seatSoon(ms){clearTimeout(seatFold);seatFold=setTimeout(()=>{if(isM()&&seatIdle())seatBox.classList.add('mini')},ms)}
+function seatSoon(ms){clearTimeout(seatFold);seatFold=setTimeout(()=>{if(isM()&&seatIdle()&&QS.get('seat')!=='1')seatBox.classList.add('mini')},ms)}
 seatBox.addEventListener('click',()=>{if(!seatBox.classList.contains('mini'))return;seatBox.classList.remove('mini');seatQ.focus()});
 seatQ.addEventListener('blur',()=>seatSoon(2500));
 new MutationObserver(()=>{if(document.body.dataset.mode==='venue'){seatBox.classList.remove('mini');seatSoon(3000)}}).observe(document.body,{attributes:true,attributeFilter:['data-mode']});
 if(document.body.dataset.mode==='venue')seatSoon(3000);     // just under the title card, whatever its height
+/* scrollbar beside the results, and the NT / NG note under them */
+const seatSB=document.getElementById('seatSB'),seatTh=seatSB.firstElementChild,seatNote=document.getElementById('seatN');
+function seatBar(){seatNote.hidden=seatL.hidden&&seatRes.hidden;
+  const H=seatL.scrollHeight,h=seatL.clientHeight;seatSB.hidden=seatL.hidden||H<=h+2;if(seatSB.hidden)return;
+  const t=seatSB.clientHeight,th=Math.max(28,t*h/H);seatTh.style.height=th+'px';seatTh.style.top=(t-th)*seatL.scrollTop/(H-h)+'px'}
+seatL.addEventListener('scroll',seatBar,{passive:true});addEventListener('resize',seatBar);
+new MutationObserver(seatBar).observe(seatL,{childList:true,attributes:true,attributeFilter:['hidden']});
+new MutationObserver(seatBar).observe(seatRes,{attributes:true,attributeFilter:['hidden']});
+{const drag=e=>{const r=seatSB.getBoundingClientRect(),th=seatTh.offsetHeight;seatL.scrollTop=(e.clientY-r.top-th/2)/(r.height-th)*(seatL.scrollHeight-seatL.clientHeight)};
+  seatSB.addEventListener('pointerdown',e=>{e.preventDefault();seatSB.setPointerCapture(e.pointerId);drag(e)});
+  seatSB.addEventListener('pointermove',e=>{if(seatSB.hasPointerCapture(e.pointerId))drag(e)})}
 window.seatLang=()=>{if(!seatL.hidden)seatList();seatShow();requestAnimationFrame(seatPlace)};
 addEventListener('resize',seatPlace);seatPlace();
 
@@ -1343,7 +1359,10 @@ controls.addEventListener('start',()=>{anim=null;hideHint()});
 const sphT=new THREE.Spherical(),sphOf=(pos,tg)=>new THREE.Spherical().setFromVector3(pos.clone().sub(tg));
 function orbit(t0,t1,s0,s1,dur,done,delay=0){anim={orb:true,t0:t0.clone(),t1:t1.clone(),s0,s1,s:performance.now()+delay,d:dur,done};camera.position.setFromSpherical(s0).add(t0);controls.target.copy(t0)}
 const introDone={city:false,venue:false};
+/* ?seat=1 ("Find your seat" on the wedding page): no opening move and no "how are you coming?", straight to the front of the party lawn, search box kept open */
+let seatEntry=QS.get('seat')==='1';
 function intro(){const m=isM(),[p1,t1]=VIEWS[mode](m),s1=sphOf(p1,t1);introDone[mode]=true;
+  if(seatEntry&&mode==='venue'){asked=true;spin=false;view('lawn',0);return}
   if(reduce){camera.position.copy(p1);controls.target.copy(t1);if(mode==='venue')askShow();return}
   if(mode==='city'){flyReq=true;orbit(t1,t1,new THREE.Spherical(Math.min(s1.radius*2.2,3900),.14,s1.theta-Math.PI),s1,11000,()=>{holdUntil=performance.now()+1600},500)}
   else{const [p0,t0]=VIEWS.lawn(m),s0=sphOf(p0,t0);while(s1.theta>s0.theta)s1.theta-=2*Math.PI;while(s1.theta<=s0.theta-2*Math.PI)s1.theta+=2*Math.PI;
@@ -1357,11 +1376,10 @@ function applyMode(){city.visible=mode==='city';venue.visible=mode==='venue';doc
   if(c){sun.position.set(-420,640,420);sun.target.position.set(0,0,0);Object.assign(sun.shadow.camera,{left:-680,right:680,top:680,bottom:-680,near:50,far:2400})}
   else{const t=h2w(50,0,4),s=h2w(50-110,170,4+120);sun.position.copy(s);sun.target.position.copy(t);Object.assign(sun.shadow.camera,{left:-170,right:170,top:170,bottom:-170,near:10,far:520})}
   sun.shadow.camera.updateProjectionMatrix();sun.target.updateMatrixWorld();
-  document.getElementById('sub').dataset.t='sub.'+mode;
   document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode?'true':'false'));
   closeCard();askHide();applyLang();if(introDone[mode])view(mode,0);else intro();controls.update()}
 function setMode(m){if(m===mode)return;fadeEl.classList.add('on');
-  setTimeout(()=>{mode=m;applyMode();const u=new URL(location.href);u.searchParams.set('mode',mode);history.replaceState(null,'',u);requestAnimationFrame(()=>fadeEl.classList.remove('on'))},400)}
+  setTimeout(()=>{mode=m;if(seatEntry){seatEntry=false;spin=!reduce}applyMode();const u=new URL(location.href);u.searchParams.set('mode',mode);history.replaceState(null,'',u);requestAnimationFrame(()=>fadeEl.classList.remove('on'))},400)}
 document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>{hideHint();setMode(b.dataset.m)});
 
 /* route card */
