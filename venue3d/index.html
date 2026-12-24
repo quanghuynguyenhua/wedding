@@ -125,8 +125,7 @@ body.night .load,body.night .hint{color:#c9d3ea}
   .ctl button,.ctl a{width:44px;height:44px;padding:0;justify-content:center;gap:0;font-size:12px}
   .ctl .tx{display:none}
   #gmaps .gpin{width:20px;height:20px}
-  .ctl .r1,.ctl .r2,.ctl .r3{width:auto;height:34px;padding:0 12px 0 10px;gap:7px;font-size:12px}
-  .ctl .r1 .tx,.ctl .r2 .tx,.ctl .r3 .tx{display:inline}
+  .ctl .r1 .ln,.ctl .r2 .ln,.ctl .r3 .ln{width:18px;height:18px;border-radius:50%}
   .card{left:var(--gut);right:70px;width:auto;bottom:calc(122px + env(safe-area-inset-bottom,0px));padding:10px 40px 10px 14px;border-radius:14px}
   .card p{font-size:12.5px;margin-top:4px}
   .lbl span{font-size:11px;padding:2px 8px 3px}
@@ -134,10 +133,9 @@ body.night .load,body.night .hint{color:#c9d3ea}
   .hint{top:auto;bottom:calc(122px + env(safe-area-inset-bottom,0px));font-size:11.5px}
   .ts{height:18%}
   /* bottom left, just above the map switch; after a few seconds it folds into a round magnifier button */
-  .seat{top:auto!important;bottom:calc(72px + env(safe-area-inset-bottom,0px));left:var(--gut);right:68px;width:auto;padding:5px;border-radius:22px;display:flex;flex-direction:column-reverse;z-index:7;transition:width .3s,right .3s,border-radius .3s}
+  .seat{left:var(--gut);right:12px;width:auto;padding:5px;border-radius:22px;z-index:7;transition:width .3s,right .3s,border-radius .3s}
   .seat input{font-size:16px;padding:6px 0}
-  .seat ul{max-height:38vh;margin:0 0 6px;border-top:0;border-bottom:1px solid var(--line)}
-  .seat .res{margin:2px 2px 6px}
+  .seat ul{max-height:38vh}
   .seat.mini{right:auto;width:44px;height:44px;padding:0;border-radius:50%;cursor:pointer}
   .seat.mini .in{padding:0;width:100%;height:100%;justify-content:center}
   .seat.mini input,.seat.mini .clr,.seat.mini ul,.seat.mini .res{display:none}
@@ -843,8 +841,8 @@ const SNAP={"ng":{"1":["VC chi Tu","Bao Han","chi Lan","Xu (con chi Lan)","chi L
 const SHEET='https://docs.google.com/spreadsheets/d/1C3fFXTiP38kh7UCCh8QMImRCGeD7G_-P8V1Zuu8TK_g/gviz/tq?tqx=out:csv&headers=0&gid=';
 const GTAB={ng:{1:21,2:24,3:1,4:16,5:17,6:23,7:6,8:22},nt:{1:3,2:4,3:5,4:10,5:11,6:9,7:15,8:8}};   // sheet group → table number
 const GKEY={ng:{1:'gn.ng1',2:'gn.ng1',3:'gn.ng3',4:'gn.ng4',5:'gn.ng4',6:'gn.ng6',7:'gn.ng7',8:'gn.ng8'},nt:{1:'gn.nt1',2:'gn.nt2',3:'gn.nt2',4:'gn.nt2',5:'gn.nt5',6:'gn.nt1',7:'gn.nt7',8:'gn.nt8'}};
-const NGAN=[{k:'st.g.fam',t:[2],col:'#d0463a'},{k:'st.g.col',t:[7,12,13],col:'#6a4fc4'},{k:'st.g.fri',t:[14,18,19,20],col:'#1f8f7a'}];   // ba Ngạn's guests are not on the sheet
-const SEAT_COL='#e9573f';
+const NGAN=[{k:'st.g.fam',t:[2],col:'#5b4fc4'},{k:'st.g.col',t:[7,12,13],col:'#5b4fc4'},{k:'st.g.fri',t:[14,18,19,20],col:'#5b4fc4'}];   // ba Ngạn's guests are not on the sheet
+const SIDE_COL={ng:'#c2457a',nt:'#12876a'},NGAN_COL='#5b4fc4';   // the colours of the seating plan: pink = mẹ Hà's guests, teal = groom's side, purple = ba Ngạn's guests
 const TBY={};TABLES.forEach(t=>TBY[t.n]=t);
 /* table numbers on little white discs above each table */
 const numTex=(n,bg,fg)=>canvasTex(128,128,(g,w,h)=>{g.fillStyle=bg;g.beginPath();g.arc(64,64,58,0,7);g.fill();g.lineWidth=5;g.strokeStyle=fg;g.stroke();
@@ -939,13 +937,13 @@ function seatGo(nums,col,sel){hideHint();closeCard();asked=true;askHide();lightT
 seatL.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.ngo){seatNg=true;seatList();return}
   if(b.dataset.ng!==undefined){const i=+b.dataset.ng;seatGo(NGAN[i].t,NGAN[i].col,{ng:i,col:NGAN[i].col});return}
-  const g=GUESTS[+b.dataset.g];if(g){seatQ.value=g.name;seatX.hidden=false;seatGo([g.t],SEAT_COL,{g,col:SEAT_COL})}});
+  const g=GUESTS[+b.dataset.g];if(g){seatQ.value=g.name;seatX.hidden=false;seatGo([g.t],SIDE_COL[g.side],{g,col:SIDE_COL[g.side]})}});
 seatQ.addEventListener('input',()=>{seatNg=false;seatList()});
 seatQ.addEventListener('focus',()=>{hideHint();asked=true;askHide();if(seatQ.value&&!seatSel)seatList()});
 seatQ.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=seatL.querySelector('button');if(b&&!seatL.hidden)b.click()}if(e.key==='Escape'){seatL.hidden=true}});
 seatX.onclick=()=>{clearTimeout(seatFold);seatQ.value='';seatSel=null;seatNg=false;clearLit();seatRoute(null);seatShow();seatList();seatQ.focus()};
 const seatBox=document.getElementById('seat'),hdBox=document.querySelector('.hd');
-function seatPlace(){seatBox.style.top=isM()?'':Math.round(hdBox.getBoundingClientRect().bottom+10)+'px'}
+function seatPlace(){seatBox.style.top=Math.round(hdBox.getBoundingClientRect().bottom+(isM()?8:10))+'px'}
 /* phones: show the full box for a moment, then fold it into the round magnifier until someone taps it */
 let seatFold=0;
 const seatIdle=()=>!seatQ.value&&!seatSel&&document.activeElement!==seatQ;
