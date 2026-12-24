@@ -287,9 +287,8 @@ const T={
   "gn.nt1":["Gia đình chú rể","Groom’s Family","Famille du marié"],
   "gn.nt2":["Họ hàng chú rể","Groom’s Relatives","Proches du marié"],
   "gn.nt5":["Hàng xóm chú rể","Groom’s Neighbours","Voisins du marié"],
-  "gn.nt6":["Anh em họ & ba mẹ chú rể","Groom’s Parents & Cousins","Parents et cousins du marié"],
   "gn.nt7":["Đồng nghiệp và bạn chú rể","Groom’s Colleagues & Friends","Collègues et amis du marié"],
-  "gn.nt8":["Bạn cấp 3 chú rể","Groom’s High School Friends","Amis de lycée du marié"]
+  "gn.nt8":["Bạn Lê Hồng Phong","Lê Hồng Phong School Friends","Amis du lycée Lê Hồng Phong"]
 };
 const LI={vi:0,en:1,fr:2};
 const QS=new URLSearchParams(location.search);
@@ -466,19 +465,19 @@ for(let i=0;i<34;i++){const th=BED0+(BED1-BED0)*(i+rnd())/34,p=P(th,6.8+rnd()*3.
 
 /* ---------- arch canopy (white truss barrel vault, semi-transparent) ---------- */
 const arch=new THREE.Group();venue.add(arch);
-const ZF=1.5,ZB=-13.5,SPR=3.2;
+const ZF=9.8,ZB=-13.5,SPR=3.2;   // the roof runs out over the dinner tables
 const W=t=>15.9-1.3*t,Hh=t=>8.2-1.6*t;
 const aPt=(phi,t,off=0)=>V3((W(t)+off)*Math.cos(phi),SPR+(Hh(t)+off)*Math.sin(phi),ZF+(ZB-ZF)*t);
-{const nu=48,nv=12,pos=[],idx=[];
+{const nu=48,nv=18,pos=[],idx=[];
  for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const v=aPt(Math.PI*i/nu,j/nv);pos.push(v.x,v.y,v.z)}
  for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+1,c=a+nu+1,d=c+1;idx.push(a,c,b,b,c,d)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
  const o=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:'#fffaf0',transparent:true,opacity:.24,side:THREE.DoubleSide,depthWrite:false,roughness:.5}));o.renderOrder=2;arch.add(o)}
 const mTruss=M('#fbf6ea',{roughness:.6});
 function tube(pts,r){const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),Math.max(8,pts.length*2),r,6,false),mTruss);m.castShadow=true;arch.add(m);return m}
-for(const t of [0,.5,1]){const pts=[];for(let i=0;i<=40;i++)pts.push(aPt(Math.PI*i/40,t,.3));tube(pts,.22)}
-for(let k=1;k<12;k++){const phi=Math.PI*k/12,pts=[];for(let j=0;j<=6;j++)pts.push(aPt(phi,j/6,.3));tube(pts,.09)}
-for(const t of [0,.33,.66,1]){const w=W(t)+.3,z=ZF+(ZB-ZF)*t;for(const s of [1,-1])rbox(.7,SPR-LY+.2,.7,mTruss,{x:s*w,y:LY+(SPR-LY)/2,z,p:arch,r:.15})}
+for(const t of [0,.36,.68,1]){const pts=[];for(let i=0;i<=40;i++)pts.push(aPt(Math.PI*i/40,t,.3));tube(pts,.22)}
+for(let k=1;k<12;k++){const phi=Math.PI*k/12,pts=[];for(let j=0;j<=9;j++)pts.push(aPt(phi,j/9,.3));tube(pts,.09)}
+for(const t of [0,.2,.4,.6,.8,1]){const w=W(t)+.3,z=ZF+(ZB-ZF)*t;for(const s of [1,-1])rbox(.7,SPR-LY+.2,.7,mTruss,{x:s*w,y:LY+(SPR-LY)/2,z,p:arch,r:.15})}
 {const pts=[];for(let i=1;i<40;i++)pts.push(aPt(Math.PI*i/40,0,-.2));arch.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(pts),new THREE.PointsMaterial({color:'#ffc56e',size:.34})))}
 
 /* ---------- stage ---------- */
@@ -538,11 +537,11 @@ const monoTex=(col)=>canvasTex(128,128,(g,w,h)=>{g.fillStyle=col;g.textAlign='ce
 const SEAT_PX={1:[162,74],7:[239,74],13:[314,74],19:[399,72],6:[200,114],12:[275,115],18:[357,114],2:[164,156],8:[236,156],14:[316,156],20:[398,157],
   3:[162,230],9:[240,227],15:[318,229],21:[400,229],5:[199,271],11:[276,268],17:[357,268],23:[439,265],4:[165,314],10:[240,312],16:[321,312],22:[401,308],24:[468,208]};
 const TABLES=[];
-for(const n in SEAT_PX){const [px,py]=SEAT_PX[n],sg=py<193?1:-1;let x=sg*(1.6+Math.abs(193-py)*.075),z=-4.6+(px-162)*.045;
-  if(+n===24){x=-3.8;z=9.6}                                              // the last table sits just off the aisle by the entrance
+for(const n in SEAT_PX){const [px,py]=SEAT_PX[n],sg=py<193?1:-1;let x=sg*(1.7+Math.abs(193-py)*.082),z=-5.1+(px-162)*.05;      // bigger tables need a little more room
+  if(+n===24){x=-3.9;z=10.1}                                              // the last table sits just off the aisle by the entrance
   TABLES.push({n:+n,x,z})}
 TABLES.sort((a,b)=>a.n-b.n);
-const clothG=new THREE.CylinderGeometry(.92,.98,.76,24),topG=new THREE.CylinderGeometry(.93,.93,.02,24);
+const clothG=new THREE.CylinderGeometry(1.04,1.1,.76,24),topG=new THREE.CylinderGeometry(1.05,1.05,.02,24);
 const NCH=10,total=TABLES.length*NCH;
 const chairG=new RoundedBoxGeometry(.44,.5,.44,2,.1),backG=new RoundedBoxGeometry(.44,.62,.1,2,.05);
 const iSeat=new THREE.InstancedMesh(chairG,M('#f0c75e'),total),iBack=new THREE.InstancedMesh(backG,M('#f0c75e'),total);
@@ -551,7 +550,7 @@ const dm=new THREE.Object3D();let ci=0;
 for(const t of TABLES){
   t.cloth=mesh(clothG,mCloth,{x:t.x,y:LY+.38,z:t.z});t.top=mesh(topG,mCloth,{x:t.x,y:LY+.77,z:t.z,cast:false});
   ball(.24,'#f3c4c9',{x:t.x,y:LY+1.05,z:t.z});
-  for(let k=0;k<NCH;k++){const a=k/NCH*Math.PI*2,px=t.x+Math.cos(a)*1.32,pz=t.z+Math.sin(a)*1.32;
+  for(let k=0;k<NCH;k++){const a=k/NCH*Math.PI*2,px=t.x+Math.cos(a)*1.46,pz=t.z+Math.sin(a)*1.46;
     dm.rotation.set(0,-a-Math.PI/2,0);
     dm.position.set(px,LY+.25,pz);dm.updateMatrix();iSeat.setMatrixAt(ci,dm.matrix);
     dm.position.set(px+Math.cos(a)*.2,LY+.75,pz+Math.sin(a)*.2);dm.updateMatrix();iBack.setMatrixAt(ci,dm.matrix);ci++}
@@ -841,7 +840,7 @@ for(const k in ROUTES){const r=ROUTES[k];r.curve=new THREE.CatmullRomCurve3(r.pt
 const SNAP={"ng":{"1":["VC chi Tu","Bao Han","chi Lan","Xu (con chi Lan)","chi Linh","Hoang Anh","VC Nhi","C Hải"],"2":["Phung","Me Phung","VC a Phung + Loan","Phuc Canada","VC Van + Long","Toc 3"],"3":["Bac Tuan","Bac Tai","Bac Toan","Bac Tu","Co Ty","Thơ Tony","chú Thư","dì Hạnh","Nhân"],"4":["Anh Tài","VC Phi Dieu","VC Chuong","VC Phi Van","VC Hai Diep","Su kem"],"5":["VC Anh Tri","C Huong","Hương","VC Anh Tran","a Kiệt","chị Lan anh Hoàng","Thầy Thành"],"6":["chị Huyền","anh Nam","chị Ngọc","chị Ngân","chị Thủy","chị Nghĩa + chồng","Cháu Thịnh"],"7":["Cô Chú Khiêm","cô Chú Nam","cô Thi","cô Thảo","bác Sang & cháu","Bà Ngoai"],"8":["B.Thủy","Lệ","Loan","K.Thủy","Hiếu","Đức","Trung","Thịnh","Định","Thắng"]},"nt":{"1":["Ông Nội","Bà Nội","Bà Lý Phương","ông Bà Quỳnh Lê","chị Sang (Cẩm Đăng)","Cẩm Hy","Cẩm Huân","bà Hạnh (mợ Hạnh)"],"2":["vc Nhật Mai (cô Đô)","vc Nhật Quỳnh (cô Na)","vc Nhật Minh (Lô)","vc Cẩm Hoán","vc Cẩm Nhân (Gô)"],"3":["vc Cẩm Lân","vc Cẩm Trang","gđ Cẩm Hằng","gđ Hứa Văn","gđ Hứa Dũng"],"4":["vc Cẩm Trâm","cô Chú Quỳnh Kiểu","chị Mừng (Thu Thủy)","vc cô Bé (Võ Oanh)","vc chú Cườm (Thanh Quang)","vc Thịnh bác sĩ"],"5":["chị Hương + Kim Chi","cô Hà","cô Nhiên hàng xóm + bé Thư","ông bà Hiểu hàng xóm","cô Nhung chú Nho"],"6":["Tuấn bạn Ngân","Ngân","Khoa","Kitty","Sunny","Candy","con bác Dũng","Mẹ Oanh","ba Phi"],"7":["Nhung Baker","Quan Anh Baker","Tuan Baker","Sơn cựu Baker","Tài","Nino","Thảo","a Quả","c Nhung","con a Quả"],"8":["Chuong","Chương +1 (Bách)","Nam","Toan","Hang","Tue","Mai","Phương Anh","Lam","Phuong"]}};                                       // fallback copy of the guest sheet (the live sheet is read below)
 const SHEET='https://docs.google.com/spreadsheets/d/1C3fFXTiP38kh7UCCh8QMImRCGeD7G_-P8V1Zuu8TK_g/gviz/tq?tqx=out:csv&headers=0&gid=';
 const GTAB={ng:{1:21,2:24,3:1,4:16,5:17,6:23,7:6,8:22},nt:{1:3,2:4,3:5,4:10,5:11,6:9,7:15,8:8}};   // sheet group → table number
-const GKEY={ng:{1:'gn.ng1',2:'gn.ng1',3:'gn.ng3',4:'gn.ng4',5:'gn.ng4',6:'gn.ng6',7:'gn.ng7',8:'gn.ng8'},nt:{1:'gn.nt1',2:'gn.nt2',3:'gn.nt2',4:'gn.nt2',5:'gn.nt5',6:'gn.nt6',7:'gn.nt7',8:'gn.nt8'}};
+const GKEY={ng:{1:'gn.ng1',2:'gn.ng1',3:'gn.ng3',4:'gn.ng4',5:'gn.ng4',6:'gn.ng6',7:'gn.ng7',8:'gn.ng8'},nt:{1:'gn.nt1',2:'gn.nt2',3:'gn.nt2',4:'gn.nt2',5:'gn.nt5',6:'gn.nt1',7:'gn.nt7',8:'gn.nt8'}};
 const NGAN=[{k:'st.g.fam',t:[2],col:'#d0463a'},{k:'st.g.col',t:[7,12,13],col:'#6a4fc4'},{k:'st.g.fri',t:[14,18,19,20],col:'#1f8f7a'}];   // ba Ngạn's guests are not on the sheet
 const SEAT_COL='#e9573f';
 const TBY={};TABLES.forEach(t=>TBY[t.n]=t);
@@ -851,7 +850,7 @@ const numTex=(n,bg,fg)=>canvasTex(128,128,(g,w,h)=>{g.fillStyle=bg;g.beginPath()
 for(const t of TABLES){t.mN=new THREE.SpriteMaterial({map:numTex(t.n,'#fffdf8','#4a4540'),depthWrite:false});
   t.sp=new THREE.Sprite(t.mN);t.sp.position.set(t.x,LY+2.05,t.z);t.sp.scale.setScalar(1.05);t.sp.renderOrder=4;venue.add(t.sp)}
 /* the highlight: a pulsing ring on the lawn round the table and a coloured cloth */
-const ringG=new THREE.TorusGeometry(2.05,.13,8,48);ringG.rotateX(Math.PI/2);
+const ringG=new THREE.TorusGeometry(2.2,.13,8,48);ringG.rotateX(Math.PI/2);
 const litT=[];
 function clearLit(){for(const t of litT){t.cloth.material=t.top.material=mCloth;t.sp.material=t.mN;t.sp.scale.setScalar(1.05);venue.remove(t.ring);t.ring=null}litT.length=0}
 function lightTables(nums,col){clearLit();const mc=M(col,{roughness:.8}),ms=new THREE.SpriteMaterial({map:null,depthTest:false,depthWrite:false});
@@ -860,7 +859,7 @@ function lightTables(nums,col){clearLit();const mc=M(col,{roughness:.8}),ms=new 
     t.ring=new THREE.Mesh(ringG,new THREE.MeshBasicMaterial({color:col,transparent:true,depthTest:false,depthWrite:false}));t.ring.position.set(t.x,LY+.08,t.z);t.ring.renderOrder=7;venue.add(t.ring);litT.push(t)}}
 /* the walking line: a shortest path on a 0.3 m grid over the lawn, round the tables, stage, band and props, smoothed into a curve */
 const GS=.3,GX0=-15,GZ0=-7,GW=101,GH=118;
-const OBS=[[STAGE.x,STAGE.z,3.9],[BAND.x,BAND.z,2.6],[WELCOME.x,WELCOME.z,1.6],[BACKDROP.x,BACKDROP.z,1.8]].concat(COCK.map(([x,z])=>[x,z,1]),TABLES.map(t=>[t.x,t.z,1.75]));
+const OBS=[[STAGE.x,STAGE.z,3.9],[BAND.x,BAND.z,2.6],[WELCOME.x,WELCOME.z,1.6],[BACKDROP.x,BACKDROP.z,1.8]].concat(COCK.map(([x,z])=>[x,z,1]),TABLES.map(t=>[t.x,t.z,1.9]));
 const freeAt=(x,z,m=0)=>inLawn(x,z,.7)&&!(x<-12.4&&Math.abs(z-GALLERY.z)<2.1)&&OBS.every(([ox,oz,r])=>Math.hypot(x-ox,z-oz)>r-m);
 const FREE=new Uint8Array(GW*GH);for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)FREE[j*GW+i]=freeAt(GX0+i*GS,GZ0+j*GS)?1:0;
 /* guests walk in along the winding aisle (cheaper per metre than the grass) and turn off it toward their table */
