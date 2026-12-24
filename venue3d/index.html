@@ -120,23 +120,27 @@ body.night .load,body.night .hint{color:#c9d3ea}
   .langs button{padding:5px 8px;font-size:11px}
   .modes{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
   .modes button{padding:9px 16px;font-size:13px}
-  /* the round icon buttons sit in one row centred on the screen; each icon centred in its circle */
-  .ctl{flex-direction:row;left:0;right:0;justify-content:center;align-items:center;bottom:calc(72px + env(safe-area-inset-bottom,0px));gap:10px;pointer-events:none}
-  .ctl button,.ctl a{pointer-events:auto;width:44px;height:44px;padding:0;justify-content:center;gap:0;font-size:12px}
+  /* one column on the right edge: the three route buttons (with their names) on top, the round icon buttons under them */
+  .ctl{right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));gap:7px}
+  .ctl button,.ctl a{width:44px;height:44px;padding:0;justify-content:center;gap:0;font-size:12px}
   .ctl .tx{display:none}
   #gmaps .gpin{width:20px;height:20px}
-  /* the three route buttons: a small column on the right edge, mid-screen */
-  .ctl .r1,.ctl .r2,.ctl .r3{position:fixed;right:12px;width:46px;height:34px}
-  .ctl .r1{bottom:calc(206px + env(safe-area-inset-bottom,0px))}.ctl .r2{bottom:calc(166px + env(safe-area-inset-bottom,0px))}.ctl .r3{bottom:calc(126px + env(safe-area-inset-bottom,0px))}
+  .ctl .r1,.ctl .r2,.ctl .r3{width:auto;height:34px;padding:0 12px 0 10px;gap:7px;font-size:12px}
+  .ctl .r1 .tx,.ctl .r2 .tx,.ctl .r3 .tx{display:inline}
   .card{left:var(--gut);right:70px;width:auto;bottom:calc(122px + env(safe-area-inset-bottom,0px));padding:10px 40px 10px 14px;border-radius:14px}
   .card p{font-size:12.5px;margin-top:4px}
   .lbl span{font-size:11px;padding:2px 8px 3px}
   .lbl::after{height:10px}
   .hint{top:auto;bottom:calc(122px + env(safe-area-inset-bottom,0px));font-size:11.5px}
   .ts{height:18%}
-  .seat{top:82px;left:var(--gut);right:12px;width:auto;padding:6px;border-radius:14px}
+  /* bottom left, just above the map switch; after a few seconds it folds into a round magnifier button */
+  .seat{top:auto!important;bottom:calc(72px + env(safe-area-inset-bottom,0px));left:var(--gut);right:68px;width:auto;padding:5px;border-radius:22px;display:flex;flex-direction:column-reverse;z-index:7;transition:width .3s,right .3s,border-radius .3s}
   .seat input{font-size:16px;padding:6px 0}
-  .seat ul{max-height:38vh}
+  .seat ul{max-height:38vh;margin:0 0 6px;border-top:0;border-bottom:1px solid var(--line)}
+  .seat .res{margin:2px 2px 6px}
+  .seat.mini{right:auto;width:44px;height:44px;padding:0;border-radius:50%;cursor:pointer}
+  .seat.mini .in{padding:0;width:100%;height:100%;justify-content:center}
+  .seat.mini input,.seat.mini .clr,.seat.mini ul,.seat.mini .res{display:none}
   .seat .res h3{font-size:19px}
 }
 </style>
@@ -211,7 +215,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 const T={
   "title":["Đường đến tiệc cưới","Finding the Party","Venir à la réception"],
   "sub.city":["Trung tâm Sài Gòn, quanh Lotte Hotel Saigon","Downtown Saigon, around Lotte Hotel Saigon","Centre de Saïgon, autour du Lotte Hotel Saigon"],
-  "sub.venue":["Lotte Hotel Saigon · sân vườn cạnh hồ bơi","Lotte Hotel Saigon · the poolside garden","Lotte Hotel Saigon · le jardin près de la piscine"],
+  "sub.venue":["Lotte Hotel Sài Gòn · Sân vườn","Lotte Hotel Saigon · Garden","Lotte Hotel Saïgon · Jardin"],
   "hint":["Kéo để xoay · cuộn để phóng to · bấm vào nhãn để bay tới","Drag to rotate · scroll to zoom · tap a label to fly there","Glissez pour pivoter · molette pour zoomer · touchez une étiquette pour y aller"],
   "hintm":["Một ngón để xoay · hai ngón để phóng to","One finger to rotate · two to zoom","Un doigt pour pivoter · deux pour zoomer"],
   "mode.city":["Thành phố","City","Ville"],
@@ -245,7 +249,6 @@ const T={
   "z.gallery":["Tường ảnh","Gallery Wall","Mur de photos"],
   "z.welcome":["Bàn đón khách","Welcome Table","Table d’accueil"],
   "z.backdrop":["Photobooth Check-in","Check-in Photobooth","Photobooth d’accueil"],
-  "z.entrance":["Lối vào khu tiệc","Party Entrance","Entrée de la réception"],
   "z.gate":["Cổng chính","Main Entrance","Entrée principale"],
   "z.car":["Bãi xe ô tô","Car Parking","Parking voitures"],
   "z.moto":["Bãi xe máy","Motorbike Parking","Parking motos"],
@@ -434,7 +437,7 @@ const CARCOL=[PAL.cream,PAL.slate,PAL.mustard,'#8fa9b8','#d9cdb8',PAL.dark,'#c45
    ===================================================================================== */
 PARENT=venue;
 const LY=0.6,A=15,B=11.5,FZ=27,NF=4.5;
-const underArch=(x,z)=>z<3&&z>-15&&Math.abs(x)<17.5;
+const underArch=(x,z)=>z<12&&z>-16&&Math.abs(x)<19;   // keep tall trees clear of the roof
 const wrap=d=>{while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d};
 const gs=(d,w)=>Math.exp(-((d/w)**2));
 /* lawn outline as Huy drew: round back lobe under the arch, a slight waist, then a long, broad front lobe that runs on toward the pool */
@@ -461,7 +464,7 @@ const BED0=FRONT1+0.3,BED1=FRONT0+2*Math.PI-0.3;
 slab(band(1.6,6,BED0,BED1,180),0.75,[mBed,mStone]);
 for(let i=0;i<110;i++){const th=BED0+(BED1-BED0)*rnd(),p=P(th,1.9+rnd()*3.8);bush(p.x,p.y,.6+rnd()*.9,.75)}
 for(let i=0;i<46;i++){const th=BED0+(BED1-BED0)*(i+rnd()*.8)/46,p=P(th,2.4+rnd()*3);if(underArch(p.x,p.y))bush(p.x,p.y,1+rnd()*.7,.75);else if(i%3===0)palm(p.x,p.y,5.2+rnd()*1.6,.75);else anyTree(p.x,p.y,3.2+rnd()*1.8,.75)}
-for(let i=0;i<34;i++){const th=BED0+(BED1-BED0)*(i+rnd())/34,p=P(th,6.8+rnd()*3.2);anyTree(p.x,p.y,3.6+rnd()*2.2,0)}
+for(let i=0;i<34;i++){const th=BED0+(BED1-BED0)*(i+rnd())/34,p=P(th,6.8+rnd()*3.2),s=3.6+rnd()*2.2;if(p.y<12.5&&p.y>-17&&Math.abs(p.x)<16.2+s*.75+1)continue;anyTree(p.x,p.y,s,0)}
 
 /* ---------- arch canopy (white truss barrel vault, semi-transparent) ---------- */
 const arch=new THREE.Group();venue.add(arch);
@@ -472,7 +475,7 @@ const aPt=(phi,t,off=0)=>V3((W(t)+off)*Math.cos(phi),SPR+(Hh(t)+off)*Math.sin(ph
  for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const v=aPt(Math.PI*i/nu,j/nv);pos.push(v.x,v.y,v.z)}
  for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+1,c=a+nu+1,d=c+1;idx.push(a,c,b,b,c,d)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
- const o=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:'#fffaf0',transparent:true,opacity:.24,side:THREE.DoubleSide,depthWrite:false,roughness:.5}));o.renderOrder=2;arch.add(o)}
+ const o=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:'#fffaf0',transparent:true,opacity:.1,side:THREE.DoubleSide,depthWrite:false,roughness:.5}));o.renderOrder=2;arch.add(o)}
 const mTruss=M('#fbf6ea',{roughness:.6});
 function tube(pts,r){const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),Math.max(8,pts.length*2),r,6,false),mTruss);m.castShadow=true;arch.add(m);return m}
 for(const t of [0,.36,.68,1]){const pts=[];for(let i=0;i<=40;i++)pts.push(aPt(Math.PI*i/40,t,.3));tube(pts,.22)}
@@ -529,7 +532,6 @@ function posy(x,y,z,n=9,sp=.3){for(let i=0;i<n;i++)dfl(.09+rnd()*.11,x+(rnd()-.5
  for(let i=0;i<22;i++){const a=Math.PI*(1.0+rnd()),r=3.1+rnd()*.5,o=mesh(bushG,pick(GRN),{x:SX+Math.cos(a)*r,y:LY+.15,z:SZ+Math.sin(a)*r});o.scale.set(.4,.3+rnd()*.25,.4);
    for(let k=0;k<3;k++)mesh(fG,pick(FLW),{x:SX+Math.cos(a)*r+(rnd()-.5)*.5,y:LY+.25+rnd()*.3,z:SZ+Math.sin(a)*r+(rnd()-.5)*.5,cast:false}).scale.setScalar(.08+rnd()*.06)}
  mesh(new THREE.PlaneGeometry(1.5,1.5),new THREE.MeshBasicMaterial({map:logoTex,transparent:true,depthWrite:false,side:THREE.DoubleSide}),{x:SX,y:LY+.45+2.05,z:SZ-1.75,cast:false,recv:false}).renderOrder=3}
-const monoTex=(col)=>canvasTex(128,128,(g,w,h)=>{g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.font='italic 400 84px "Playfair Display",Georgia,serif';g.fillText('T',46,54);g.fillText('H',82,78)});
 
 /* banquet tables: the real 24-table plan (phương án 2, sơ đồ chỗ ngồi 29.12). Drawn on a sheet with the stage on the left, the aisle across
    the middle and the gate bottom right; here the sheet's x runs from the stage toward the entrance (+z) and its top half (nhà gái) is +x,
@@ -544,7 +546,7 @@ TABLES.sort((a,b)=>a.n-b.n);
 const clothG=new THREE.CylinderGeometry(1.04,1.1,.76,24),topG=new THREE.CylinderGeometry(1.05,1.05,.02,24);
 const NCH=10,total=TABLES.length*NCH;
 const chairG=new RoundedBoxGeometry(.44,.5,.44,2,.1),backG=new RoundedBoxGeometry(.44,.62,.1,2,.05);
-const iSeat=new THREE.InstancedMesh(chairG,M('#f0c75e'),total),iBack=new THREE.InstancedMesh(backG,M('#f0c75e'),total);
+const iSeat=new THREE.InstancedMesh(chairG,M('#fbf9f4'),total),iBack=new THREE.InstancedMesh(backG,M('#fbf9f4'),total);
 [iSeat,iBack].forEach(m=>{m.castShadow=true;m.receiveShadow=true;venue.add(m)});
 const dm=new THREE.Object3D();let ci=0;
 for(const t of TABLES){
@@ -568,7 +570,7 @@ GPOS.forEach((p,i)=>{
 /* welcome table: dark-green cloth to the ground, the white monogram box, tall candles, flowers on the corner and at its foot */
 {const g=new THREE.Group();g.position.copy(WELCOME);g.rotation.y=Math.PI/2;venue.add(g);PARENT=g;      // local +z looks at the lawn
  rbox(2.3,.8,.95,'#1f4a36',{y:.4,r:.05});
- rbox(.46,.4,.36,mWhite,{x:.05,y:1.0,r:.03});mesh(new THREE.PlaneGeometry(.34,.34),new THREE.MeshBasicMaterial({map:monoTex('#3d4a40'),transparent:true}),{x:.05,y:1.0,z:.185,cast:false,recv:false});
+ rbox(.46,.4,.36,mWhite,{x:.05,y:1.0,r:.03});mesh(new THREE.PlaneGeometry(.36,.36),new THREE.MeshBasicMaterial({map:logoTex,color:'#2f3a33',transparent:true,depthWrite:false}),{x:.05,y:1.0,z:.185,cast:false,recv:false}).renderOrder=3;   // the same monogram as the stage and the backdrop
  for(const [x,hh] of [[-.62,.52],[-.46,.36],[-.3,.44],[.46,.4]]){cyl(.022,.022,hh,6,mWhite,{x,y:.84+hh/2,z:.08});cyl(.055,.04,.05,8,mGold,{x,y:.825,z:.08})}
  posy(.86,.8,-.05,9,.17);posy(-1.3,0,.55,11,.3);
  PARENT=venue}
@@ -837,7 +839,7 @@ for(const k in ROUTES){const r=ROUTES[k];r.curve=new THREE.CatmullRomCurve3(r.pt
   const s=new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.4,.12,24),new THREE.MeshBasicMaterial({color:r.col,depthTest:false,transparent:true}));s.position.copy(r.pts[0]);s.renderOrder=6;H.add(s);r.start=s;r.t0=0}
 
 /* ---------- find your seat: table numbers, a highlight on the chosen table(s) and a walking line from the party entrance ---------- */
-const SNAP={"ng":{"1":["VC chi Tu","Bao Han","chi Lan","Xu (con chi Lan)","chi Linh","Hoang Anh","VC Nhi","C Hải"],"2":["Phung","Me Phung","VC a Phung + Loan","Phuc Canada","VC Van + Long","Toc 3"],"3":["Bac Tuan","Bac Tai","Bac Toan","Bac Tu","Co Ty","Thơ Tony","chú Thư","dì Hạnh","Nhân"],"4":["Anh Tài","VC Phi Dieu","VC Chuong","VC Phi Van","VC Hai Diep","Su kem"],"5":["VC Anh Tri","C Huong","Hương","VC Anh Tran","a Kiệt","chị Lan anh Hoàng","Thầy Thành"],"6":["chị Huyền","anh Nam","chị Ngọc","chị Ngân","chị Thủy","chị Nghĩa + chồng","Cháu Thịnh"],"7":["Cô Chú Khiêm","cô Chú Nam","cô Thi","cô Thảo","bác Sang & cháu","Bà Ngoai"],"8":["B.Thủy","Lệ","Loan","K.Thủy","Hiếu","Đức","Trung","Thịnh","Định","Thắng"]},"nt":{"1":["Ông Nội","Bà Nội","Bà Lý Phương","ông Bà Quỳnh Lê","chị Sang (Cẩm Đăng)","Cẩm Hy","Cẩm Huân","bà Hạnh (mợ Hạnh)"],"2":["vc Nhật Mai (cô Đô)","vc Nhật Quỳnh (cô Na)","vc Nhật Minh (Lô)","vc Cẩm Hoán","vc Cẩm Nhân (Gô)"],"3":["vc Cẩm Lân","vc Cẩm Trang","gđ Cẩm Hằng","gđ Hứa Văn","gđ Hứa Dũng"],"4":["vc Cẩm Trâm","cô Chú Quỳnh Kiểu","chị Mừng (Thu Thủy)","vc cô Bé (Võ Oanh)","vc chú Cườm (Thanh Quang)","vc Thịnh bác sĩ"],"5":["chị Hương + Kim Chi","cô Hà","cô Nhiên hàng xóm + bé Thư","ông bà Hiểu hàng xóm","cô Nhung chú Nho"],"6":["Tuấn bạn Ngân","Ngân","Khoa","Kitty","Sunny","Candy","con bác Dũng","Mẹ Oanh","ba Phi"],"7":["Nhung Baker","Quan Anh Baker","Tuan Baker","Sơn cựu Baker","Tài","Nino","Thảo","a Quả","c Nhung","con a Quả"],"8":["Chuong","Chương +1 (Bách)","Nam","Toan","Hang","Tue","Mai","Phương Anh","Lam","Phuong"]}};                                       // fallback copy of the guest sheet (the live sheet is read below)
+const SNAP={"ng":{"1":["VC chi Tu","Bao Han","chi Lan","Xu (con chi Lan)","chi Linh","Hoang Anh","VC Nhi","C Hải"],"2":["Phung","Me Phung","VC a Phung + Loan","Phuc Canada","VC Van + Long","Toc 3"],"3":["Bac Tuan","Bac Tai","Bac Toan","Bac Tu","Co Ty","Thơ Tony","chú Thư","dì Hạnh","Nhân"],"4":["Anh Tài","VC Phi Dieu","VC Chuong","VC Phi Van","VC Hải Diệp","Su Kem"],"5":["VC Anh Tri","C Hương","Hương","VC Anh Tran","a Kiệt","chị Lan anh Hoàng","Thầy Thành"],"6":["chị Huyền","anh Nam","chị Ngọc","chị Ngân","chị Thủy","chị Nghĩa + chồng","Cháu Thịnh"],"7":["Cô Chú Khiêm","cô Chú Nam","cô Thi","cô Thảo","bác Sang & cháu","Bà Ngoai"],"8":["B.Thủy","Lệ","Loan","K.Thủy","Hiếu","Đức","Trung","Thịnh","Định","Thắng"]},"nt":{"1":["Ông Nội","Bà Nội","Bà Lý Phương","ông Bà Quỳnh Lê","chị Sang (Cẩm Đăng)","Cẩm Hy","Cẩm Huân","bà Hạnh (mợ Hạnh)"],"2":["vc Nhật Mai (cô Đô)","vc Nhật Quỳnh (cô Na)","vc Nhật Minh (Lô)","vc Cẩm Hoán","vc Cẩm Nhân (Gô)"],"3":["vc Cẩm Lân","vc Cẩm Trang","gđ Cẩm Hằng","gđ Hứa Văn","gđ Hứa Dũng"],"4":["vc Cẩm Trâm","cô Chú Quỳnh Kiểu","chị Mừng (Thu Thủy)","vc cô Bé (Võ Oanh)","vc chú Cườm (Thanh Quang)","vc Thịnh bác sĩ"],"5":["chị Hương + Kim Chi","cô Hà","cô Nhiên hàng xóm + bé Thư","ông bà Hiểu hàng xóm","cô Nhung chú Nho"],"6":["Tuấn (bạn Ngân)","Ngân","Khoa","Kitty","Sunny","Candy","con bác Dũng","Mẹ Oanh","ba Phi"],"7":["Nhung Baker","Quan Anh Baker","Tuan Baker","Sơn cựu Baker","Tài","Nino","Thảo","a Quả","c Nhung","con a Quả"],"8":["Chương","Bách","Nam","Toàn","Hằng","Tuệ","Mai","Phương Anh","Lam","Phương"]}};                                       // fallback copy of the guest sheet (the live sheet is read below)
 const SHEET='https://docs.google.com/spreadsheets/d/1C3fFXTiP38kh7UCCh8QMImRCGeD7G_-P8V1Zuu8TK_g/gviz/tq?tqx=out:csv&headers=0&gid=';
 const GTAB={ng:{1:21,2:24,3:1,4:16,5:17,6:23,7:6,8:22},nt:{1:3,2:4,3:5,4:10,5:11,6:9,7:15,8:8}};   // sheet group → table number
 const GKEY={ng:{1:'gn.ng1',2:'gn.ng1',3:'gn.ng3',4:'gn.ng4',5:'gn.ng4',6:'gn.ng6',7:'gn.ng7',8:'gn.ng8'},nt:{1:'gn.nt1',2:'gn.nt2',3:'gn.nt2',4:'gn.nt2',5:'gn.nt5',6:'gn.nt1',7:'gn.nt7',8:'gn.nt8'}};
@@ -859,31 +861,30 @@ function lightTables(nums,col){clearLit();const mc=M(col,{roughness:.8}),ms=new 
     t.ring=new THREE.Mesh(ringG,new THREE.MeshBasicMaterial({color:col,transparent:true,depthTest:false,depthWrite:false}));t.ring.position.set(t.x,LY+.08,t.z);t.ring.renderOrder=7;venue.add(t.ring);litT.push(t)}}
 /* the walking line: a shortest path on a 0.3 m grid over the lawn, round the tables, stage, band and props, smoothed into a curve */
 const GS=.3,GX0=-15,GZ0=-7,GW=101,GH=118;
-const OBS=[[STAGE.x,STAGE.z,3.9],[BAND.x,BAND.z,2.6],[WELCOME.x,WELCOME.z,1.6],[BACKDROP.x,BACKDROP.z,1.8]].concat(COCK.map(([x,z])=>[x,z,1]),TABLES.map(t=>[t.x,t.z,1.9]));
-const freeAt=(x,z,m=0)=>inLawn(x,z,.7)&&!(x<-12.4&&Math.abs(z-GALLERY.z)<2.1)&&OBS.every(([ox,oz,r])=>Math.hypot(x-ox,z-oz)>r-m);
-const FREE=new Uint8Array(GW*GH);for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)FREE[j*GW+i]=freeAt(GX0+i*GS,GZ0+j*GS)?1:0;
-/* guests walk in along the winding aisle (cheaper per metre than the grass) and turn off it toward their table */
-const AIS=AISLE.map(p=>V3(p.x,LY+.25,p.z)),AISC=[0];for(let i=1;i<AIS.length;i++)AISC.push(AISC[i-1]+AIS[i].distanceTo(AIS[i-1]));
-const FRONT=[V3(0,LY+.25,FZ+.5),V3(1.3,LY+.25,22),V3(-1.1,LY+.25,16.4),V3(.9,LY+.25,12.4)];   // a lazy S across the front lawn to the start of the aisle
+const OBS=[[STAGE.x,STAGE.z,3.9],[BAND.x,BAND.z,2.6],[WELCOME.x,WELCOME.z,1.6],[BACKDROP.x,BACKDROP.z,1.8]].concat(COCK.map(([x,z])=>[x,z,1]),TABLES.map(t=>[t.x,t.z,1.5]));
+const AIS_W=1.15,AIS_Z0=-5.6,AIS_Z1=10;                                   // guests keep off the bridal aisle: it is for the couple
+const aisleD=(x,z)=>z<AIS_Z0||z>AIS_Z1?9:Math.abs(x-aisleX(z))-AIS_W;
+const clr=(x,z)=>{let d=aisleD(x,z);for(const [ox,oz,r] of OBS)d=Math.min(d,Math.hypot(x-ox,z-oz)-r);return d};
+const freeAt=(x,z,m=0)=>inLawn(x,z,.7)&&!(x<-12.4&&Math.abs(z-GALLERY.z)<2.1)&&clr(x,z)>-m;
+const FREE=new Uint8Array(GW*GH),PEN=new Float32Array(GW*GH);
+for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=GX0+i*GS,z=GZ0+j*GS,k=j*GW+i;FREE[k]=freeAt(x,z)?1:0;PEN[k]=1+2.2*Math.max(0,.9-clr(x,z))}   // stay mid-gap between chairs
+const START=V3(0,LY+.25,FZ+.5);
 function seatPath(t){
-  const N=GW*GH,src=new Int16Array(N).fill(-1),g=new Float32Array(N).fill(1e9),from=new Int32Array(N).fill(-1),done=new Uint8Array(N);
+  const N=GW*GH,g=new Float32Array(N).fill(1e9),from=new Int32Array(N).fill(-1),done=new Uint8Array(N);
   const heap=[],push=(k,f)=>{heap.push([f,k]);let i=heap.length-1;while(i){const p=(i-1)>>1;if(heap[p][0]<=heap[i][0])break;[heap[p],heap[i]]=[heap[i],heap[p]];i=p}},
     pop=()=>{const top=heap[0],l=heap.pop();if(heap.length){heap[0]=l;let i=0;for(;;){const a=2*i+1,b=a+1;let m=i;if(a<heap.length&&heap[a][0]<heap[m][0])m=a;if(b<heap.length&&heap[b][0]<heap[m][0])m=b;if(m===i)break;[heap[m],heap[i]]=[heap[i],heap[m]];i=m}}return top};
-  const cellOf=p=>Math.round((p.z-GZ0)/GS)*GW+Math.round((p.x-GX0)/GS);
-  AIS.forEach((p,i)=>{const k=cellOf(p);if(!FREE[k])return;const c=AISC[i]/GS*.5;if(c<g[k]){g[k]=c;src[k]=i;push(k,c+Math.hypot(p.x-t.x,p.z-t.z)/GS)}});
-  let goal=-1;
+  let s=-1;for(let z=25.6;z>20&&s<0;z-=GS){const k=Math.round((z-GZ0)/GS)*GW+Math.round((0-GX0)/GS);if(FREE[k])s=k}
+  if(s<0)return null;g[s]=0;push(s,0);let goal=-1;
   while(heap.length){const [,k]=pop();if(done[k])continue;done[k]=1;const i=k%GW,j=(k/GW)|0,x=GX0+i*GS,z=GZ0+j*GS;
-    if(Math.hypot(x-t.x,z-t.z)<2.1){goal=k;break}
+    if(Math.hypot(x-t.x,z-t.z)<1.95){goal=k;break}
     for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){if(!di&&!dj)continue;const ni=i+di,nj=j+dj;if(ni<0||nj<0||ni>=GW||nj>=GH)continue;const nk=nj*GW+ni;if(!FREE[nk]||done[nk])continue;
-      const ng=g[k]+(di&&dj?1.4142:1);if(ng<g[nk]){g[nk]=ng;from[nk]=k;push(nk,ng+Math.hypot(GX0+ni*GS-t.x,GZ0+nj*GS-t.z)/GS)}}}
+      const ng=g[k]+(di&&dj?1.4142:1)*PEN[nk];if(ng<g[nk]){g[nk]=ng;from[nk]=k;push(nk,ng+Math.hypot(GX0+ni*GS-t.x,GZ0+nj*GS-t.z)/GS)}}}
   const cells=[];for(let k=goal;k>=0;k=from[k])cells.push(V3(GX0+(k%GW)*GS,0,GZ0+((k/GW)|0)*GS));cells.reverse();
   if(!cells.length)return null;
-  const los=(a,b)=>{const d=a.distanceTo(b),n=Math.ceil(d/.15);for(let q=1;q<n;q++){const u=q/n;if(!freeAt(a.x+(b.x-a.x)*u,a.z+(b.z-a.z)*u,.25))return false}return true};
-  const i0=src[cellOf(cells[0])];
-  const pts=FRONT.concat(AIS.slice(0,Math.max(0,i0)+1));let a=cells[0];
-  for(let q=1;q<cells.length;){let far=q;for(let r=cells.length-1;r>q;r--)if(los(a,cells[r])){far=r;break}a=cells[far];pts.push(V3(a.x,LY+.25,a.z));q=far+1}
-  const end=pts[pts.length-1],dx=t.x-end.x,dz=t.z-end.z,dl=Math.hypot(dx,dz);pts.push(V3(t.x-dx/dl*1.78,LY+.25,t.z-dz/dl*1.78));
-  /* drop points closer than 0.6 m so the curve stays smooth */
+  const los=(a,b)=>{const d=a.distanceTo(b),n=Math.ceil(d/.12);for(let q=1;q<n;q++){const u=q/n;if(clr(a.x+(b.x-a.x)*u,a.z+(b.z-a.z)*u)<.35)return false}return true};   // shortcuts only where there is room
+  const pts=[START];let a=cells[0];pts.push(V3(a.x,LY+.25,a.z));
+  for(let q=1;q<cells.length;){let far=q;for(let r=Math.min(cells.length-1,q+14);r>q;r--)if(los(a,cells[r])){far=r;break}a=cells[far];pts.push(V3(a.x,LY+.25,a.z));q=far+1}
+  const end=pts[pts.length-1],dx=t.x-end.x,dz=t.z-end.z,dl=Math.hypot(dx,dz)||1;pts.push(V3(t.x-dx/dl*1.62,LY+.25,t.z-dz/dl*1.62));
   return pts.filter((p,i)=>i===0||i===pts.length-1||p.distanceTo(pts[i-1])>.6)}
 let seatR=null;
 function seatRoute(t,col){if(seatR){venue.remove(seatR.g);seatR=null}if(!t)return;const pts=seatPath(t);if(!pts)return;
@@ -942,9 +943,17 @@ seatL.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
 seatQ.addEventListener('input',()=>{seatNg=false;seatList()});
 seatQ.addEventListener('focus',()=>{hideHint();asked=true;askHide();if(seatQ.value&&!seatSel)seatList()});
 seatQ.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=seatL.querySelector('button');if(b&&!seatL.hidden)b.click()}if(e.key==='Escape'){seatL.hidden=true}});
-seatX.onclick=()=>{seatQ.value='';seatSel=null;seatNg=false;clearLit();seatRoute(null);seatShow();seatList();seatQ.focus()};
+seatX.onclick=()=>{clearTimeout(seatFold);seatQ.value='';seatSel=null;seatNg=false;clearLit();seatRoute(null);seatShow();seatList();seatQ.focus()};
 const seatBox=document.getElementById('seat'),hdBox=document.querySelector('.hd');
-function seatPlace(){seatBox.style.top=Math.round(hdBox.getBoundingClientRect().bottom+10)+'px'}     // just under the title card, whatever its height
+function seatPlace(){seatBox.style.top=isM()?'':Math.round(hdBox.getBoundingClientRect().bottom+10)+'px'}
+/* phones: show the full box for a moment, then fold it into the round magnifier until someone taps it */
+let seatFold=0;
+const seatIdle=()=>!seatQ.value&&!seatSel&&document.activeElement!==seatQ;
+function seatSoon(ms){clearTimeout(seatFold);seatFold=setTimeout(()=>{if(isM()&&seatIdle())seatBox.classList.add('mini')},ms)}
+seatBox.addEventListener('click',()=>{if(!seatBox.classList.contains('mini'))return;seatBox.classList.remove('mini');seatQ.focus()});
+seatQ.addEventListener('blur',()=>seatSoon(2500));
+new MutationObserver(()=>{if(document.body.dataset.mode==='venue'){seatBox.classList.remove('mini');seatSoon(3000)}}).observe(document.body,{attributes:true,attributeFilter:['data-mode']});
+if(document.body.dataset.mode==='venue')seatSoon(3000);     // just under the title card, whatever its height
 window.seatLang=()=>{if(!seatL.hidden)seatList();seatShow();requestAnimationFrame(seatPlace)};
 addEventListener('resize',seatPlace);seatPlace();
 
@@ -1276,7 +1285,6 @@ function setNight(on){night=on;document.body.classList.toggle('night',on);
 const labelsEl=document.getElementById('labels');
 const up=(v,dy)=>v.clone().add(V3(0,dy,0));
 const ZV=[   // order = priority (later ones hide when they would overlap an earlier one)
-  {k:'z.entrance',p:V3(0,1.2,FZ+4.2),hi:true,d:42},
   {k:'z.gate',p:h2w(96,9.5,FCZ),hi:true,d:90},
   {k:'z.car',p:h2w(96,5,29),cls:'p',d:80},
   {k:'z.moto',p:h2w(MOTO.x,6,MOTO.z),cls:'m',d:70},
