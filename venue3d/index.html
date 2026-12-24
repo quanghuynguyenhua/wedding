@@ -87,6 +87,27 @@ body.night .load,body.night .hint{color:#c9d3ea}
 .hint.off{opacity:0}
 .fade{position:fixed;inset:0;background:var(--sky);z-index:4;opacity:0;pointer-events:none;transition:opacity .38s}
 .fade.on{opacity:1}
+/* find your seat: a search box under the title card (hotel map only) */
+.seat{position:fixed;top:104px;left:var(--gut);width:320px;border-radius:16px;padding:8px;z-index:6}
+.seat .in{display:flex;align-items:center;gap:8px;padding:2px 4px 2px 8px}
+.seat .in svg{width:18px;height:18px;flex:none;color:var(--mute)}
+.seat input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:14.5px;padding:7px 0}
+.seat input::placeholder{color:var(--mute)}
+.seat .clr{border:0;background:none;width:30px;height:30px;border-radius:50%;cursor:pointer;color:var(--mute);font-size:18px;line-height:1;flex:none}
+.seat .clr:hover{background:var(--soft)}
+.seat ul{list-style:none;margin:6px 0 0;padding:0;max-height:min(46vh,330px);overflow:auto;border-top:1px solid var(--line)}
+.seat li button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:10px;cursor:pointer}
+.seat li button:hover,.seat li button:focus-visible{background:var(--soft);outline:none}
+.seat li b{display:block;font-weight:500;font-size:14px}
+.seat li small{display:block;font-size:12px;color:var(--mute);line-height:1.35}
+.seat li.ng button{color:var(--ink)}
+.seat .lbx{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:10px 10px 4px}
+.seat .none{font-size:13px;color:var(--mute);padding:10px 10px 2px}
+.seat .res{margin:6px 2px 2px;padding:10px 12px 11px;border-radius:12px;background:var(--soft)}
+.seat .res .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:8px}
+.seat .res .k i{display:inline-block;width:22px;height:5px;border-radius:3px;background:var(--acc)}
+.seat .res h3{margin:3px 0 1px;font:400 22px/1.2 var(--serif)}
+.seat .res p{margin:3px 0 0;font-size:13px;line-height:1.45}
 .load{position:fixed;inset:0;display:grid;place-items:center;font:italic 400 18px var(--serif);color:#3d5560;z-index:9;background:var(--sky);transition:opacity .6s}
 .load.off{opacity:0;pointer-events:none}
 
@@ -113,6 +134,10 @@ body.night .load,body.night .hint{color:#c9d3ea}
   .lbl::after{height:10px}
   .hint{top:auto;bottom:calc(122px + env(safe-area-inset-bottom,0px));font-size:11.5px}
   .ts{height:18%}
+  .seat{top:82px;left:var(--gut);right:12px;width:auto;padding:6px;border-radius:14px}
+  .seat input{font-size:16px;padding:6px 0}
+  .seat ul{max-height:38vh}
+  .seat .res h3{font-size:19px}
 }
 </style>
 <script type="importmap">
@@ -135,6 +160,13 @@ body.night .load,body.night .hint{color:#c9d3ea}
 
 <button class="langs glass" id="bLang" data-ta="a.lang" aria-label="Đổi ngôn ngữ">VI</button>
 
+<section class="seat glass v-only" id="seat" data-ta="st.a" aria-label="Tìm chỗ ngồi" role="search">
+  <div class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+    <input id="seatQ" type="text" enterkeyhint="search" autocomplete="off" spellcheck="false" data-tp="st.ph" placeholder="Tìm tên của bạn…" data-ta="st.a" aria-label="Tìm chỗ ngồi" aria-controls="seatL">
+    <button class="clr" id="seatX" hidden data-ta="st.clear" aria-label="Xoá tìm kiếm">×</button></div>
+  <ul id="seatL" hidden></ul>
+  <div class="res" id="seatR" hidden aria-live="polite"><div class="k"><i id="seatC"></i><span id="seatK"></span></div><h3 id="seatH"></h3><p id="seatG"></p><p id="seatP"></p></div>
+</section>
 <div class="hint glass" id="hint" data-t="hint">Kéo để xoay · cuộn để phóng to · bấm vào nhãn để bay tới</div>
 
 <div class="ctl">
@@ -229,7 +261,35 @@ const T={
   "c.bitexco":["Bitexco","Bitexco","Bitexco"],
   "c.metro":["Ga Ba Son","Ba Son Station","Station Ba Son"],
   "c.park":["Công viên Bạch Đằng","Bach Dang Park","Parc Bạch Đằng"],
-  "c.tt":["Thủ Thiêm","Thu Thiem","Thủ Thiêm"]
+  "c.tt":["Thủ Thiêm","Thu Thiem","Thủ Thiêm"],
+  "st.a":["Tìm chỗ ngồi","Find your seat","Trouver votre place"],
+  "st.ph":["Tìm tên của bạn…","Find your name…","Cherchez votre nom…"],
+  "st.clear":["Xoá tìm kiếm","Clear search","Effacer la recherche"],
+  "st.none":["Không thấy tên trong danh sách.","Your name isn’t on the list.","Votre nom n’est pas dans la liste."],
+  "st.ngan":["Khách của Ông Ngạn","Guests of Mr Ngạn","Invités de M. Ngạn"],
+  "st.ngan.p":["Chọn nhóm của bạn","Choose your group","Choisissez votre groupe"],
+  "st.found":["Chỗ ngồi của bạn","Your Seat","Votre place"],
+  "st.table":["Bàn {n}","Table {n}","Table {n}"],
+  "st.tables":["Bàn {n}","Tables {n}","Tables {n}"],
+  "st.dir1":["Từ lối vào khu tiệc, đi theo đường dẫn tới bàn {n}.","From the party entrance, follow the line to table {n}.","Depuis l’entrée de la réception, suivez la ligne jusqu’à la table {n}."],
+  "st.dirN":["Nhóm này ngồi các bàn đang sáng. Đường dẫn chỉ tới bàn gần lối vào nhất, bàn {n}.","This group sits at the lit tables. The line leads to the nearest one, table {n}.","Ce groupe est aux tables éclairées. La ligne mène à la plus proche, la table {n}."],
+  "st.ng":["NG nhóm {n}","Bride’s side · group {n}","Côté mariée · groupe {n}"],
+  "st.nt":["NT nhóm {n}","Groom’s side · group {n}","Côté marié · groupe {n}"],
+  "st.g.fam":["Gia đình nội cô dâu","Bride’s Paternal Family","Famille paternelle de la mariée"],
+  "st.g.col":["Đồng nghiệp ba cô dâu","Colleagues of the Bride’s Father","Collègues du père de la mariée"],
+  "st.g.fri":["Bạn ba cô dâu","Friends of the Bride’s Father","Amis du père de la mariée"],
+  "gn.ng1":["Bạn mẹ cô dâu","Friends of the Bride’s Mother","Amis de la mère de la mariée"],
+  "gn.ng3":["Gia đình ngoại cô dâu","Bride’s Maternal Family","Famille maternelle de la mariée"],
+  "gn.ng4":["Nhà nội mẹ cô dâu","Bride’s Mother’s Paternal Family","Famille paternelle de la mère de la mariée"],
+  "gn.ng6":["Nhà ngoại mẹ cô dâu","Bride’s Mother’s Maternal Family","Famille maternelle de la mère de la mariée"],
+  "gn.ng7":["Bà Sang & bạn","Mrs Sang & Friends","Mme Sang et ses amis"],
+  "gn.ng8":["Bạn BTX mẹ cô dâu","Bride’s Mother’s Bùi Thị Xuân Friends","Amis de lycée (Bùi Thị Xuân) de la mère de la mariée"],
+  "gn.nt1":["Gia đình chú rể","Groom’s Family","Famille du marié"],
+  "gn.nt2":["Họ hàng chú rể","Groom’s Relatives","Proches du marié"],
+  "gn.nt5":["Hàng xóm chú rể","Groom’s Neighbours","Voisins du marié"],
+  "gn.nt6":["Anh em họ & ba mẹ chú rể","Groom’s Parents & Cousins","Parents et cousins du marié"],
+  "gn.nt7":["Đồng nghiệp và bạn chú rể","Groom’s Colleagues & Friends","Collègues et amis du marié"],
+  "gn.nt8":["Bạn cấp 3 chú rể","Groom’s High School Friends","Amis de lycée du marié"]
 };
 const LI={vi:0,en:1,fr:2};
 const QS=new URLSearchParams(location.search);
@@ -433,7 +493,7 @@ for(let i=0;i<16;i++){const a=i/16*Math.PI*2;ball(.3,i%2?'#f6c9cf':'#fff1dc',{x:
 const FL=['#5b2d8e','#7d4fb5','#b79ad9','#2f7d4f','#84ba6b','#fbf6ea','#fbf6ea'];
 const fG=new THREE.SphereGeometry(1,10,8);
 const fl=(r,x,y,z)=>{const o=mesh(fG,pick(FL),{x,y,z,cast:false});o.scale.setScalar(r);return o};
-const aisleX=z=>(.5+1.9*Math.min(1,Math.max(0,(z-8)/5)))*Math.sin(z*.62);
+const aisleX=z=>Math.min(1,Math.max(0,(z+5.4)/2.6))*(1.05+1.35*Math.min(1,Math.max(0,(z-8)/5)))*Math.sin(z*.7);   // winds between the tables, straightens out to meet the stage
 const AISLE=[];for(let z=9.6;z>=-5.4;z-=.4)AISLE.push(V3(aisleX(z),LY+.04,z));
 ribbon(AISLE,1.6,M('#fbf6ea',{}));
 const candles=[];
@@ -472,9 +532,16 @@ function posy(x,y,z,n=9,sp=.3){for(let i=0;i<n;i++)dfl(.09+rnd()*.11,x+(rnd()-.5
  mesh(new THREE.PlaneGeometry(1.5,1.5),new THREE.MeshBasicMaterial({map:logoTex,transparent:true,depthWrite:false,side:THREE.DoubleSide}),{x:SX,y:LY+.45+2.05,z:SZ-1.75,cast:false,recv:false}).renderOrder=3}
 const monoTex=(col)=>canvasTex(128,128,(g,w,h)=>{g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.font='italic 400 84px "Playfair Display",Georgia,serif';g.fillText('T',46,54);g.fillText('H',82,78)});
 
-/* banquet tables: ILLUSTRATIVE only (the real layout is set on the day) */
+/* banquet tables: the real 24-table plan (phương án 2, sơ đồ chỗ ngồi 29.12). Drawn on a sheet with the stage on the left, the aisle across
+   the middle and the gate bottom right; here the sheet's x runs from the stage toward the entrance (+z) and its top half (nhà gái) is +x,
+   on the right as you walk in from the entrance. */
+const SEAT_PX={1:[162,74],7:[239,74],13:[314,74],19:[399,72],6:[200,114],12:[275,115],18:[357,114],2:[164,156],8:[236,156],14:[316,156],20:[398,157],
+  3:[162,230],9:[240,227],15:[318,229],21:[400,229],5:[199,271],11:[276,268],17:[357,268],23:[439,265],4:[165,314],10:[240,312],16:[321,312],22:[401,308],24:[468,208]};
 const TABLES=[];
-for(const z of [-4.2,-.6,3,6.6])for(const c of [3.0,6.2,9.4,12.6])for(const x of [-c,c])if(inLawn(x,z,1.7)&&Math.hypot(x-STAGE.x,z-STAGE.z)>4.4&&Math.hypot(x-BAND.x,z-BAND.z)>5.4)TABLES.push({x,z});
+for(const n in SEAT_PX){const [px,py]=SEAT_PX[n],sg=py<193?1:-1;let x=sg*(1.6+Math.abs(193-py)*.075),z=-4.6+(px-162)*.045;
+  if(+n===24){x=-3.8;z=9.6}                                              // the last table sits just off the aisle by the entrance
+  TABLES.push({n:+n,x,z})}
+TABLES.sort((a,b)=>a.n-b.n);
 const clothG=new THREE.CylinderGeometry(.92,.98,.76,24),topG=new THREE.CylinderGeometry(.93,.93,.02,24);
 const NCH=10,total=TABLES.length*NCH;
 const chairG=new RoundedBoxGeometry(.44,.5,.44,2,.1),backG=new RoundedBoxGeometry(.44,.62,.1,2,.05);
@@ -482,7 +549,7 @@ const iSeat=new THREE.InstancedMesh(chairG,M('#f0c75e'),total),iBack=new THREE.I
 [iSeat,iBack].forEach(m=>{m.castShadow=true;m.receiveShadow=true;venue.add(m)});
 const dm=new THREE.Object3D();let ci=0;
 for(const t of TABLES){
-  mesh(clothG,mCloth,{x:t.x,y:LY+.38,z:t.z});mesh(topG,mCloth,{x:t.x,y:LY+.77,z:t.z,cast:false});
+  t.cloth=mesh(clothG,mCloth,{x:t.x,y:LY+.38,z:t.z});t.top=mesh(topG,mCloth,{x:t.x,y:LY+.77,z:t.z,cast:false});
   ball(.24,'#f3c4c9',{x:t.x,y:LY+1.05,z:t.z});
   for(let k=0;k<NCH;k++){const a=k/NCH*Math.PI*2,px=t.x+Math.cos(a)*1.32,pz=t.z+Math.sin(a)*1.32;
     dm.rotation.set(0,-a-Math.PI/2,0);
@@ -769,6 +836,118 @@ for(const k in ROUTES){const r=ROUTES[k];r.curve=new THREE.CatmullRomCurve3(r.pt
   r.halo=new THREE.Mesh(lg,new THREE.MeshBasicMaterial({color:r.hiCol,depthTest:false,transparent:true,opacity:.28,depthWrite:false}));r.halo.renderOrder=5;H.add(r.halo);r.haloCount=lg.index.count;
   r.walkers=[0,1].map(()=>{const p=peg(r.col,'hair',2.4,H);p.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.depthTest=false;o.material.transparent=true;o.renderOrder=8}});return p});
   const s=new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.4,.12,24),new THREE.MeshBasicMaterial({color:r.col,depthTest:false,transparent:true}));s.position.copy(r.pts[0]);s.renderOrder=6;H.add(s);r.start=s;r.t0=0}
+
+/* ---------- find your seat: table numbers, a highlight on the chosen table(s) and a walking line from the party entrance ---------- */
+const SNAP={"ng":{"1":["VC chi Tu","Bao Han","chi Lan","Xu (con chi Lan)","chi Linh","Hoang Anh","VC Nhi","C Hải"],"2":["Phung","Me Phung","VC a Phung + Loan","Phuc Canada","VC Van + Long","Toc 3"],"3":["Bac Tuan","Bac Tai","Bac Toan","Bac Tu","Co Ty","Thơ Tony","chú Thư","dì Hạnh","Nhân"],"4":["Anh Tài","VC Phi Dieu","VC Chuong","VC Phi Van","VC Hai Diep","Su kem"],"5":["VC Anh Tri","C Huong","Hương","VC Anh Tran","a Kiệt","chị Lan anh Hoàng","Thầy Thành"],"6":["chị Huyền","anh Nam","chị Ngọc","chị Ngân","chị Thủy","chị Nghĩa + chồng","Cháu Thịnh"],"7":["Cô Chú Khiêm","cô Chú Nam","cô Thi","cô Thảo","bác Sang & cháu","Bà Ngoai"],"8":["B.Thủy","Lệ","Loan","K.Thủy","Hiếu","Đức","Trung","Thịnh","Định","Thắng"]},"nt":{"1":["Ông Nội","Bà Nội","Bà Lý Phương","ông Bà Quỳnh Lê","chị Sang (Cẩm Đăng)","Cẩm Hy","Cẩm Huân","bà Hạnh (mợ Hạnh)"],"2":["vc Nhật Mai (cô Đô)","vc Nhật Quỳnh (cô Na)","vc Nhật Minh (Lô)","vc Cẩm Hoán","vc Cẩm Nhân (Gô)"],"3":["vc Cẩm Lân","vc Cẩm Trang","gđ Cẩm Hằng","gđ Hứa Văn","gđ Hứa Dũng"],"4":["vc Cẩm Trâm","cô Chú Quỳnh Kiểu","chị Mừng (Thu Thủy)","vc cô Bé (Võ Oanh)","vc chú Cườm (Thanh Quang)","vc Thịnh bác sĩ"],"5":["chị Hương + Kim Chi","cô Hà","cô Nhiên hàng xóm + bé Thư","ông bà Hiểu hàng xóm","cô Nhung chú Nho"],"6":["Tuấn bạn Ngân","Ngân","Khoa","Kitty","Sunny","Candy","con bác Dũng","Mẹ Oanh","ba Phi"],"7":["Nhung Baker","Quan Anh Baker","Tuan Baker","Sơn cựu Baker","Tài","Nino","Thảo","a Quả","c Nhung","con a Quả"],"8":["Chuong","Chương +1 (Bách)","Nam","Toan","Hang","Tue","Mai","Phương Anh","Lam","Phuong"]}};                                       // fallback copy of the guest sheet (the live sheet is read below)
+const SHEET='https://docs.google.com/spreadsheets/d/1C3fFXTiP38kh7UCCh8QMImRCGeD7G_-P8V1Zuu8TK_g/gviz/tq?tqx=out:csv&headers=0&gid=';
+const GTAB={ng:{1:21,2:24,3:1,4:16,5:17,6:23,7:6,8:22},nt:{1:3,2:4,3:5,4:10,5:11,6:9,7:15,8:8}};   // sheet group → table number
+const GKEY={ng:{1:'gn.ng1',2:'gn.ng1',3:'gn.ng3',4:'gn.ng4',5:'gn.ng4',6:'gn.ng6',7:'gn.ng7',8:'gn.ng8'},nt:{1:'gn.nt1',2:'gn.nt2',3:'gn.nt2',4:'gn.nt2',5:'gn.nt5',6:'gn.nt6',7:'gn.nt7',8:'gn.nt8'}};
+const NGAN=[{k:'st.g.fam',t:[2],col:'#d0463a'},{k:'st.g.col',t:[7,12,13],col:'#6a4fc4'},{k:'st.g.fri',t:[14,18,19,20],col:'#1f8f7a'}];   // ba Ngạn's guests are not on the sheet
+const SEAT_COL='#e9573f';
+const TBY={};TABLES.forEach(t=>TBY[t.n]=t);
+/* table numbers on little white discs above each table */
+const numTex=(n,bg,fg)=>canvasTex(128,128,(g,w,h)=>{g.fillStyle=bg;g.beginPath();g.arc(64,64,58,0,7);g.fill();g.lineWidth=5;g.strokeStyle=fg;g.stroke();
+  g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.font='600 62px "Fredoka",sans-serif';g.fillText(String(n),64,68)});
+for(const t of TABLES){t.mN=new THREE.SpriteMaterial({map:numTex(t.n,'#fffdf8','#4a4540'),depthWrite:false});
+  t.sp=new THREE.Sprite(t.mN);t.sp.position.set(t.x,LY+2.05,t.z);t.sp.scale.setScalar(1.05);t.sp.renderOrder=4;venue.add(t.sp)}
+/* the highlight: a pulsing ring on the lawn round the table and a coloured cloth */
+const ringG=new THREE.TorusGeometry(2.05,.13,8,48);ringG.rotateX(Math.PI/2);
+const litT=[];
+function clearLit(){for(const t of litT){t.cloth.material=t.top.material=mCloth;t.sp.material=t.mN;t.sp.scale.setScalar(1.05);venue.remove(t.ring);t.ring=null}litT.length=0}
+function lightTables(nums,col){clearLit();const mc=M(col,{roughness:.8}),ms=new THREE.SpriteMaterial({map:null,depthTest:false,depthWrite:false});
+  for(const n of nums){const t=TBY[n];if(!t)continue;t.cloth.material=t.top.material=mc;
+    t.sp.material=new THREE.SpriteMaterial({map:numTex(n,col,'#ffffff'),depthTest:false,depthWrite:false});t.sp.scale.setScalar(1.7);
+    t.ring=new THREE.Mesh(ringG,new THREE.MeshBasicMaterial({color:col,transparent:true,depthTest:false,depthWrite:false}));t.ring.position.set(t.x,LY+.08,t.z);t.ring.renderOrder=7;venue.add(t.ring);litT.push(t)}}
+/* the walking line: a shortest path on a 0.3 m grid over the lawn, round the tables, stage, band and props, smoothed into a curve */
+const GS=.3,GX0=-15,GZ0=-7,GW=101,GH=118;
+const OBS=[[STAGE.x,STAGE.z,3.9],[BAND.x,BAND.z,2.6],[WELCOME.x,WELCOME.z,1.6],[BACKDROP.x,BACKDROP.z,1.8]].concat(COCK.map(([x,z])=>[x,z,1]),TABLES.map(t=>[t.x,t.z,1.75]));
+const freeAt=(x,z,m=0)=>inLawn(x,z,.7)&&!(x<-12.4&&Math.abs(z-GALLERY.z)<2.1)&&OBS.every(([ox,oz,r])=>Math.hypot(x-ox,z-oz)>r-m);
+const FREE=new Uint8Array(GW*GH);for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)FREE[j*GW+i]=freeAt(GX0+i*GS,GZ0+j*GS)?1:0;
+/* guests walk in along the winding aisle (cheaper per metre than the grass) and turn off it toward their table */
+const AIS=AISLE.map(p=>V3(p.x,LY+.25,p.z)),AISC=[0];for(let i=1;i<AIS.length;i++)AISC.push(AISC[i-1]+AIS[i].distanceTo(AIS[i-1]));
+const FRONT=[V3(0,LY+.25,FZ+.5),V3(1.3,LY+.25,22),V3(-1.1,LY+.25,16.4),V3(.9,LY+.25,12.4)];   // a lazy S across the front lawn to the start of the aisle
+function seatPath(t){
+  const N=GW*GH,src=new Int16Array(N).fill(-1),g=new Float32Array(N).fill(1e9),from=new Int32Array(N).fill(-1),done=new Uint8Array(N);
+  const heap=[],push=(k,f)=>{heap.push([f,k]);let i=heap.length-1;while(i){const p=(i-1)>>1;if(heap[p][0]<=heap[i][0])break;[heap[p],heap[i]]=[heap[i],heap[p]];i=p}},
+    pop=()=>{const top=heap[0],l=heap.pop();if(heap.length){heap[0]=l;let i=0;for(;;){const a=2*i+1,b=a+1;let m=i;if(a<heap.length&&heap[a][0]<heap[m][0])m=a;if(b<heap.length&&heap[b][0]<heap[m][0])m=b;if(m===i)break;[heap[m],heap[i]]=[heap[i],heap[m]];i=m}}return top};
+  const cellOf=p=>Math.round((p.z-GZ0)/GS)*GW+Math.round((p.x-GX0)/GS);
+  AIS.forEach((p,i)=>{const k=cellOf(p);if(!FREE[k])return;const c=AISC[i]/GS*.5;if(c<g[k]){g[k]=c;src[k]=i;push(k,c+Math.hypot(p.x-t.x,p.z-t.z)/GS)}});
+  let goal=-1;
+  while(heap.length){const [,k]=pop();if(done[k])continue;done[k]=1;const i=k%GW,j=(k/GW)|0,x=GX0+i*GS,z=GZ0+j*GS;
+    if(Math.hypot(x-t.x,z-t.z)<2.1){goal=k;break}
+    for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){if(!di&&!dj)continue;const ni=i+di,nj=j+dj;if(ni<0||nj<0||ni>=GW||nj>=GH)continue;const nk=nj*GW+ni;if(!FREE[nk]||done[nk])continue;
+      const ng=g[k]+(di&&dj?1.4142:1);if(ng<g[nk]){g[nk]=ng;from[nk]=k;push(nk,ng+Math.hypot(GX0+ni*GS-t.x,GZ0+nj*GS-t.z)/GS)}}}
+  const cells=[];for(let k=goal;k>=0;k=from[k])cells.push(V3(GX0+(k%GW)*GS,0,GZ0+((k/GW)|0)*GS));cells.reverse();
+  if(!cells.length)return null;
+  const los=(a,b)=>{const d=a.distanceTo(b),n=Math.ceil(d/.15);for(let q=1;q<n;q++){const u=q/n;if(!freeAt(a.x+(b.x-a.x)*u,a.z+(b.z-a.z)*u,.25))return false}return true};
+  const i0=src[cellOf(cells[0])];
+  const pts=FRONT.concat(AIS.slice(0,Math.max(0,i0)+1));let a=cells[0];
+  for(let q=1;q<cells.length;){let far=q;for(let r=cells.length-1;r>q;r--)if(los(a,cells[r])){far=r;break}a=cells[far];pts.push(V3(a.x,LY+.25,a.z));q=far+1}
+  const end=pts[pts.length-1],dx=t.x-end.x,dz=t.z-end.z,dl=Math.hypot(dx,dz);pts.push(V3(t.x-dx/dl*1.78,LY+.25,t.z-dz/dl*1.78));
+  /* drop points closer than 0.6 m so the curve stays smooth */
+  return pts.filter((p,i)=>i===0||i===pts.length-1||p.distanceTo(pts[i-1])>.6)}
+let seatR=null;
+function seatRoute(t,col){if(seatR){venue.remove(seatR.g);seatR=null}if(!t)return;const pts=seatPath(t);if(!pts)return;
+  const curve=new THREE.CatmullRomCurve3(pts,false,'centripetal'),g=new THREE.Group(),tg=new THREE.TubeGeometry(curve,220,.22,6,false),hg=new THREE.TubeGeometry(curve,220,.55,8,false);
+  const line=new THREE.Mesh(tg,new THREE.MeshBasicMaterial({color:col,depthTest:false,transparent:true})),halo=new THREE.Mesh(hg,new THREE.MeshBasicMaterial({color:col,depthTest:false,transparent:true,opacity:.25,depthWrite:false}));
+  line.renderOrder=7;halo.renderOrder=6;g.add(halo,line);
+  const w=peg(col,'hair',2.2,g);w.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.depthTest=false;o.material.transparent=true;o.renderOrder=8}});
+  venue.add(g);seatR={g,curve,line,halo,w,n:tg.index.count,hn:hg.index.count,t0:performance.now()}}
+function seatTick(now,et){
+  for(const t of litT){const s=1+.06*Math.sin(et*3.2);t.ring.scale.set(s,1,s);t.ring.material.opacity=.65+.3*Math.sin(et*3.2)}
+  if(!seatR)return;const k=Math.min(1,(now-seatR.t0)/1800),e=ease(k);
+  seatR.line.geometry.setDrawRange(0,Math.floor(seatR.n*e/3)*3);seatR.halo.geometry.setDrawRange(0,Math.floor(seatR.hn*e/3)*3);seatR.halo.material.opacity=.18+.1*Math.sin(et*3);
+  const u=k<1?e:((et*.12)%1);seatR.curve.getPointAt(u,tmp);seatR.curve.getTangentAt(u,tmp2);seatR.w.position.set(tmp.x,tmp.y+.3*Math.abs(Math.sin(et*7)),tmp.z);seatR.w.rotation.y=Math.atan2(tmp2.x,tmp2.z)}
+/* guest list: read the live sheet, keep the copy above if that fails */
+let GUESTS=[];
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/\s+/g,' ').trim();
+function setGuests(src){const L=[];for(const side of ['ng','nt'])for(const grp in src[side])for(const name of src[side][grp])L.push({name,f:fold(name),side,grp:+grp,t:GTAB[side][grp]});GUESTS=L.filter(g=>g.t)}
+setGuests(SNAP);
+function csvRows(txt){const rows=[];let row=[],cell='',q=false;for(let i=0;i<txt.length;i++){const c=txt[i];
+  if(q){if(c==='"'){if(txt[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c}
+  else if(c==='"')q=true;else if(c===','){row.push(cell);cell=''}else if(c==='\n'){row.push(cell);rows.push(row);row=[];cell=''}else if(c!=='\r')cell+=c}
+  if(cell||row.length){row.push(cell);rows.push(row)}return rows}
+Promise.all([['ng',0],['nt',1234077629]].map(([side,gid])=>fetch(SHEET+gid,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(txt=>{
+  const d={};for(const r of csvRows(txt)){const m=/Nh[oó]m\s*0?(\d+)/i.exec(r[1]||''),n=(r[2]||'').replace(/\s+/g,' ').trim();if(!m||!n)continue;(d[m[1]]=d[m[1]]||[]).includes(n)||d[m[1]].push(n)}
+  if(!Object.keys(d).length)throw 0;return [side,d]}))).then(a=>{setGuests(Object.fromEntries(a));seatList()}).catch(()=>{});
+/* the search box */
+const seatQ=document.getElementById('seatQ'),seatL=document.getElementById('seatL'),seatRes=document.getElementById('seatR'),seatX=document.getElementById('seatX');
+let seatSel=null,seatNg=false;
+const grpLabel=g=>tr(g.side==='ng'?'st.ng':'st.nt').replace('{n}',g.grp)+' · '+tr(GKEY[g.side][g.grp]);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function seatList(){const q=fold(seatQ.value);seatX.hidden=!seatQ.value;
+  if(!q&&!seatNg){seatL.hidden=true;seatL.innerHTML='';return}
+  let h='';
+  if(seatNg){h+=`<li class="lbx">${esc(tr('st.ngan'))} · ${esc(tr('st.ngan.p'))}</li>`;
+    NGAN.forEach((o,i)=>{h+=`<li class="ng"><button data-ng="${i}"><b>${esc(tr(o.k))}</b><small>${esc(tr(o.t.length>1?'st.tables':'st.table').replace('{n}',o.t.join(', ')))}</small></button></li>`})}
+  else{const words=q.split(' ');
+    const hits=GUESTS.filter(g=>words.every(w=>g.f.includes(w))).sort((a,b)=>(b.f.startsWith(q)-a.f.startsWith(q))||a.f.localeCompare(b.f)).slice(0,12);
+    if(!hits.length)h+=`<li class="none">${esc(tr('st.none'))}</li>`;
+    hits.forEach(g=>{h+=`<li><button data-g="${GUESTS.indexOf(g)}"><b>${esc(g.name)}</b><small>${esc(grpLabel(g))} · ${esc(tr('st.table').replace('{n}',g.t))}</small></button></li>`});
+    h+=`<li class="ng"><button data-ngo="1"><b>${esc(tr('st.ngan'))} →</b><small>${esc(tr('st.ngan.p'))}</small></button></li>`}
+  seatL.innerHTML=h;seatL.hidden=false}
+function seatShow(){if(!seatSel){seatRes.hidden=true;return}const s=seatSel;seatRes.hidden=false;document.getElementById('seatC').style.background=s.col;
+  if(s.g){document.getElementById('seatK').textContent=tr('st.found');document.getElementById('seatH').textContent=tr('st.table').replace('{n}',s.g.t);
+    document.getElementById('seatG').textContent=s.g.name+' · '+grpLabel(s.g);document.getElementById('seatP').textContent=tr('st.dir1').replace('{n}',s.g.t)}
+  else{const o=NGAN[s.ng],near=s.near;document.getElementById('seatK').textContent=tr('st.ngan');
+    document.getElementById('seatH').textContent=tr(o.t.length>1?'st.tables':'st.table').replace('{n}',o.t.join(', '));
+    document.getElementById('seatG').textContent=tr(o.k);document.getElementById('seatP').textContent=tr(o.t.length>1?'st.dirN':'st.dir1').replace('{n}',near)}}
+function seatGo(nums,col,sel){hideHint();closeCard();asked=true;askHide();lightTables(nums,col);
+  const far=TABLES.filter(t=>nums.includes(t.n)).sort((a,b)=>b.z-a.z)[0];     // nearest the entrance = largest z
+  sel.near=far.n;seatSel=sel;seatRoute(far,col);seatL.hidden=true;seatNg=false;seatShow();
+  const m=isM(),tg=V3(far.x*.45,0,far.z*.55+5),D=m?96:64;flyCam(V3(tg.x,D*.8,tg.z+D*.6),tg,1400)}
+seatL.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ngo){seatNg=true;seatList();return}
+  if(b.dataset.ng!==undefined){const i=+b.dataset.ng;seatGo(NGAN[i].t,NGAN[i].col,{ng:i,col:NGAN[i].col});return}
+  const g=GUESTS[+b.dataset.g];if(g){seatQ.value=g.name;seatX.hidden=false;seatGo([g.t],SEAT_COL,{g,col:SEAT_COL})}});
+seatQ.addEventListener('input',()=>{seatNg=false;seatList()});
+seatQ.addEventListener('focus',()=>{hideHint();asked=true;askHide();if(seatQ.value&&!seatSel)seatList()});
+seatQ.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=seatL.querySelector('button');if(b&&!seatL.hidden)b.click()}if(e.key==='Escape'){seatL.hidden=true}});
+seatX.onclick=()=>{seatQ.value='';seatSel=null;seatNg=false;clearLit();seatRoute(null);seatShow();seatList();seatQ.focus()};
+const seatBox=document.getElementById('seat'),hdBox=document.querySelector('.hd');
+function seatPlace(){seatBox.style.top=Math.round(hdBox.getBoundingClientRect().bottom+10)+'px'}     // just under the title card, whatever its height
+window.seatLang=()=>{if(!seatL.hidden)seatList();seatShow();requestAnimationFrame(seatPlace)};
+addEventListener('resize',seatPlace);seatPlace();
 
 /* =====================================================================================
    CITY — a 3D model of the illustrated map on the website (same 1000 × 666 drawing). x = east, z = south.
@@ -1213,9 +1392,10 @@ if(QS.get('night')==='1')setTimeout(()=>setNight(true),0);
 function applyLang(){document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=trm(e.dataset.t));
   document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',tr(e.dataset.ta)));
+  document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=tr(e.dataset.tp));
   document.getElementById('bLang').textContent=lang.toUpperCase();
   for(const z of ZV.concat(ZC)){z.sp.textContent=tr(z.k);z.bw=0}
-  drawRiver();renderCard()}
+  drawRiver();renderCard();if(window.seatLang)seatLang()}
 document.getElementById('bLang').onclick=()=>{lang={vi:'en',en:'fr',fr:'vi'}[lang];const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);applyLang()};   // one button: each tap moves on to the next language
 const hint=document.getElementById('hint');let hintT=setTimeout(()=>hint.classList.add('off'),9000);
 function hideHint(){hint.classList.add('off');clearTimeout(hintT);spin=false}   // any interaction also stops the slow turntable
@@ -1248,6 +1428,7 @@ renderer.setAnimationLoop(()=>{const now=performance.now(),et=clock.getElapsedTi
     for(const w of waiters){const u=(((w.o+et*.02*w.dir)%1)+1)%1;w.c.getPointAt(u,tmp);w.c.getTangentAt(u,tmp2);w.g.position.set(tmp.x,LY+.12*hop(et*6+w.o*9),tmp.z);w.g.rotation.y=Math.atan2(tmp2.x*w.dir,tmp2.z*w.dir)}
     for(const g of guests)g.g.position.y=LY+.07*hop(et*2.2+g.ph);
     bandPegs.forEach((p,i)=>{p.rotation.z=.07*Math.sin(et*3+i)});
+    seatTick(now,et);
     for(const c of traffic)c.g.position.z=((c.z+c.dir*et*9+86)%172+172)%172-82}
   renderer.render(scene,camera);placeLabels()});
 requestAnimationFrame(()=>document.getElementById('load').classList.add('off'));
