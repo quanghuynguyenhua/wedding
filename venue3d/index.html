@@ -138,6 +138,10 @@ body.night .load,body.night .hint{color:#c9d3ea}
   .ctl button,.ctl a{width:44px;height:44px;padding:0;justify-content:center;gap:0;font-size:12px}
   .ctl .tx{display:none}
   #gmaps .gpin{width:20px;height:20px}
+  /* once a guest has said how they are coming, the "Khu tiệc" button unfolds to show its name for 3 seconds, then folds back into a circle (lawnHint) */
+  .ctl #bLawn{width:auto;min-width:44px;padding:0 12px}
+  .ctl #bLawn .tx{display:block;max-width:0;opacity:0;overflow:hidden;font-size:13.5px;font-weight:500;transition:max-width .4s ease,opacity .3s ease,margin .4s ease}
+  .ctl #bLawn.wide .tx{max-width:150px;opacity:1;margin:0 4px 0 8px}
   /* route buttons: tiny coloured dots with a white ring, centred in a row above the map switch, each with a finger-sized tap area */
   .ctl .r1,.ctl .r2,.ctl .r3{position:fixed;left:calc(50% - 22px);bottom:calc(62px + env(safe-area-inset-bottom,0px));height:40px;border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
   .ctl .r1{left:calc(50% - 66px)}.ctl .r3{left:calc(50% + 22px)}
@@ -226,6 +230,7 @@ body.night .load,body.night .hint{color:#c9d3ea}
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 /* ---------- i18n: [vi, en, fr] — same pattern as site/index.html ---------- */
 const T={
@@ -324,7 +329,7 @@ await Promise.race([Promise.all([document.fonts.load('500 12px "Be Vietnam Pro"'
 const PAL={backdrop:'#b4d2de',grass:'#9fc47c',leaf:['#5fa574','#3f866c','#84ba6b'],trunk:'#8b5b3e',
   earth:['#5c4135','#8f6248','#c9955f','#7c7f8e'],stone:['#a9a9b0','#d9cdb8','#8d8f9c'],
   cream:'#f6ebd8',sand:'#e9dcc2',slate:'#44718a',mustard:'#f0b040',accent:'#e9573f',glass:'#2c4658',dark:'#272b36',
-  road:'#6e7080',skin:'#f2c8a2',water:'#8fd0e0',bronze:'#5b4a3c'};
+  road:'#6e7080',skin:'#f2c8a2',water:'#8fd0e0',river:'#2b7fa8',bronze:'#5b4a3c'};
 
 /* ---------- renderer / scene ---------- */
 const canvas=document.getElementById('c');
@@ -769,7 +774,7 @@ function drawRiver(){if(!riverTex)return;const c=riverTex.image,g=c.getContext('
  for(const z of [-50,50]){const tg=new THREE.PlaneGeometry(54,5);tg.rotateX(-Math.PI/2);tg.rotateY(Math.PI/2);mesh(tg,M('#fff',{map:rt,transparent:true,depthWrite:false}),{x:129,y:.07,z,cast:false,recv:false})}   // the street name, painted on the road
  const pr=mesh(new THREE.PlaneGeometry(18,180),M('#fff',{map:rep(grassTex,3,22),roughness:1}),{x:143,y:.03,z:4,cast:false});pr.rotation.x=-Math.PI/2;
  const walk=mesh(new THREE.PlaneGeometry(4,180),'#eadfca',{x:154,y:.05,z:4,cast:false});walk.rotation.x=-Math.PI/2;
- const rv=mesh(new THREE.PlaneGeometry(20,180),M(PAL.water,{roughness:.25}),{x:166,y:.03,z:4,cast:false});rv.rotation.x=-Math.PI/2;
+ const rv=mesh(new THREE.PlaneGeometry(20,180),M(PAL.river,{roughness:.35}),{x:166,y:.03,z:4,cast:false});rv.rotation.x=-Math.PI/2;
  riverTex=canvasTex(1024,128,()=>{});
  for(const z of [-36,48]){const tg=new THREE.PlaneGeometry(64,8);tg.rotateX(-Math.PI/2);tg.rotateY(Math.PI/2);mesh(tg,M('#fff',{map:riverTex,transparent:true,depthWrite:false}),{x:166,y:.06,z,cast:false,recv:false})}
  for(let i=0;i<13;i++){anyTree(139+rnd()*9,-80+i*13.5+rnd()*4,5+rnd()*2,0);if(i%2)palm(147,-76+i*13,7,0)}
@@ -1021,7 +1026,7 @@ const CW=1000,CH=666,cx=x=>x-CW/2,cz=y=>y-CH/2,MELINH=[546,430];
 {const S=3,tex=canvasTex(CW*S,CH*S,(g)=>{g.scale(S,S);
     g.fillStyle=PAL.sand;g.fillRect(0,0,CW,CH);
     g.fillStyle='#c5dfa6';g.fill(new Path2D(MAPD.tt));
-    g.fillStyle=PAL.water;g.fill(new Path2D(MAPD.river));
+    g.fillStyle=PAL.river;g.fill(new Path2D(MAPD.river));
     g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=2.2;g.lineCap='round';MAPD.waves.forEach(d=>g.stroke(new Path2D(d)));
     g.fillStyle=PAL.grass;MAPD.parks.forEach(d=>g.fill(new Path2D(d)));
     g.lineJoin='round';
@@ -1198,6 +1203,71 @@ const cityCars=[],boatWin=[];
  cityCars.push({g:mkBoat(22,PAL.cream,PAL.accent),c:riverC,o:.2,dir:1,off:0,sp:.012,pp:true});
  cityCars.push({g:mkBoat(30,'#f4f1ea','#2f6f9a',true),c:riverC,o:1.25,dir:1,off:-16,sp:.009,pp:true});
  cityCars.push({g:mkBoat(16,PAL.mustard,PAL.cream),c:riverC,o:.75,dir:1,off:14,sp:.016,pp:true})}
+
+/* ---------- the street and the river in front of the hotel (H frame): scooters, Vespas, motorbikes, bicycles and cyclos on Tôn Đức Thắng, boats on the river.
+   Every vehicle is melted into ONE mesh with painted vertices, so a crowded street stays light on phones. Nothing here draws from rnd(). ---------- */
+const street=[],venueBoats=[];
+{const mPaint=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8,side:THREE.DoubleSide}),m4=new THREE.Matrix4(),eu=new THREE.Euler(),qt=new THREE.Quaternion(),cc=new THREE.Color();
+ let parts=[];
+ const put=(geo,col,x=0,y=0,z=0,{rx=0,ry=0,rz=0,s=1}={})=>{const g=geo.index?geo.toNonIndexed():geo.clone(),sc=Array.isArray(s)?V3(...s):V3(s,s,s);
+   g.applyMatrix4(m4.compose(V3(x,y,z),qt.setFromEuler(eu.set(rx,ry,rz)),sc));for(const k of Object.keys(g.attributes))if(k!=='position'&&k!=='normal')g.deleteAttribute(k);
+   cc.set(col);const n=g.attributes.position.count,a=new Float32Array(n*3);for(let i=0;i<n;i++)a.set([cc.r,cc.g,cc.b],i*3);g.setAttribute('color',new THREE.BufferAttribute(a,3));parts.push(g)};
+ const melt=()=>{const o=new THREE.Mesh(mergeGeometries(parts),mPaint);o.castShadow=true;parts=[];return o};
+ const B=(w,h,d,r=.08)=>new RoundedBoxGeometry(w,h,d,2,Math.min(r,w/2,h/2,d/2)),C=(a,b,h,n=8)=>new THREE.CylinderGeometry(a,b,h,n),ball1=new THREE.SphereGeometry(1,12,9),tyre=new THREE.TorusGeometry(.36,.035,5,18);
+ const dark=PAL.dark,steel='#b9bcc4',X90={rx:Math.PI/2};
+ const wheel=(x,r=.29,z=0)=>{put(C(r,r,.14,14),dark,x,r,z,X90);put(C(r*.45,r*.45,.16,10),steel,x,r,z,X90)};
+ const rod=(x0,y0,x1,y1,col,t=.03,z=0)=>{const l=Math.hypot(x1-x0,y1-y0);put(C(t,t,l,5),col,(x0+x1)/2,(y0+y1)/2,z,{rz:Math.atan2(y1-y0,x1-x0)-Math.PI/2})};
+ /* someone sitting: body, head, arms reaching forward, and a helmet or a conical hat */
+ const rider=(x,y,shirt,hat,arms=true)=>{put(pegG,shirt,x,y,0,{s:1.75,rz:-.1});put(headG,PAL.skin,x+.1,y+1.0,0,{s:1.6});
+   if(hat==='leaf')put(new THREE.ConeGeometry(.44,.26,16),'#ecd9a4',x+.1,y+1.24,0);else put(capG,hat,x+.09,y+1.04,0,{s:1.75});
+   for(const sd of [-1,1]){if(arms)put(C(.055,.055,.55,6),shirt,x+.36,y+.55,sd*.2,{rz:1.15});put(B(.42,.15,.15),'#4b5570',x+.2,y+.08,sd*.17)}};
+ const V={
+  scooter(c,o){wheel(.6);wheel(-.58);put(B(.95,.36,.4,.14),c,-.42,.62);put(B(.55,.1,.36),dark,.12,.36);put(B(.16,.72,.4,.07),c,.52,.68,0,{rz:.22});put(B(.78,.12,.34),dark,-.4,.84);put(C(.03,.03,.66,6),dark,.42,1.12,0,X90);
+    rider(-.25,.82,o.shirt,o.hat);if(o.two)rider(-.68,.86,o.two,PAL.cream,false);if(o.box)put(B(.5,.5,.5,.05),o.box,-.86,1.18)},
+  vespa(c,o){wheel(.62,.26);wheel(-.55,.26);put(ball1,c,-.45,.6,0,{s:[.56,.32,.33]});put(B(.5,.09,.34),c,.12,.36);put(B(.12,.78,.5,.06),c,.52,.72,0,{rz:.2});put(ball1,c,.62,.52,0,{s:[.27,.13,.13]});put(ball1,c,.42,1.14,0,{s:[.16,.13,.17]});
+    put(C(.03,.03,.72,6),steel,.38,1.16,0,X90);put(B(.66,.12,.32),'#8b5b3e',-.38,.9);rider(-.25,.88,o.shirt,o.hat);if(o.two)rider(-.66,.9,o.two,'#e9a9bd',false)},
+  moto(c,o){wheel(.62,.33);wheel(-.62,.33);put(B(.9,.26,.24,.1),c,-.25,.7);put(B(.4,.3,.3,.1),steel,.02,.44);rod(.62,.33,.42,1.12,steel,.04);put(B(.34,.24,.3,.1),c,.38,.84);put(B(.85,.11,.3),dark,-.36,.87);put(C(.028,.028,.7,6),dark,.4,1.14,0,X90);rod(-.1,.3,-.8,.4,steel,.045,.2);
+    rider(-.22,.85,o.shirt,o.hat);if(o.two)rider(-.66,.88,o.two,PAL.accent,false);if(o.box)put(B(.5,.5,.5,.05),o.box,-.84,1.2)},
+  bike(c,o){for(const x of [.58,-.58])put(tyre,dark,x,.4,0);rod(-.58,.4,-.05,.42,c);rod(-.05,.42,-.2,.92,c);rod(-.05,.42,.42,.88,c);rod(-.17,.82,.42,.9,c);rod(-.58,.4,-.18,.8,c);rod(.58,.4,.4,1.1,c);put(B(.3,.08,.2,.04),dark,-.2,.96);put(C(.022,.022,.56,5),dark,.38,1.12,0,X90);
+    put(B(.3,.22,.32,.04),'#c9a274',.72,.98);if(o.fl)for(const [dx,dz] of [[0,0],[.1,.1],[-.1,-.09],[.08,-.1],[-.08,.1]])put(ball1,o.fl,.72+dx,1.15,dz,{s:.1});rider(-.16,.9,o.shirt,o.hat)},
+  cyclo(c,o){for(const z of [-.52,.52])put(tyre,dark,.72,.4,z);put(tyre,dark,-1.0,.4,0);rod(-1,.4,.3,.5,c,.045);rod(-.75,.5,-.72,1.05,c,.04);put(B(.34,.1,.26,.04),dark,-.72,1.1);
+    put(B(.85,.14,.92,.05),'#b3261e',.5,.62);put(B(.14,.75,.92,.06),'#b3261e',.08,.98);for(const z of [-.48,.48])put(B(.8,.08,.07),c,.48,.92,z);put(B(.4,.06,.8,.03),c,1.08,.36);
+    put(new THREE.CylinderGeometry(.72,.72,1.0,14,1,true,Math.PI*.8,Math.PI*.66),c,.32,1.36,0,X90);put(C(.03,.03,.9,5),steel,-.2,1.24,0,X90);
+    rider(-.7,1.1,o.shirt,'leaf');put(pegG,o.guest,.36,.66,0,{s:1.6});put(headG,PAL.skin,.38,1.58,0,{s:1.45});put(hairG,'#5a3b2a',.36,1.6,0,{s:1.45})}
+ };
+ const SH=['#c4563f','#5b7fa6','#e2b24a','#fbf6ea','#6a9f78','#d98fa0','#7d6bb0','#3f4656'],HT=['#e9573f','#fbf6ea','#2f6f9a','#d99a1c','#272b36','#84ba6b'],
+   SC=['#c4563f','#2f6f9a','#f4f1ea','#3b3e45','#8fa9b8'],VC=['#9fd0c4','#f3d98b','#e9a9bd','#f6efe2','#b3261e'],MC2=['#b3261e','#2f6f9a','#3b3e45','#3f866c'],BC=['#2f7d4f','#5b7fa6','#c4563f'],CC=['#1f6a4a','#2f6f9a','#b3261e'];
+ /* lanes keep clear of the cars (x 119.5 and 128.5), the kerb trees (x 117) and the lamp posts; one speed per lane, so nobody rides through anybody */
+ const LANES=[[115.75,1,3.6,['cyclo','bike','bike','cyclo','bike']],[121.8,1,11,['scooter','moto','vespa','scooter','scooter','moto','scooter','vespa']],[123.05,1,12.6,['moto','scooter','vespa','moto','scooter','scooter']],
+   [125.1,-1,12.2,['scooter','vespa','moto','scooter','moto','scooter']],[126.4,-1,10.6,['moto','scooter','scooter','vespa','scooter','moto','vespa','scooter']],[130.9,-1,9.4,['vespa','moto','scooter','scooter','moto','scooter']],[132.4,-1,3.4,['bike','cyclo','bike','bike','cyclo']]];
+ let q=0;
+ LANES.forEach(([x,dir,sp,list],li)=>list.forEach((k,i)=>{q++;const pal={scooter:SC,vespa:VC,moto:MC2,bike:BC,cyclo:CC}[k],o={shirt:SH[(q*3+li)%8],hat:k==='bike'?(q%3?'leaf':PAL.dark):HT[(q*5+li)%6],guest:SH[(q*5+2)%8]};
+   if(q%4===1)o.two=SH[(q+5)%8];else if(q%7===3)o.box=q%2?'#3f9a5a':'#e58a2e';if(q%2)o.fl='#e9a9bd';
+   V[k](pal[(q*2+li)%pal.length],o);const g=new THREE.Group();g.add(melt());
+   if(k!=='bike'&&k!=='cyclo'){const l=new THREE.Mesh(lampG,mHead);l.position.set(.68,.92,0);l.scale.set(1,.7,.45);g.add(l);if(q%3===0)headBeam(g,.8,.08,6.5,3.2)}
+   g.rotation.y=dir>0?-Math.PI/2:Math.PI/2;g.position.x=x;H.add(g);
+   street.push({g,dir,sp,s:1.2,z:(i+.28*Math.sin(q*2.4))*172/list.length,ph:q})}));
+
+ /* boats: the yellow river bus, a barge with containers, a dinner cruiser and two little wooden sampans; bow = +x */
+ const mWin=new THREE.MeshStandardMaterial({color:'#3e4a5a',roughness:.3,emissive:'#000000'});boatWin.push(mWin);
+ const foamT=canvasTex(128,64,(g,w,h)=>{const r=g.createLinearGradient(0,0,w,0);r.addColorStop(0,'rgba(255,255,255,0)');r.addColorStop(1,'rgba(255,255,255,.75)');g.strokeStyle=r;g.lineCap='round';g.lineWidth=5;for(const e of [4,h-4]){g.beginPath();g.moveTo(w-4,h/2);g.lineTo(2,e);g.stroke()}g.lineWidth=9;g.globalAlpha=.55;g.beginPath();g.moveTo(w-4,h/2);g.lineTo(30,h/2);g.stroke()}),
+   mFoam=new THREE.MeshBasicMaterial({map:foamT,transparent:true,depthWrite:false});
+ const hull=(len,w,h,col,deck)=>{const s=new THREE.Shape();s.moveTo(-len/2,-w*.42);s.lineTo(len*.22,-w/2);s.quadraticCurveTo(len*.42,-w*.36,len/2,0);s.quadraticCurveTo(len*.42,w*.36,len*.22,w/2);s.lineTo(-len/2,w*.42);s.closePath();
+   const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false,curveSegments:6});g.rotateX(-Math.PI/2);put(g,col,0,0,0);put(g,deck,0,h-.1,0,{s:[.93,.12/h,.88]})};
+ const boat=(x,dir,sp,z,len,w,win,lamp=true)=>{const g=new THREE.Group();g.add(melt());
+   for(const [wx,wy,wl,wz] of win)for(const sd of [-1,1]){const m=new THREE.Mesh(new THREE.BoxGeometry(wl,.6,.06),mWin);m.position.set(wx,wy,sd*wz);g.add(m)}
+   const f=new THREE.Mesh(new THREE.PlaneGeometry(len*1.1,w*2),mFoam);f.rotation.x=-Math.PI/2;f.position.set(-len*.72,.1,0);g.add(f);
+   if(lamp){for(const sd of [-1,1]){const l=new THREE.Mesh(lampG,mHead);l.position.set(len*.36,1.45,sd*w*.2);g.add(l)}headBeam(g,len/2,.12,12,6)}
+   g.position.x=x;g.rotation.y=dir>0?-Math.PI/2:Math.PI/2;H.add(g);venueBoats.push({g,dir,sp,z,f,len})};
+ hull(15,4.4,1.3,'#f2c230','#fbf6ea');put(B(8.6,1.5,3.3,.3),'#fbf6ea',-1.3,2.0);put(B(9.2,.22,3.7,.1),'#f2c230',-1.3,2.85);put(B(1.6,.9,2.4,.2),'#fbf6ea',1.6,3.3);boat(160.8,1,4.2,10,15,4.4,[[-1.3,2.1,7.6,1.66]]);
+ hull(22,5.2,1.2,'#8a3f33','#a8683c');['#2f6f9a','#d99a1c','#3f866c','#c4563f','#8fa9b8','#e58a2e'].forEach((c,i)=>put(B(4.2,1.5,2,.06),c,5-(i%3)*4.5,1.95,i<3?-1.08:1.08));put(B(4.2,1.5,2,.06),'#c4563f',.5,3.45,-1.08);put(B(3,2.8,3.4,.2),'#fbf6ea',-8.6,2.6);put(B(3.4,.2,3.8,.08),'#2f6f9a',-8.6,4.1);boat(171,-1,2.5,60,22,5.2,[[-8.6,3.2,2.2,1.71]]);
+ hull(18,4.8,1.4,'#f4f1ea','#c9a274');put(B(11,1.4,3.6,.25),'#fbf6ea',-1.4,2.1);put(B(8.4,1.3,3.1,.25),'#fbf6ea',-2,3.45);put(B(9.2,.2,3.6,.08),'#b3261e',-2,4.2);put(C(.4,.5,1.2,12),'#b3261e',-4.6,4.8);boat(161.2,1,4.2,100,18,4.8,[[-1.4,2.2,9.6,1.81],[-2,3.5,7.2,1.56]]);
+ for(const [x,dir,z,sh] of [[166.4,-1,20,'#5b7fa6'],[166,-1,112,'#6a9f78']]){hull(6.6,1.7,.6,'#8b5b3e','#c9a274');put(new THREE.CylinderGeometry(.8,.8,2.1,12,1,false,0,Math.PI),'#c9a274',-.4,.55,0,{rz:Math.PI/2,rx:0});
+   put(pegG,sh,-2.3,.6,0,{s:1.8});put(headG,PAL.skin,-2.3,1.66,0,{s:1.7});put(new THREE.ConeGeometry(.5,.3,16),'#ecd9a4',-2.3,1.92,0);put(C(.03,.03,3.2,5),'#6f5440',-2.7,.95,.5,{rx:.9});boat(x,dir,1.7,z,6.6,1.7,[],false)}
+}
+/* z runs from -86 to 94 on this tile: everything grows out of one edge and shrinks into the other instead of popping */
+function streetTick(et){for(const c of street){const u=(((c.z+c.dir*et*c.sp)%172)+172)%172;c.g.position.z=u-82;c.g.position.y=.05+.03*Math.abs(Math.sin(et*9+c.ph));c.g.scale.setScalar(c.s*Math.max(.01,Math.min(1,u/3,(172-u)/3)))}
+  for(const b of venueBoats){const u=(((b.z+b.dir*et*b.sp)%180)+180)%180,d=Math.min(u,180-u)-b.len/2;b.g.position.z=u-86;b.g.position.y=.1*Math.sin(et*1.3+b.z)-.05;b.g.rotation.z=.012*Math.sin(et*1.1+b.z);b.g.scale.setScalar(Math.max(.01,Math.min(1,d/6)));b.f.visible=d>b.len*.8}}   // same loop length for all, so boats in one lane keep their distance
 
 /* a little biplane looping over the city, flown by the two cats: chubby Danou at the front in flying goggles and a red bow tie,
    Bébé behind with a mustard scarf in the wind (both tabby and white, like the real ones). It leaves a trail of smoke puffs. */
@@ -1384,7 +1454,7 @@ const VIEWS={
   city:m=>{const D=m?1000:800;return [V3(-10+D*.8635,D*.5,5),V3(-10,0,5)]},        // from over the river, straight at the front of Lotte Hotel Saigon
   citytop:m=>[V3(0,m?2500:1400,.5),V3(0,0,0)],
   venue:m=>{const D=m?640:325;return [h2w(46+D*.574,D*.819,-4),h2w(46,0,-4)]},      // from in front of the main entrance: the whole building with the party lawn behind
-  venuetop:m=>[up(h2w(50,0,4.5),m?640:400),h2w(50,0,4)],
+  venuetop:m=>[up(h2w(50,0,3.5),m?790:400),h2w(50,0,4)],      // the river on the left, the party lawn on the right
   lawn:m=>{const D=m?150:90;return [V3(0,D*.7071,8+D*.7071),V3(0,0,8)]}             // square on to the party lawn, 45° up
 };
 function view(name,dur){const [p,t]=VIEWS[name](isM());flyCam(p,t,dur)}
@@ -1433,7 +1503,9 @@ document.getElementById('askX').onclick=askHide;
 addEventListener('keydown',e=>{if(e.key==='Escape')askHide()});
 /* opened inside the wedding site (overlay iframe): the back arrow closes the overlay instead of reloading the site */
 if(window.parent!==window){const bk=document.querySelector('.bk');if(bk)bk.addEventListener('click',e=>{e.preventDefault();try{parent.postMessage('v3d-close','*')}catch(_){}})}
-ask.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{askHide();hideHint();showRoute(b.dataset.go)});
+ask.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{askHide();hideHint();showRoute(b.dataset.go);lawnHint()});
+const lawnBtn=document.getElementById('bLawn');let lawnT=0;
+function lawnHint(){clearTimeout(lawnT);lawnBtn.classList.add('wide');lawnT=setTimeout(()=>lawnBtn.classList.remove('wide'),3400)}      // .4s to unfold + 3s on show; phones only (CSS)
 document.querySelectorAll('.ctl [data-r]').forEach(b=>b.onclick=()=>{hideHint();showRoute(b.dataset.r)});
 
 /* tap the Lotte building on the city map → go to the hotel */
@@ -1448,7 +1520,7 @@ canvas.addEventListener('pointermove',e=>{if(mode!=='city'||e.buttons)return;ptr
 
 document.getElementById('bAll').onclick=()=>{hideHint();closeCard();spin=!reduce;view(mode)};   // back up high: the slow turntable resumes
 document.getElementById('bTop').onclick=()=>{hideHint();view(mode+'top')};
-document.getElementById('bLawn').onclick=()=>{hideHint();closeCard();view('lawn')};
+lawnBtn.onclick=()=>{clearTimeout(lawnT);lawnBtn.classList.remove('wide');hideHint();closeCard();view('lawn')};
 document.getElementById('bNight').onclick=()=>{hideHint();setNight(!night)};
 if(QS.get('night')==='1')setTimeout(()=>setNight(true),0);
 function applyLang(){document.documentElement.lang=lang;
@@ -1492,7 +1564,8 @@ renderer.setAnimationLoop(()=>{const now=performance.now(),et=clock.getElapsedTi
     waveArms(et);
     bandPegs.forEach((p,i)=>{p.rotation.z=.07*Math.sin(et*3+i)});
     seatTick(now,et);
-    for(const c of traffic)c.g.position.z=((c.z+c.dir*et*9+86)%172+172)%172-82}
+    for(const c of traffic)c.g.position.z=((c.z+c.dir*et*9+86)%172+172)%172-82;
+    streetTick(et)}
   renderer.render(scene,camera);placeLabels()});
 requestAnimationFrame(()=>document.getElementById('load').classList.add('off'));
 </script>
