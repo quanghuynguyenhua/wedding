@@ -56,29 +56,29 @@ body[data-mode=city] .v-only,body[data-mode=venue] .c-only{display:none!importan
 .card .x,.ask .x{position:absolute;top:8px;right:8px;border:0;background:none;width:32px;height:32px;border-radius:50%;cursor:pointer;color:var(--mute);font-size:20px;line-height:1}
 .card .x:hover,.ask .x:hover{background:var(--soft)}
 /* "how are you coming?" — shown once after the hotel fly-over */
-.ask{position:fixed;left:50%;top:50%;width:min(370px,calc(100% - 32px));transform:translate(-50%,-46%);border-radius:20px;padding:24px 20px 20px;z-index:8;text-align:center;opacity:0;visibility:hidden;transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}
+.ask{position:fixed;left:50%;top:50%;width:min(430px,calc(100% - 32px));transform:translate(-50%,-46%);border-radius:20px;padding:24px 20px 20px;z-index:8;text-align:center;opacity:0;visibility:hidden;transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}
 .ask.on{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity .35s ease,transform .35s ease}
 .ask .x{border:0;background:none;width:32px;height:32px;border-radius:50%;cursor:pointer;color:var(--mute);font-size:20px;line-height:1;top:8px;right:8px}
 .ask h2{font:400 20px/1.25 var(--serif);margin:0 14px 16px}
 .ask .opts{display:flex;gap:10px}
-.ask .opts button{flex:1;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 8px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:500;transition:border-color .2s,transform .2s}
+.ask .opts button{flex:1 1 0;min-width:0;line-height:1.3;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 8px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:500;transition:border-color .2s,transform .2s}
 .ask .opts button:hover,.ask .opts button:focus-visible{border-color:var(--ink);transform:translateY(-2px)}
 .ask .opts svg{width:36px;height:36px}
-.ask .opts .r2 svg{color:var(--blue)}.ask .opts .r3 svg{color:var(--must)}
+.ask .opts .r1 svg{color:var(--acc)}.ask .opts .r2 svg{color:var(--blue)}.ask .opts .r3 svg{color:var(--must)}
 body.night #bNight .i-sun,body:not(.night) #bNight .i-moon{display:none}
 
 /* labels = little card signs on pins */
 #labels{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
 .lbl{position:absolute;left:0;top:0;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;will-change:transform}
-.lbl span{background:#f6ebd8;border-radius:7px;padding:3px 10px 4px;font:600 12.5px/1.3 "Fredoka",var(--sans);color:#272b36;white-space:nowrap;box-shadow:0 2px 0 rgba(39,43,54,.25),0 4px 10px rgba(39,43,54,.18)}
+.lbl span{background:#f6ebd8;border-radius:7px;padding:3px 10px 4px;font:600 12.5px/1.3 var(--sans);color:#272b36;white-space:nowrap;box-shadow:0 2px 0 rgba(39,43,54,.25),0 4px 10px rgba(39,43,54,.18)}
 .lbl::after{display:none}
 /* labels that stand off their object: a see-through box, up and to the side, tied to it by a thin line */
-.lbl.lead span{background:rgba(250,243,230,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:none;border:1px solid rgba(255,255,255,.55)}
+.lbl.lead span,.lbl.say span{background:rgba(250,243,230,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:none;border:1px solid rgba(255,255,255,.55)}
 .lbl .ln{position:absolute;top:100%;height:1px;background:rgba(255,255,255,.95);transform-origin:0 50%;pointer-events:none;box-shadow:0 0 2px rgba(39,43,54,.45)}
 .lbl .ln::after{content:'';position:absolute;right:-3px;top:-2.5px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(39,43,54,.5)}
 /* the waving guest's speech bubble: swells with each wave (waveArms) */
-.lbl.say span{position:relative;display:block;background:#fff;border-radius:14px;padding:5px 12px 6px;color:#43209c;transform-origin:var(--tx,80%) 120%;box-shadow:0 4px 12px rgba(39,43,54,.22)}
-.lbl.say span::after{content:'';position:absolute;left:calc(var(--tx,80%) - 6px);top:calc(100% - 1px);border:6px solid transparent;border-top:9px solid #fff;border-bottom:0}
+.lbl.say span{position:relative;display:block;transform-origin:var(--tx,80%) 120%}
+.lbl.say span::after{content:'';position:absolute;left:calc(var(--tx,80%) - 6px);top:100%;border:6px solid transparent;border-top:9px solid rgba(250,243,230,.6);border-bottom:0}
 .lbl.water span{background:#e6f5f9;color:#2c6a80}
 .lbl.hi span{background:var(--acc);color:#fff}
 .lbl.p span{background:var(--blue);color:#fff}
@@ -145,7 +145,7 @@ body.night .load,body.night .hint{color:#c9d3ea}
   .card{left:var(--gut);right:70px;width:auto;bottom:calc(122px + env(safe-area-inset-bottom,0px));padding:10px 40px 10px 14px;border-radius:14px}
   .card p{font-size:12.5px;margin-top:4px}
   .lbl span{font-size:11px;padding:2px 8px 3px}
-  .lbl.lead span{font-size:10px;padding:2px 6px}.lbl.say span{font-size:11px;padding:4px 10px 5px}
+  .lbl.lead span,.lbl.say span{font-size:10px;padding:2px 6px}
   .lbl::after{height:10px}
   .hint{top:auto;bottom:calc(122px + env(safe-area-inset-bottom,0px));font-size:11.5px}
   .ts{height:18%}
@@ -215,6 +215,7 @@ body.night .load,body.night .hint{color:#c9d3ea}
   <div class="opts">
     <button class="r2" data-go="r2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-3.5l2-5h14l2 5V16H3zM3.4 12.5h17.2M4 16v2h3v-2M17 16v2h3v-2"/><circle cx="7" cy="14.2" r=".7"/><circle cx="17" cy="14.2" r=".7"/></svg><span data-t="ask.car">Ô tô</span></button>
     <button class="r3" data-go="r3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16" r="3"/><circle cx="18.5" cy="16" r="3"/><path d="M5.5 16l4-5.5h4.5l4.5 5.5M9.5 10.5l-1-2.5H6.5M14 10.5l1.5-3.5H18M8.5 13.5h6.5"/></svg><span data-t="ask.moto">Xe máy</span></button>
+    <button class="r1" data-go="r1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17v-3.5l2-4.5h14l2 4.5V17H3zM3.4 13.5h17.2M4 17v2h3v-2M17 17v2h3v-2M9 9V5.5h6V9"/><circle cx="7" cy="15.2" r=".7"/><circle cx="17" cy="15.2" r=".7"/></svg><span data-t="ask.taxi">Xe công nghệ / Taxi</span></button>
   </div>
 </section>
 
@@ -244,6 +245,7 @@ const T={
   "ask.q":["Quý khách tới dự tiệc bằng gì?","How Are You Getting to the Party?","Comment venez-vous à la réception ?"],
   "ask.car":["Ô tô","By Car","En voiture"],
   "ask.moto":["Xe máy","By Motorbike","À moto"],
+  "ask.taxi":["Xe công nghệ / Taxi","By Taxi or Ride App","En taxi ou VTC"],
   "b.day":["Trời sáng","Daytime","Journée"],
   "b.back":["Về trang cưới","Back to the wedding site","Retour au site du mariage"],
   "b.r1":["Đi từ cổng chính","From the Main Entrance","Depuis l’entrée principale"],
@@ -316,7 +318,7 @@ const isM=()=>innerWidth<=760;
 function tr(k){const v=T[k];return v?v[LI[lang]]:k}
 function trm(k){return isM()&&T[k+'m']?tr(k+'m'):tr(k)}
 
-await Promise.race([Promise.all([document.fonts.load('500 12px "Be Vietnam Pro"'),document.fonts.load('600 20px "Fredoka"')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
+await Promise.race([Promise.all([document.fonts.load('500 12px "Be Vietnam Pro"'),document.fonts.load('600 20px "Be Vietnam Pro"','Aa Đườngắậ'),document.fonts.load('600 20px "Fredoka"')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
 
 /* ---------- "Tiny Diorama" paint box: neutrals, two greens, earth, and ONE accent for the thing the story follows ---------- */
 const PAL={backdrop:'#b4d2de',grass:'#9fc47c',leaf:['#5fa574','#3f866c','#84ba6b'],trunk:'#8b5b3e',
@@ -474,11 +476,12 @@ slab(band(0,1.6,-Math.PI,Math.PI,240),LY+0.02,mStone);
 const FRONT0=Math.PI/2-0.4,FRONT1=Math.PI/2+0.4;
 [[1.6,2.1,.45],[2.1,2.6,.3],[2.6,3.1,.15]].forEach(([a,b,h])=>slab(band(a,b,FRONT0,FRONT1),h,mStep));
 for(let i=0;i<=12;i++){const p=P(FRONT0+(FRONT1-FRONT0)*i/12,1.62);box(.14,.07,.05,M('#fff3c8',{emissive:'#ffc56e',emissiveIntensity:1}),{x:p.x,y:.3,z:p.y,cast:false})}
+const AV=V3(16.5,.75,3.3),offAV=(b,x,z,r)=>{if(Math.hypot(x-AV.x,z-AV.z)<1.2+r)b.removeFromParent()};   // the sound and light desk stands in this bed: no bushes on top of it
 /* planting beds, thick with trees all around the sides and the back */
 const BED0=FRONT1+0.3,BED1=FRONT0+2*Math.PI-0.3;
 slab(band(1.6,6,BED0,BED1,180),0.75,[mBed,mStone]);
-for(let i=0;i<110;i++){const th=BED0+(BED1-BED0)*rnd(),p=P(th,1.9+rnd()*3.8);bush(p.x,p.y,.6+rnd()*.9,.75)}
-for(let i=0;i<46;i++){const th=BED0+(BED1-BED0)*(i+rnd()*.8)/46,p=P(th,2.4+rnd()*3);if(underArch(p.x,p.y))bush(p.x,p.y,1+rnd()*.7,.75);else if(i%3===0)palm(p.x,p.y,5.2+rnd()*1.6,.75);else anyTree(p.x,p.y,3.2+rnd()*1.8,.75)}
+for(let i=0;i<110;i++){const th=BED0+(BED1-BED0)*rnd(),p=P(th,1.9+rnd()*3.8);const s=.6+rnd()*.9;offAV(bush(p.x,p.y,s,.75),p.x,p.y,s)}
+for(let i=0;i<46;i++){const th=BED0+(BED1-BED0)*(i+rnd()*.8)/46,p=P(th,2.4+rnd()*3);if(underArch(p.x,p.y)){const s=1+rnd()*.7;offAV(bush(p.x,p.y,s,.75),p.x,p.y,s)}else if(i%3===0)palm(p.x,p.y,5.2+rnd()*1.6,.75);else anyTree(p.x,p.y,3.2+rnd()*1.8,.75)}
 for(let i=0;i<34;i++){const th=BED0+(BED1-BED0)*(i+rnd())/34,p=P(th,6.8+rnd()*3.2),s=3.6+rnd()*2.2;if(p.y<12.5&&p.y>-17&&Math.abs(p.x)<16.2+s*.75+1)continue;anyTree(p.x,p.y,s,0)}
 
 /* ---------- arch canopy (white truss barrel vault, semi-transparent) ---------- */
@@ -638,8 +641,8 @@ const mLampHead=M('#fff6dc',{emissive:'#ffcf80',emissiveIntensity:0});
  tripodSpk(-11.9,-6.6,0,4);tripodSpk(11.9,-6.6,0,4);
  /* one more light tower at the front left, behind the gallery wall and the welcome table */
  tower(-13.3,5.2,0,-4);
- /* the sound and light desk on the right edge: a draped table, the mixer, two screens */
- {const g=new THREE.Group();face(g,13.3,5,0,-5);
+ /* the sound and light desk, across the stone path on the right, by the trees: a draped table, the mixer, two screens */
+ {const g=new THREE.Group();face(g,AV.x,AV.z,0,-5);g.position.y=AV.y;
   rbox(1.9,.86,.85,'#1d1f24',{y:.43,r:.04});
   const mx=rbox(1.1,.12,.55,grey,{y:.92,r:.03});mx.rotation.x=-.18;
   for(let i=0;i<14;i++)box(.035,.02,.12,mLampHead,{x:-.45+i*.07,y:.99,z:(i%3-1)*.12,cast:false});
@@ -653,7 +656,7 @@ const bandPegs=[];
  const wood='#a8683c',blk=M(PAL.dark,{roughness:.4});
  const spot=(x,z,ry,fn)=>{const sg=new THREE.Group();sg.position.set(x,0,z);sg.rotation.y=ry;g.add(sg);PARENT=sg;fn(sg);PARENT=venue};
  const player=(sg,col,hat,ry=0)=>{const p=peg(col,hat,2.2,sg);p.rotation.y=ry;bandPegs.push(p);return p};
- spot(-2.5,-.2,.3,sg=>{rbox(1.5,.9,1.7,blk,{y:.45,z:-1.55,r:.12});box(1.2,.06,.3,mWhite,{y:.78,z:-.63});const lid=box(1.4,.05,1.4,blk,{y:1.28,z:-1.8});lid.rotation.x=-.55;player(sg,PAL.dark,'hair',Math.PI)});
+ spot(1.5,-1.5,.3,sg=>{rbox(1.5,.9,1.7,blk,{y:.45,z:-1.55,r:.12});box(1.2,.06,.3,mWhite,{y:.78,z:-.63});const lid=box(1.4,.05,1.4,blk,{y:1.28,z:-1.8});lid.rotation.x=-.55;player(sg,PAL.dark,'hair',Math.PI)});
  spot(-1.5,2.3,-.2,sg=>{player(sg,PAL.slate,'long');const ce=ball(1,wood,{y:.53,z:.6});ce.scale.set(.3,.46,.16);cyl(.035,.035,1.0,6,PAL.dark,{y:1.23,z:.6})});
  spot(.5,.1,.15,sg=>{player(sg,'#c4563f','long');const vi=ball(1,wood,{x:.27,y:1.16,z:.15});vi.scale.set(.14,.07,.26);const bow=cyl(.015,.015,.8,5,PAL.cream,{x:.35,y:1.28,z:.2});bow.rotation.z=1.1});
  spot(2.3,2.2,-.35,sg=>{player(sg,PAL.mustard,'hair');const gb=cyl(.28,.28,.12,16,'#d9a05a',{y:.78,z:.37});gb.rotation.x=Math.PI/2;const gn=box(.9,.08,.06,wood,{x:.55,y:.9,z:.37});gn.rotation.z=.25});
@@ -757,12 +760,12 @@ car(88,FCZ-2,Math.PI/2,PAL.dark,PARENT,true);
 /* the river's name, written on the water (in the current language) */
 let riverTex=null;
 function drawRiver(){if(!riverTex)return;const c=riverTex.image,g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
-  g.fillStyle='rgba(255,255,255,.85)';g.font='italic 600 70px "Fredoka","Be Vietnam Pro",sans-serif';g.textAlign='center';g.textBaseline='middle';try{g.letterSpacing='12px'}catch(e){}
+  g.fillStyle='rgba(255,255,255,.85)';g.font='italic 600 70px "Be Vietnam Pro",sans-serif';g.textAlign='center';g.textBaseline='middle';try{g.letterSpacing='12px'}catch(e){}
   g.lineWidth=6;g.strokeStyle='rgba(44,106,128,.45)';g.strokeText(tr('z.river'),c.width/2,c.height/2+4);g.fillStyle='#ffffff';g.fillText(tr('z.river'),c.width/2,c.height/2+4);riverTex.needsUpdate=true}
 /* Tôn Đức Thắng, riverside park, river */
 {const r=mesh(new THREE.PlaneGeometry(20,180),M('#fff',{map:rep(roadTex,1,15)}),{x:124,y:.03,z:4,cast:false});r.rotation.x=-Math.PI/2;
  const sw=mesh(new THREE.PlaneGeometry(4,180),'#d9cdb8',{x:112.5,y:.035,z:4,cast:false});sw.rotation.x=-Math.PI/2;
- const rt=canvasTex(1024,96,(g,w,h)=>{g.fillStyle='rgba(255,255,255,.92)';g.font='600 62px "Fredoka","Be Vietnam Pro",sans-serif';g.textAlign='center';g.textBaseline='middle';try{g.letterSpacing='14px'}catch(e){}g.fillText('TÔN ĐỨC THẮNG',w/2,h/2+4)});
+ const rt=canvasTex(1024,96,(g,w,h)=>{g.fillStyle='rgba(255,255,255,.92)';g.font='600 62px "Be Vietnam Pro",sans-serif';g.textAlign='center';g.textBaseline='middle';try{g.letterSpacing='14px'}catch(e){}g.fillText('TÔN ĐỨC THẮNG',w/2,h/2+4)});
  for(const z of [-50,50]){const tg=new THREE.PlaneGeometry(54,5);tg.rotateX(-Math.PI/2);tg.rotateY(Math.PI/2);mesh(tg,M('#fff',{map:rt,transparent:true,depthWrite:false}),{x:129,y:.07,z,cast:false,recv:false})}   // the street name, painted on the road
  const pr=mesh(new THREE.PlaneGeometry(18,180),M('#fff',{map:rep(grassTex,3,22),roughness:1}),{x:143,y:.03,z:4,cast:false});pr.rotation.x=-Math.PI/2;
  const walk=mesh(new THREE.PlaneGeometry(4,180),'#eadfca',{x:154,y:.05,z:4,cast:false});walk.rotation.x=-Math.PI/2;
@@ -892,7 +895,7 @@ function lightTables(nums,col){clearLit();const mc=M(col,{roughness:.8}),ms=new 
     t.ring=new THREE.Mesh(ringG,new THREE.MeshBasicMaterial({color:col,transparent:true,depthTest:false,depthWrite:false}));t.ring.position.set(t.x,LY+.08,t.z);t.ring.renderOrder=7;venue.add(t.ring);litT.push(t)}}
 /* the walking line: a shortest path on a 0.3 m grid over the lawn, round the tables, stage, band and props, smoothed into a curve */
 const GS=.3,GX0=-15,GZ0=-7,GW=101,GH=118;
-const OBS=[[STAGE.x,STAGE.z,3.9],[BAND.x,BAND.z,2.6],[WELCOME.x,WELCOME.z,1.6],[BACKDROP.x,BACKDROP.z,1.8]].concat(COCK.map(([x,z])=>[x,z,1]),TABLES.map(t=>[t.x,t.z,1.5]));
+const OBS=[[STAGE.x,STAGE.z,3.9],[BAND.x,BAND.z,2.6],[13.2,13.1,1.5],[WELCOME.x,WELCOME.z,1.6],[BACKDROP.x,BACKDROP.z,1.8]].concat(COCK.map(([x,z])=>[x,z,1]),TABLES.map(t=>[t.x,t.z,1.5]));
 const AIS_W=1.15,AIS_Z0=-5.6,AIS_Z1=10;                                   // guests keep off the bridal aisle: it is for the couple
 const aisleD=(x,z)=>z<AIS_Z0||z>AIS_Z1?9:Math.abs(x-aisleX(z))-AIS_W;
 const clr=(x,z)=>{let d=aisleD(x,z);for(const [ox,oz,r] of OBS)d=Math.min(d,Math.hypot(x-ox,z-oz)-r);return d};
@@ -1040,7 +1043,7 @@ const CW=1000,CH=666,cx=x=>x-CW/2,cz=y=>y-CH/2,MELINH=[546,430];
      for(let i=0;i<9;i++){const a=q+.52+i*(Math.PI-1.04)/8;g.fillStyle=['#e9a9bd','#f0b040','#b79ad9'][i%3];g.beginPath();g.arc(mx+Math.cos(a)*15.6,my+Math.sin(a)*15.6,1.5,0,7);g.fill()}
      g.fillStyle='#eadfca';g.beginPath();g.arc(mx-10,my,5.6,0,7);g.fill();g.fillStyle=PAL.water;g.beginPath();g.arc(mx-10,my,4.3,0,7);g.fill()}
     g.textBaseline='alphabetic';
-    MAPD.names.forEach(([t,x,y,r,f])=>{g.save();g.translate(x,y);g.rotate(r*Math.PI/180);g.font='600 '+(f||10)+'px "Fredoka","Be Vietnam Pro",sans-serif';try{g.letterSpacing=f?'.5px':'1px'}catch(e){}g.lineWidth=f?2:3.2;g.strokeStyle=PAL.sand;g.strokeText(t,0,0);g.fillStyle='#5a4a3c';g.fillText(t,0,0);g.restore()});
+    MAPD.names.forEach(([t,x,y,r,f])=>{g.save();g.translate(x,y);g.rotate(r*Math.PI/180);g.font='600 '+(f||10)+'px "Be Vietnam Pro",sans-serif';try{g.letterSpacing=f?'.5px':'1px'}catch(e){}g.lineWidth=f?2:3.2;g.strokeStyle=PAL.sand;g.strokeText(t,0,0);g.fillStyle='#5a4a3c';g.fillText(t,0,0);g.restore()});
     g.save();g.translate(956,620);g.fillStyle=PAL.cream;g.beginPath();g.arc(0,0,20,0,7);g.fill();g.fillStyle=PAL.accent;g.beginPath();g.moveTo(0,-13);g.lineTo(5.5,5);g.lineTo(0,1.5);g.lineTo(-5.5,5);g.closePath();g.fill();g.fillStyle=PAL.dark;g.font='600 8px "Fredoka",sans-serif';g.textAlign='center';try{g.letterSpacing='0px'}catch(e){}g.fillText('N',0,16);g.restore()});
   tile(CW,CH,8,M('#fff',{map:tex,roughness:1}),{y:-4.02})}
 const mask=(()=>{const c=document.createElement('canvas');c.width=CW;c.height=CH;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#000';g.fillRect(0,0,CW,CH);
@@ -1048,7 +1051,7 @@ const mask=(()=>{const c=document.createElement('canvas');c.width=CW;c.height=CH
   g.fillStyle='#ff0000';g.strokeStyle='#ff0000';g.fill(new Path2D(MAPD.river));MAPD.parks.forEach(d=>g.fill(new Path2D(d)));g.beginPath();g.arc(MELINH[0],MELINH[1],31,0,7);g.fill();
   g.lineCap='round';g.lineWidth=18;MAPD.roads.forEach(d=>g.stroke(new Path2D(d)));g.lineWidth=12;MAPD.spokes.forEach(d=>g.stroke(new Path2D(d)));g.lineWidth=7;MAPD.minor.forEach(d=>g.stroke(new Path2D(d)));
   /* keep the little houses off the street names too, so the names stay readable */
-  MAPD.names.forEach(([t,x,y,r,f])=>{f=f||10;g.save();g.translate(x,y);g.rotate(r*Math.PI/180);g.font='600 '+f+'px "Fredoka","Be Vietnam Pro",sans-serif';const w=g.measureText(t).width+t.length*(f<10?.5:1);g.fillRect(-4,-f-4,w+8,f+9);g.restore()});
+  MAPD.names.forEach(([t,x,y,r,f])=>{f=f||10;g.save();g.translate(x,y);g.rotate(r*Math.PI/180);g.font='600 '+f+'px "Be Vietnam Pro",sans-serif';const w=g.measureText(t).width+t.length*(f<10?.5:1);g.fillRect(-4,-f-4,w+8,f+9);g.restore()});
   const d=g.getImageData(0,0,CW,CH).data;return (x,y,ch)=>x<0||y<0||x>=CW||y>=CH?255:d[((y|0)*CW+(x|0))*4+ch]})();
 const LM={dinh:[88,400,54],ndb:[232,262,42],post:[286,300,32],opera:[330,432,32],bt:[196,594,52],bitexco:[452,640,20],lotte:[536,338,36],metro:[548,196,10]};
 {const list=[],cols=[PAL.cream,PAL.cream,'#efe0c6','#eadfca','#d9cdb8','#cfd6dc','#f3d9a0','#b9cfd9'].map(c=>new THREE.Color(c));
@@ -1069,7 +1072,7 @@ const LM={dinh:[88,400,54],ndb:[232,262,42],post:[286,300,32],opera:[330,432,32]
   g.fillStyle=g.strokeStyle='#ff0000';g.fill(new Path2D(MAPD.river));g.lineWidth=15;MAPD.roads.forEach(q=>g.stroke(new Path2D(q)));                // R: no trees here
   g.lineWidth=10.5;MAPD.spokes.forEach(q=>g.stroke(new Path2D(q)));g.lineWidth=5;MAPD.minor.forEach(q=>g.stroke(new Path2D(q)));
   g.beginPath();g.arc(MELINH[0],MELINH[1],31,0,7);g.fill();
-  MAPD.names.forEach(([t,x,y,r,f])=>{f=f||10;g.save();g.translate(x,y);g.rotate(r*Math.PI/180);g.font='600 '+f+'px "Fredoka","Be Vietnam Pro",sans-serif';const w=g.measureText(t).width+t.length*(f<10?.5:1);g.fillRect(-3,-f-3,w+6,f+7);g.restore()});
+  MAPD.names.forEach(([t,x,y,r,f])=>{f=f||10;g.save();g.translate(x,y);g.rotate(r*Math.PI/180);g.font='600 '+f+'px "Be Vietnam Pro",sans-serif';const w=g.measureText(t).width+t.length*(f<10?.5:1);g.fillRect(-3,-f-3,w+6,f+7);g.restore()});
   Object.values(LM).forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r+4,0,7);g.fill()});
   list.forEach(([x,y,w,h,d])=>g.fillRect(x-w/2-1.5,y-d/2-1.5,w+3,d+3));
   const px=g.getImageData(0,0,CW,CH).data,TR=[];
