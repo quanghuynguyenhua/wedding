@@ -79,7 +79,6 @@ body.night #bNight .i-sun,body:not(.night) #bNight .i-moon{display:none}
 /* the waving guest's speech bubble: swells with each wave (waveArms) */
 .lbl.say span{position:relative;display:block;transform-origin:var(--tx,80%) 120%}
 .lbl.say span::after{content:'';position:absolute;left:calc(var(--tx,80%) - 6px);top:100%;border:6px solid transparent;border-top:9px solid rgba(250,243,230,.6);border-bottom:0}
-.lbl.soft span{background:rgba(250,243,230,.72);box-shadow:none;font-weight:500}
 .lbl.g span{background:#3f866c;color:#fff}
 .lbl.water span{background:#e6f5f9;color:#2c6a80}
 .lbl.hi span{background:var(--acc);color:#fff}
@@ -89,7 +88,6 @@ body.night{--sky:#141b33}
 body.night .load,body.night .hint{color:#c9d3ea}
 .bk{display:inline-block;margin:0 8px 0 -4px;padding:0 6px;border-radius:8px;font:400 20px/1 var(--sans);color:var(--mute);vertical-align:2px}
 .bk:hover{background:var(--soft)}
-.lbl.road span{background:#6e7080;color:#fff;letter-spacing:.06em;font-size:11px}
 
 .hint{position:fixed;left:50%;top:84px;transform:translateX(-50%);font-size:12.5px;color:var(--mute);padding:6px 14px;border-radius:99px;z-index:4;transition:opacity .6s;white-space:nowrap}
 .hint.off{opacity:0}
@@ -280,10 +278,6 @@ const T={
   "c.ndb":["Nhà thờ Đức Bà","Notre-Dame Cathedral","Cathédrale Notre-Dame"],
   "c.dinh":["Dinh Độc Lập","Independence Palace","Palais de l’Indépendance"],
   "c.bridge":["Cầu Ba Son","Ba Son Bridge","Pont Ba Son"],
-  "c.meri":["Le Méridien","Le Méridien","Le Méridien"],
-  "c.rfc":["Riverfront","Riverfront","Riverfront"],
-  "c.tdt":["Đường Tôn Đức Thắng","Tôn Đức Thắng Street","Rue Tôn Đức Thắng"],
-  "c.nvn":["Đường Ngô Văn Năm","Ngô Văn Năm Street","Rue Ngô Văn Năm"],
   "c.melinh":["Công trường Mê Linh","Me Linh Square","Place Mê Linh"],
   "c.post":["Bưu điện","Central Post Office","Poste centrale"],
   "c.opera":["Nhà hát Thành phố","Opera House","Opéra de Saïgon"],
@@ -710,7 +704,7 @@ const h2w=(x,y,z)=>H.localToWorld(V3(x,y,z)),w2h=(x,y,z)=>H.worldToLocal(V3(x,y,
 PARENT=H;
 /* the floating tile */
 tile(252,180,2,M('#fff',{map:rep(paveTex,32,23)}),{x:50,y:-1.02,z:4});
-const ZN=-212,XE=214,ZS=94,ZL=ZS-ZN,ZM=(ZN+ZS)/2;      // the street side runs on north to Ngô Văn Năm and the foot of Ba Son Bridge
+const ZN=-257,XE=214,ZS=94,ZL=ZS-ZN,ZM=(ZN+ZS)/2;      // the street side runs on north to Ngô Văn Năm and the foot of Ba Son Bridge
 tile(114,-86-ZN,2,M('#fff',{map:rep(paveTex,14.5,(-86-ZN)/7.8)}),{x:119,y:-1.02,z:(ZN-86)/2});
 tile(XE-176,ZL,2,'#d9cdb8',{x:(176+XE)/2,y:-1.02,z:ZM});
 /* podium (tan stone) + white tower */
@@ -735,6 +729,12 @@ const signMat=(()=>{const t=canvasTex(1024,128,(g,w,h)=>{g.fillStyle='#fff';g.st
    g.beginPath();g.arc(150,64,40,0,7);g.fill();g.globalCompositeOperation='destination-out';g.lineWidth=7;g.beginPath();g.moveTo(132,40);g.lineTo(132,86);g.lineTo(170,86);g.stroke();g.globalCompositeOperation='source-over';
    g.font='600 76px "Be Vietnam Pro",sans-serif';g.textBaseline='middle';try{g.letterSpacing='10px'}catch(e){}g.fillText('LOTTE HOTELS',220,68)});
   return M('#7a5a32',{map:t,transparent:true,emissive:'#000000',emissiveMap:t,emissiveIntensity:0})})();
+/* lettering for buildings and roads: a see-through plane exactly as wide as its text, h metres high. parts = [[text, css font]] */
+const nameMats=[];
+function lettering(parts,h,o={}){const c=document.createElement('canvas').getContext('2d'),sp=o.sp||'4px',W=parts.reduce((a,[t,f])=>{if(t.call)return a+f;c.font=f;try{c.letterSpacing=sp}catch(e){}return a+c.measureText(t).width},16);
+  const t=canvasTex(Math.ceil(W),128,(g,w,H)=>{g.fillStyle='#fff';g.textBaseline='alphabetic';let x=8;for(const [tx,f] of parts){if(tx.call){tx(g,x);x+=f;continue}g.font=f;try{g.letterSpacing=sp}catch(e){}g.fillText(tx,x,o.base||100);x+=g.measureText(tx).width}});
+  const m=M(o.col||'#ffffff',{map:t,transparent:true,depthWrite:false,emissive:'#000000',emissiveMap:t,emissiveIntensity:0});const day=o.day||0;m.emissive.set('#ffffff');m.emissiveIntensity=day;nameMats.push([m,o.glow||1.3,day]);
+  return {g:new THREE.PlaneGeometry((o.w||h*W/128),h,24,1),m}}
 box(.4,4.6,62,'#eadfca',{x:66.1,y:65.6,z:-18,cast:false});
 {const s=mesh(new THREE.PlaneGeometry(36,4.5),signMat,{x:66.34,y:65.6,z:-18,cast:false,recv:false});s.rotation.y=Math.PI/2}
 rbox(4,3.4,7,M(PAL.glass,{roughness:.4}),{x:21.4,y:1.7,z:2,r:.3});rbox(6,.4,9,mWhite,{x:19.6,y:3.8,z:2,r:.15});          // garden door (pool side)
@@ -781,17 +781,17 @@ function drawRiver(){if(!riverTex)return;const c=riverTex.image,g=c.getContext('
    to Cầu Ba Son (two lanes, motorbikes welcome too), and on its right the riverside lane, which passes under the bridge. The ramp bends off just
    after Ngô Văn Năm and joins the bridge; the southbound street comes round from the north-west, side by side with the bridge. Motorbikes coming north from Mê Linh are in that lane,
    so they cannot turn left into Lotte. Cars can. North = -z, traffic keeps right. */
-const NVN=-124,RAMP0=14,BEND=-150;
+const NVN=-169,RAMP0=14,BEND=-195;
 const dashTex=canvasTex(8,64,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='#fff';g.fillRect(0,0,w,h*.45)});
 const flat=(w,l,m,x,y,z)=>{const o=mesh(new THREE.PlaneGeometry(w,l),m,{x,y,z,cast:false});o.rotation.x=-Math.PI/2;return o};
 const paint=(x,z0,z1,col='#f4f1e8',w=.2)=>flat(w,z1-z0,col,x,.07,(z0+z1)/2);
 const dashes=(x,z0,z1)=>flat(.2,z1-z0,M('#f4f1e8',{map:rep(dashTex,1,(z1-z0)/6),transparent:true,depthWrite:false}),x,.07,(z0+z1)/2);
 const road=(a,n)=>new THREE.CatmullRomCurve3(a.map(([x,z,y=0])=>V3(x,y,z)),false,'centripetal').getSpacedPoints(n);
 const beside=(pts,off)=>pts.map((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);return V3(p.x-dz/l*off,p.y,p.z+dx/l*off)});      // off > 0 = to the right of the way the road runs
-const rampPts=road([[133.3,ZS],[133.3,60],[133.3,30],[133.3,0],[133.3,-30],[133.3,-60],[133.3,-90],[133.3,-112],[133.5,-128],[135.4,-137],[140.4,-147.5],[149,-156],[160,-161.4],[177,-163.6],[195,-160.9],[XE+1,-158.8]],230);
+const rampPts=road([[133.3,ZS],[133.3,60],[133.3,30],[133.3,0],[133.3,-30],[133.3,-60],[133.3,-90],[133.3,-157],[133.5,-173],[135.4,-182],[140.4,-192.5],[149,-201],[160,-206.4],[177,-208.6],[195,-205.9],[XE+1,-203.8]],260);
 {let d=0;rampPts.forEach((p,i)=>{if(i)d+=Math.hypot(p.x-rampPts[i-1].x,p.z-rampPts[i-1].z);p.y=.1+9*THREE.MathUtils.smoothstep(d-ZS,-RAMP0,100)})}
-const sbPts=road([[61,-186.5],[75,-182.4],[90,-178],[104,-173],[112.6,-167.6],[117.6,-159.5],[119.4,-150],[119.5,-130],[119.5,-110],[119.5,-60],[119.5,0],[119.5,50],[119.5,ZS]],220);      // Tôn Đức Thắng, southbound
-const ebPts=road([[61,-196.5,7.6],[75,-192.4,8.2],[90,-188,8.7],[110,-182.6,9],[133,-176.6,9.05],[156,-171.8,9.05],[177,-169.2,9.05],[195,-166.6,9.05],[XE+1,-164.4,9.05]],150);                                        // Cầu Ba Son towards Thủ Thiêm
+const sbPts=road([[61,-231.5],[75,-227.4],[90,-223],[104,-218],[112.6,-212.6],[117.6,-204.5],[119.4,-195],[119.5,-175],[119.5,-110],[119.5,-60],[119.5,0],[119.5,50],[119.5,ZS]],220);      // Tôn Đức Thắng, southbound
+const ebPts=road([[61,-241.5,7.6],[75,-237.4,8.2],[90,-233,8.7],[110,-227.6,9],[133,-221.6,9.05],[156,-216.8,9.05],[177,-214.2,9.05],[195,-211.6,9.05],[XE+1,-209.4,9.05]],150);                                        // Cầu Ba Son towards Thủ Thiêm
 const wbPts=beside(ebPts,-8.2).reverse();                                                                                                                              // and back
 const curve3=p=>{const c=new THREE.CatmullRomCurve3(p);c.arcLengthDivisions=400;c.L=c.getLength();return c};
 const rampC=curve3(rampPts),sbC=curve3(sbPts),ebC=curve3(ebPts),wbC=curve3(wbPts);
@@ -799,13 +799,13 @@ const rampC=curve3(rampPts),sbC=curve3(sbPts),ebC=curve3(ebPts),wbC=curve3(wbPts
  flat(29.6,ZS-BEND,PAL.road,128.8,.03,(ZS+BEND)/2);flat(4.4,BEND-ZN+2,PAL.road,126.3,.09,(BEND+ZN)/2+1);
  {const nb=sbPts.filter(p=>p.z<BEND+4);ribbon(nb.map(p=>p.clone().setY(.1)),10,M(PAL.road,{}));ribbon(beside(nb,6.9).map(p=>p.clone().setY(.08)),4,M('#d9cdb8',{}));
   const dm=M('#f4f1e8',{map:rep(dashTex,1,.2/6),transparent:true,depthWrite:false});ribbon(nb.map(p=>p.clone().setY(.15)),.2,dm);for(const o of [-4.7,4.7])ribbon(beside(nb,o).map(p=>p.clone().setY(.15)),.2,M('#f4f1e8'))}
- grs(90,-ZN-130,107,.03,(ZN-130)/2);grs(8.6,-ZN-46,133,.05,(ZN-46)/2);                 // green around the bend, under the bridge and under the ramp
+ grs(90,-ZN-175,107,.03,(ZN-175)/2);grs(8.6,-ZN-46,133,.05,(ZN-46)/2);                 // green around the bend, under the bridge and under the ramp
  flat(4,ZS-BEND,'#d9cdb8',112.5,.035,(ZS+BEND)/2);
  flat(6,ZL,'#7f8292',140.6,.055,ZM);                                                    // the motorbike lane, a shade lighter
- paint(114.4,NVN+4,ZS);paint(114.4,BEND,NVN-4);for(const x of [124.1,124.5])paint(x,BEND,ZS,'#f0b040',.16);for(const x of [124.3,128])flat(.2,BEND-ZN,'#f4f1e8',x,.14,(BEND+ZN)/2);
+ paint(114.4,NVN+4,ZS);paint(114.4,BEND,NVN-6.4);for(const x of [124.1,124.5])paint(x,BEND,ZS,'#f0b040',.16);for(const x of [124.3,128])flat(.2,BEND-ZN,'#f4f1e8',x,.14,(BEND+ZN)/2);
  dashes(119,BEND,ZS);dashes(129.4,RAMP0+4,ZS);dashes(133.3,RAMP0+1,ZS);paint(137.5,RAMP0,ZS);paint(143.3,ZN,ZS);dashes(140.6,ZN,ZS);paint(128,ZN,RAMP0+2);
  /* hedge between the street and the ramp */
- rbox(1.2,.35,158,'#d9cdb8',{x:128.95,y:.18,z:-71,r:.1});rbox(.85,1,156,PAL.leaf[1],{x:128.95,y:.7,z:-71,r:.3});
+ rbox(1.2,.35,203,'#d9cdb8',{x:128.95,y:.18,z:-93.5,r:.1});rbox(.85,1,201,PAL.leaf[1],{x:128.95,y:.7,z:-93.5,r:.3});
  /* raised roads: deck, side walls down to the ground while low, then parapets, piers and a dashed line between the two lanes. skip(p, side) opens the wall where two decks meet */
  const deck=(up,W,skip=()=>false)=>{const low=p=>p.y<4&&p.z>-100;
   ribbon(up.map(p=>p.clone().setY(p.y+.02)),W,M('#7b7e8d',{side:THREE.DoubleSide})).castShadow=true;
@@ -818,24 +818,55 @@ const rampC=curve3(rampPts),sbC=curve3(sbPts),ebC=curve3(ebPts),wbC=curve3(wbPts
    const q=beside(up,sd*(W/2+.14)).filter((p,i)=>p.y>.8&&!open[i]).map(p=>p.clone().setY(p.y+.78)),m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q),140,.2,5),M(PAL.cream));m.castShadow=true;H.add(m)}};
  const pier=(pts,ax,k,round)=>{const p=pts.reduce((a,b)=>Math.abs(b[ax]-k)<Math.abs(a[ax]-k)?b:a),h=p.y-.9;round?cyl(1.1,1.3,h,12,'#d9cdb8',{x:p.x,y:h/2,z:p.z}):rbox(3.2,h,1.6,'#d9cdb8',{x:p.x,y:h/2,z:p.z,r:.2})};
  deck(rampPts.filter(p=>p.z<=RAMP0+.5),7,(p,sd)=>sd<0&&p.x>160);deck(ebPts,7.2,(p,sd)=>sd>0&&p.x>160);deck(wbPts,7.2);
- for(const k of [-58,-76,-94,-114])pier(rampPts,'z',k);for(const k of [147.5,160])pier(rampPts,'x',k,true);
+ for(const k of [-58,-76,-94,-112,-130,-148])pier(rampPts,'z',k);for(const k of [147.5,160])pier(rampPts,'x',k,true);
  for(const k of [68,90,112,133,152,171,187,203.9]){pier(ebPts,'x',k,true);pier(wbPts,'x',k,true)}
  /* arrows on the tarmac */
  const at=canvasTex(64,160,(g,w,h)=>{g.fillStyle='#f4f1e8';g.beginPath();g.moveTo(32,4);g.lineTo(60,62);g.lineTo(40,62);g.lineTo(40,156);g.lineTo(24,156);g.lineTo(24,62);g.lineTo(4,62);g.closePath();g.fill()}),am=M('#fff',{map:at,transparent:true,depthWrite:false});
  for(const [x,z,dir] of [[121.4,-78,1],[121.4,30,1],[126.3,-40,-1],[126.3,40,-1],[131.6,46,-1],[135.2,46,-1],[131.6,22,-1],[135.2,22,-1],[139.1,34,-1],[142,34,-1],[139.1,-34,-1],[142,-34,-1],[139.1,-74,-1],[142,-74,-1]]){const o=flat(2,5,am,x,.08,z);if(dir>0)o.rotation.z=Math.PI}
  /* Ngô Văn Năm: the side street that comes out onto Tôn Đức Thắng north of the hotel */
- flat(52,8,PAL.road,88.2,.04,NVN);const mid=flat(.2,48,M('#f4f1e8',{map:rep(dashTex,1,8),transparent:true,depthWrite:false}),87,.07,NVN);mid.rotation.z=Math.PI/2;
- for(const sd of [-1,1])flat(48,2.2,'#d9cdb8',86.2,.036,NVN+sd*5.1);
+ flat(52,10.4,PAL.road,88.2,.04,NVN-1.2);const mid=flat(.2,48,M('#f4f1e8',{map:rep(dashTex,1,8),transparent:true,depthWrite:false}),87,.07,NVN);mid.rotation.z=Math.PI/2;
+ for(const dz of [-7.4,5.1])flat(48,2.2,'#d9cdb8',86.2,.036,NVN+dz);
  const sv=seed;                                                                           // (own random numbers, so nothing else on the map moves)
  /* the two neighbours a rider passes: Le Méridien on the corner of Ngô Văn Năm, then Riverfront (blue glass) right before the motorbike park */
- {const a=lit(M('#fff',{map:rep(winTex,8,22)}),8,22),b=lit(M('#fff',{map:rep(winTex,5,22)}),5,22);
-  box(30,86,18,[b,b,mWhite,mWhite,a,a],{x:89,y:49,z:-106});rbox(31.2,1.4,19.2,mWhite,{x:89,y:92.4,z:-106,r:.5});rbox(14,3.4,9,'#eadfca',{x:87,y:94.6,z:-106,r:.5});rbox(37,6.4,22,'#d9c3a3',{x:89,y:3.2,z:-106,r:.6});rbox(5,.7,12,'#c9b08c',{x:109,y:4.4,z:-106,r:.2});
-  const gl=M('#fff',{map:rep(glassTex,8,23),roughness:.35,metalness:.2});rbox(33,105,18,gl,{x:89,y:52.5,z:-79.5,r:1});rbox(36,6,21,'#cfd6dc',{x:89,y:3,z:-79.5,r:.7})}
- for(const [x,w,hh,c] of [[71,14,13,PAL.sand],[87,14,18,PAL.cream],[102,13,11,'#cfd6dc']])rbox(w,hh,12,c,{x,y:hh/2,z:-139,r:.7});
- for(const x of [68,77,86,95,104])tree(x,NVN-6.6,3.4,'',0);for(const z of [-80,-92,-104,-114,-135,-144])tree(112.6,z,4.6,'',0);
- for(const [x,z,k] of [[147.5,-90],[148.5,-104,'pale'],[149,-118],[148,-132,'pale'],[148,-196],[149,-206,'pale'],[68,-153],[76,-158,'pale'],[84,-152],[92,-159],[100,-153,'pale'],[106,-161],[110,-194],[116,-202,'pale'],[104,-205],[133,-196],[134,-207,'pale'],[90,-206]])tree(x,z,5,k||'',0);seed=sv;
- const rt=canvasTex(1024,96,(g,w,h)=>{g.fillStyle='rgba(255,255,255,.92)';g.font='600 62px "Be Vietnam Pro",sans-serif';g.textAlign='center';g.textBaseline='middle';try{g.letterSpacing='14px'}catch(e){}g.fillText('TÔN ĐỨC THẮNG',w/2,h/2+4)});
- for(const z of [-12,60]){const tg=new THREE.PlaneGeometry(50,4.4);tg.rotateX(-Math.PI/2);tg.rotateY(Math.PI/2);mesh(tg,M('#fff',{map:rt,transparent:true,depthWrite:false}),{x:121.4,y:.075,z,cast:false,recv:false})}   // the street name, painted on the road
+ {/* Le Méridien, from photographs: a broad slab of green glass (about 47 m along the street, 92 m tall) with a gentle curve, grey end walls,
+     a white terrace part-way up, and the name standing in open letters on the roof edge, towards the Ngô Văn Năm end */
+  const c8=['#6fd0bf','#7bd8c7','#66c8b6','#8ae0d0','#74d3c4','#9ae8d9'],tealTex=canvasTex(512,512,(g)=>{for(let i=0;i<64;i++){const x=i%8*64,y=(i>>3)*64;g.fillStyle=c8[(i*i*7+i*3)%11%6];g.fillRect(x,y,64,64);g.strokeStyle='#2f8579';g.lineWidth=5;g.strokeRect(x,y,64,64)}}),
+   wallTex=canvasTex(128,64,(g,w,h)=>{g.fillStyle='#b4b8b6';g.fillRect(0,0,w,h);g.fillStyle='#8f9593';g.fillRect(0,0,w,5);g.fillStyle='#39454a';g.fillRect(8,24,48,20);g.fillRect(72,24,34,20)}),
+   zc=-136.5,hw=23.5,HT=92,fr=z=>103+2*(1-((z-zc)/hw)**2),sh=new THREE.Shape();
+  sh.moveTo(80,-(zc-hw));for(let i=0;i<=24;i++){const z=zc-hw+i*hw/12;sh.lineTo(fr(z),-z)}sh.lineTo(80,-(zc+hw));sh.closePath();
+  const g=new THREE.ExtrudeGeometry(sh,{depth:HT,bevelEnabled:false});g.rotateX(-Math.PI/2);
+  mesh(g,[M('#d3d9d6'),lit(M('#fff',{map:rep(tealTex,.039,.03125),roughness:.4}),.3125,.25)],{});
+  const wl=M('#fff',{map:rep(wallTex,2,23)}),wp=M('#c3c7c5');for(const sd of [-1,1])box(22.6,HT+1.4,1.1,[wp,wp,wp,wp,wl,wl],{x:91.2,y:(HT+1.4)/2,z:zc+sd*(hw+.5)});
+  rbox(13,3.6,30,'#c9d0cd',{x:89,y:HT+1.8,z:zc+3,r:.4});
+  rbox(3.4,1,20,mWhite,{x:105.6,y:43.4,z:zc+1.5,r:.15});box(2.2,3.4,18.6,'#3a4a4d',{x:104.6,y:41.2,z:zc+1.5});rbox(3.6,1.5,20,'#cfe3de',{x:105.8,y:38.9,z:zc+1.5,r:.15});
+  /* the handwritten "Le" of the logo */
+  const Le=[(g,x)=>{g.save();g.translate(x,0);g.strokeStyle='#fff';g.lineCap=g.lineJoin='round';g.lineWidth=9;g.beginPath();g.moveTo(24,58);g.bezierCurveTo(56,54,82,14,66,8);g.bezierCurveTo(50,3,42,42,37,68);g.bezierCurveTo(33,90,18,107,8,102);g.bezierCurveTo(2,92,24,91,42,100);g.bezierCurveTo(60,108,74,104,84,90);g.bezierCurveTo(104,82,112,64,99,61);g.bezierCurveTo(86,60,76,84,83,95);g.bezierCurveTo(90,107,106,100,116,86);g.stroke();g.restore()},126],LM=[Le,['MERIDIEN','600 100px "Be Vietnam Pro",sans-serif']];
+  const onRoof=(m,d,y,z0,geo)=>{geo.rotateY(Math.PI/2);const p=geo.attributes.position;for(let i=0;i<p.count;i++)p.setX(i,fr(z0+p.getZ(i))+d);const o=mesh(geo,m,{x:0,y,z:z0,cast:false,recv:false});return o};
+  {const {g,m}=lettering(LM,6,{w:25,col:'#38444c',glow:1.5});m.side=THREE.DoubleSide;const z0=zc-hw+13.6;onRoof(m,-.7,HT+4.1,z0,g);
+   for(const y of [HT+1.3,HT+3.4])box(.18,.18,24,'#8a9396',{x:103.1,y,z:z0,cast:false});for(let i=0;i<7;i++)box(.18,3,.18,'#8a9396',{x:102.9,y:HT+1.5,z:z0-11.4+i*3.8,cast:false})}
+  /* the entrance: warm lobby, wide glass canopy with its spotlights and the name on top, black stone sign on a strip of lawn */
+  const lob=M('#c98a45');nameMats.push([lob,.45,0]);box(.8,6.4,20,lob,{x:105.1,y:3.2,z:zc,cast:false});
+  const cp=rbox(8,.45,27,'#aebbbb',{x:109,y:7.6,z:zc,r:.12});cp.rotation.z=.07;for(const dz of [-5,5])cyl(.6,.6,7.3,14,'#d5d8d6',{x:109.4,y:3.65,z:zc+dz});
+  const sp=M('#ffdf9a');nameMats.push([sp,1.4,.2]);for(let i=0;i<9;i++)box(.35,.35,.35,sp,{x:112.4,y:7.3,z:zc-12+i*3,cast:false});
+  {const {g,m}=lettering(LM,3.4,{day:.7});g.rotateY(Math.PI/2);mesh(g,m,{x:111.9,y:9.7,z:zc,cast:false,recv:false})}
+  rbox(4,.3,11,PAL.leaf[1],{x:113.2,y:.12,z:zc,r:.1});rbox(.9,3,9.6,'#262d38',{x:113.4,y:1.6,z:zc,r:.1});{const {g,m}=lettering(LM,1.5,{day:.7});g.rotateY(Math.PI/2);mesh(g,m,{x:113.88,y:1.9,z:zc-1.4,cast:false,recv:false})}
+  /* Riverfront: a plain blue glass tower, about 36 m square, dark lines running up the front; its name in white along the roof edge, towards the Le Méridien side, and again on the low stone wall by the door */
+  const gl=lit(M('#fff',{map:rep(glassTex,11,25),roughness:.35,metalness:.2}),11,25),zr=-89,RH=100;
+  rbox(35,RH,36,gl,{x:87.5,y:RH/2,z:zr,r:.4});rbox(34,.6,35,'#b9c9d6',{x:87.5,y:RH+.1,z:zr,r:.2});rbox(16,3,18,'#9fb4c4',{x:85,y:RH+1.8,z:zr,r:.3});
+  for(const z of [-13,-11.8,-4.6,-3.4,3.4,4.6,11.8,13])box(.3,RH-15,.45,'#27435c',{x:105.1,y:RH/2-.5,z:zr+z,cast:false});
+  for(const [w,d,x,z] of [[.25,36,104.9,0],[35,.25,87.5,17.9],[35,.25,87.5,-17.9]])box(w,1.8,d,'#7f9fb8',{x,y:RH+.9,z:zr+z,cast:false});
+  box(.3,8,35.4,'#4a7596',{x:104.95,y:RH-4.2,z:zr,cast:false});
+  for(const [t,f,h,w,y] of [['RIVERFRONT','700 100px "Be Vietnam Pro",sans-serif',6.6,23,RH-3],['FINANCIAL CENTRE','600 88px "Be Vietnam Pro",sans-serif',2.9,22.6,RH-6.5]]){const {g,m}=lettering([[t,f]],h,{w,day:.75});g.rotateY(Math.PI/2);mesh(g,m,{x:105.3,y,z:zr-4.2,cast:false,recv:false})}
+  rbox(6,.5,18,'#cfd6dc',{x:107.6,y:6,z:zr,r:.15});for(const dz of [-7,7])cyl(.55,.55,5.8,12,'#cfd6dc',{x:109.4,y:2.9,z:zr+dz});
+  rbox(.9,1.9,11,'#9a4f38',{x:111.6,y:.95,z:zr+4.6,r:.1});{const {g,m}=lettering([['RIVERFRONT','700 100px "Be Vietnam Pro",sans-serif']],1.6,{day:.6});g.rotateY(Math.PI/2);mesh(g,m,{x:112.12,y:1,z:zr+4.6,cast:false,recv:false})}}
+ for(const [x,w,hh,c] of [[71,14,13,PAL.sand],[87,14,18,PAL.cream],[102,13,11,'#cfd6dc']])rbox(w,hh,12,c,{x,y:hh/2,z:-184,r:.7});
+ for(const x of [68,77,86,95,104])tree(x,NVN-7.6,3.2,'',0);for(const z of [-74,-96,-105,-117,-126,-148,-157,-180,-189])tree(112.6,z,4.6,'',0);
+ for(const [x,z,k] of [[147.5,-90],[148.5,-104,'pale'],[149,-118],[148,-132,'pale'],[149,-146],[148,-160,'pale'],[149,-175],[148,-241],[149,-251,'pale'],[68,-198],[76,-203,'pale'],[84,-197],[92,-204],[100,-198,'pale'],[106,-206],[110,-239],[116,-247,'pale'],[104,-250],[133,-241],[134,-252,'pale'],[90,-251]])tree(x,z,5,k||'',0);seed=sv;
+ /* street names, painted on the tarmac; turned to read from over the river */
+ {const road=(t,h,x,z,ry)=>{const {g,m}=lettering([[t,'700 92px "Be Vietnam Pro",sans-serif']],h,{sp:'12px',glow:.5});g.rotateX(-Math.PI/2);g.rotateY(ry);const o=mesh(g,m,{x,y:.17,z,cast:false,recv:false});o.renderOrder=2};
+  for(const z of [62,-8,-122])road('TÔN ĐỨC THẮNG',4.3,121.5,z,Math.PI/2);
+  road('TÔN ĐỨC THẮNG',4.6,84.6,-222.3,Math.PI-.29);
+  road('NGÔ VĂN NĂM',5.4,88.5,NVN-3.4,Math.PI)}
  flat(8.4,ZL,M('#fff',{map:rep(grassTex,1.4,28),roughness:1}),147.8,.03,ZM);flat(4,ZL,'#eadfca',154,.05,ZM);
  flat(XE-156,ZL,M(PAL.river,{roughness:.35}),(156+XE)/2,.03,ZM);
  /* Bạch Đằng Park, right across the street from the hotel: it steps out into the river, with a small inlet along the road at its south end */
@@ -859,9 +890,9 @@ const rampC=curve3(rampPts),sbC=curve3(sbPts),ebC=curve3(ebPts),wbC=curve3(wbPts
  for(let z=-78;z<=88;z+=13)if(Math.abs(z+10)>36&&Math.abs(z-27)>7&&Math.abs(z+51)>6)tree(113,z,5.5,'',0)}
 
 const streetLamps=[];
-for(let z=-206;z<=88;z+=14)for(const side of [1,-1]){
+for(let z=-248;z<=88;z+=14)for(const side of [1,-1]){
   const x=side>0?114.6:144.4,ax=side;                                             // the arm reaches out over the road
-  if(side<0?z<=-150&&z>=-192:z<-152||Math.abs(z-NVN)<7)continue;                    // the bridge goes over here; the street bends away; the mouth of Ngô Văn Năm
+  if(side<0?z<=-195&&z>=-237:z<-197||Math.abs(z-NVN)<7)continue;                    // the bridge goes over here; the street bends away; the mouth of Ngô Văn Năm
   if(side>0&&(Math.abs(z+44)<5||Math.abs(z-12)<5||Math.abs(z-27)<6||Math.abs(z+50)<6))continue;
   cyl(.13,.2,7.4,8,PAL.dark,{x,y:3.7,z});cyl(.3,.3,.3,8,PAL.dark,{x,y:.15,z});
   const arm=box(2.2,.12,.12,PAL.dark,{x:x+ax*1,y:7.3,z});
@@ -963,7 +994,7 @@ for(const k in ROUTES){const r=ROUTES[k];r.curve=new THREE.CatmullRomCurve3(r.pt
   const s=new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.4,.12,24),new THREE.MeshBasicMaterial({color:r.col,depthTest:false,transparent:true}));s.position.copy(r.pts[0]);s.renderOrder=6;H.add(s);r.start=s;r.t0=0}
 
 /* the way in by motorbike: out of Ngô Văn Năm, right onto Tôn Đức Thắng, right again into the park. A band on the road with chevrons running along it, and one rider */
-const RIDE={curve:new THREE.CatmullRomCurve3([[64,-122],[88,-122],[106,-122],[112.5,-121.2],[116.8,-118.2],[118.3,-112],[118.3,-95],[118.3,-78],[118.3,-66],[118.1,-57],[116.4,-52.6],[112.5,-51],[109.6,-52.2],[106.5,-54],[MOTO.x,MOTO.z]].map(([x,z])=>V3(x,.1,z)),false,'centripetal'),t0:0,n:30};
+const RIDE={curve:new THREE.CatmullRomCurve3([[64,-167],[88,-167],[106,-167],[112.5,-166.2],[116.8,-163.2],[118.3,-157],[118.3,-95],[118.3,-78],[118.3,-66],[118.1,-57],[116.4,-52.6],[112.5,-51],[109.6,-52.2],[106.5,-54],[MOTO.x,MOTO.z]].map(([x,z])=>V3(x,.1,z)),false,'centripetal'),t0:0,n:38};
 RIDE.len=RIDE.curve.getLength();
 {const r=ROUTES.r3,sh=new THREE.Shape();sh.moveTo(-.9,-1.25);sh.lineTo(0,-1.25);sh.lineTo(1.1,0);sh.lineTo(0,1.25);sh.lineTo(-.9,1.25);sh.lineTo(.2,0);sh.closePath();
  const g=new THREE.ShapeGeometry(sh);g.rotateX(-Math.PI/2);
@@ -1498,7 +1529,7 @@ function setNight(on){night=on;document.body.classList.toggle('night',on);
   sun.intensity=on?.55:2.4;sun.color.set(on?'#9fb4e8':'#ffe3c0');renderer.toneMappingExposure=on?1.0:1.08;
   nightV.visible=nightC.visible=on;lamps.forEach(l=>l.intensity=on?l.userData.i:0);
   mLampHead.emissiveIntensity=on?1.6:0;
-  mHead.emissive.set(on?'#fff1c4':'#000000');mHead.emissiveIntensity=on?1.6:0;beams.forEach(b=>b.visible=on);boatWin.forEach(m=>{m.emissive.set(on?'#ffd27a':'#000000');m.emissiveIntensity=on?1.4:0});planeLit.visible=on;cloudM.color.set(on?'#8590b3':'#ffffff');signMat.emissive.set(on?'#fff3d6':'#000000');signMat.emissiveIntensity=on?1.3:0;
+  mHead.emissive.set(on?'#fff1c4':'#000000');mHead.emissiveIntensity=on?1.6:0;beams.forEach(b=>b.visible=on);boatWin.forEach(m=>{m.emissive.set(on?'#ffd27a':'#000000');m.emissiveIntensity=on?1.4:0});planeLit.visible=on;cloudM.color.set(on?'#8590b3':'#ffffff');signMat.emissive.set(on?'#fff3d6':'#000000');signMat.emissiveIntensity=on?1.3:0;nameMats.forEach(([m,k,day])=>{m.emissive.set(on?'#fff3d6':'#ffffff');m.emissiveIntensity=on?k:day});
   winMats.forEach(m=>{m.emissiveMap=on?m.userData.nm:null;m.emissive.set(on?'#ffffff':'#000000');m.emissiveIntensity=on?.9:0;m.needsUpdate=true});
   /* the button says what it is NOW: sun + "Trời sáng" by day, moon + "Trời tối" in the evening */
   document.getElementById('nightTx').dataset.t=on?'b.night':'b.day';document.getElementById('bNight').dataset.ta=on?'a.today':'a.tonight';applyLang()}
@@ -1511,13 +1542,9 @@ const up=(v,dy)=>v.clone().add(V3(0,dy,0));
 const ZV=[   // order = priority (later ones hide when they would overlap an earlier one)
   {k:'z.gate',p:h2w(96,9.5,FCZ),hi:true,d:90},
   {k:'z.car',p:h2w(96,5,29),cls:'p',d:80},
-  {k:'z.moto',p:innerWidth<=760?h2w(134,0,-74):h2w(113,0,-68),cls:'m',d:70},
-  {k:'c.nvn',p:h2w(104,3,NVN-9),cls:'road',d:90},
-  {k:'c.bridge',p:h2w(160,12,-176),d:130},
+  {k:'z.moto',p:h2w(97,4,-56),cls:'m',d:70,off:[1,26,-8]},
+  {k:'c.bridge',p:h2w(160,12,-221),d:130},
   {k:'c.park',p:h2w(178,5,12),cls:'g',d:110},
-  {k:'c.meri',p:h2w(92,98,-108),cls:'soft',d:130},
-  {k:'c.rfc',p:h2w(92,107,-79),cls:'soft',d:130},
-  {k:'c.tdt',p:h2w(80,3,-181),cls:'road',d:110},
   {k:'z.play',p:up(WAVER.p,2.1),d:30,say:true},
   {k:'z.welcome',p:up(WELCOME,1.3),d:30,off:[-1,30,6]},
   {k:'z.gallery',p:up(GALLERY,2.2),d:30,off:[-1,34,2]},
@@ -1550,7 +1577,6 @@ function placeLabels(){const w=innerWidth,h=innerHeight,shown=[];
       let bx=x,by=y;                                    // centre and bottom of the text box
       if(z.off){const k=Math.max(0,Math.min(1.2,90/camera.position.distanceTo(z.p)-1));bx=x+z.off[0]*(z.off[1]*(1+k*1.5)+z.bw/2);by=y-z.off[2]-k*8}   // closer in = further off the object
       if(z.say){bx=x-z.bw/2+18;by=y-9}
-      if(z.cls==='road'&&bx<w)bx=Math.min(bx,w-z.bw/2-6);                              // a street name near the edge stays whole
       if(z.off||z.say){const e=z.bw/2+(z.say?11:4);bx=Math.max(e,Math.min(w-e,bx))}
       z.bx=bx;z.by=by;const r={l:bx-z.bw/2-3,r:bx+z.bw/2+3,t:by-z.bh-4,b:by};
       if(shown.some(o=>r.l<o.r&&r.r>o.l&&r.t<o.b&&r.b>o.t))vis=false;else shown.push(r)}
@@ -1569,8 +1595,8 @@ function flyTo(target,dist){const dir=camera.position.clone().sub(controls.targe
 const VIEWS={
   city:m=>{const D=m?1000:800;return [V3(-10+D*.8635,D*.5,5),V3(-10,0,5)]},        // from over the river, straight at the front of Lotte Hotel Saigon
   citytop:m=>[V3(0,m?2500:1400,.5),V3(0,0,0)],
-  venue:m=>{const D=m?980:530,z=m?-52:-64;return [h2w(90+D*.574,D*.819,z),h2w(90,0,z)]},      // from in front of the main entrance: the whole building with the party lawn behind
-  venuetop:m=>[up(h2w(69,0,-59.5),m?1060:640),h2w(69,0,-59)],      // the river on the left, the party lawn on the right
+  venue:m=>{const D=m?1200:590,z=m?-82:-86;return [h2w(90+D*.574,D*.819,z),h2w(90,0,z)]},      // from in front of the main entrance: the whole building with the party lawn behind
+  venuetop:m=>[up(h2w(69,0,-82),m?1160:730),h2w(69,0,-81.5)],      // the river on the left, the party lawn on the right
   lawn:m=>{const D=m?150:90;return [V3(0,D*.7071,8+D*.7071),V3(0,0,8)]}             // square on to the party lawn, 45° up
 };
 function view(name,dur){const [p,t]=VIEWS[name](isM());flyCam(p,t,dur)}
@@ -1596,7 +1622,7 @@ function applyMode(){city.visible=mode==='city';venue.visible=mode==='venue';doc
   camera.near=c?8:4;camera.far=c?9000:2500;camera.updateProjectionMatrix();
   controls.minDistance=c?140:10;controls.maxDistance=c?4200:1100;controls.autoRotateSpeed=c?-.35:.14;
   if(c){sun.position.set(-420,640,420);sun.target.position.set(0,0,0);Object.assign(sun.shadow.camera,{left:-680,right:680,top:680,bottom:-680,near:50,far:2400})}
-  else{const t=h2w(72,0,-55),s=h2w(72-110,170,-55+120);sun.position.copy(s);sun.target.position.copy(t);Object.assign(sun.shadow.camera,{left:-232,right:232,top:232,bottom:-232,near:10,far:620})}
+  else{const t=h2w(72,0,-78),s=h2w(72-154,238,-78+168);sun.position.copy(s);sun.target.position.copy(t);Object.assign(sun.shadow.camera,{left:-262,right:262,top:262,bottom:-262,near:10,far:760})}
   sun.shadow.camera.updateProjectionMatrix();sun.target.updateMatrixWorld();
   document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode?'true':'false'));
   closeCard();askHide();applyLang();if(introDone[mode])view(mode,0);else intro();controls.update()}
