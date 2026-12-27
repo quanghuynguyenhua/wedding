@@ -263,7 +263,7 @@ const T={
   "loading":["Đang dựng bản đồ…","Building the map…","Construction de la carte…"],
   "r1.p":["Từ cổng chính: đi qua sảnh đón khách, vòng qua sảnh chờ rồi ra phía hồ bơi là thấy khu tiệc.","From the main entrance: walk through the lobby, around the lounge and out towards the pool; the party is right there.","Depuis l’entrée principale : traversez le hall, contournez le salon et sortez vers la piscine ; la réception est juste là."],
   "r2.p":["Từ bãi xe ô tô: cứ đi thẳng dọc hông khách sạn là tới khu tiệc.","From the car park: just walk straight along the side of the hotel to the party.","Depuis le parking voitures : longez simplement le côté de l’hôtel jusqu’à la réception."],
-  "r3.p":["Xe máy nên đi từ đường Ngô Văn Năm ra Tôn Đức Thắng, chạy qua Le Méridien và Riverfront rồi quẹo phải vào bãi xe; từ hướng Công trường Mê Linh không quẹo trái vào Lotte được. Gửi xe xong, đi ngang cổng chính, qua sảnh rồi ra phía hồ bơi là tới khu tiệc.","By motorbike, take Ngô Văn Năm Street onto Tôn Đức Thắng, pass Le Méridien and Riverfront, then turn right into the park; there is no left turn into Lotte coming from Me Linh Square. Once parked, walk past the main entrance, through the lobby and out towards the pool.","À moto, prenez la rue Ngô Văn Năm, puis Tôn Đức Thắng, passez Le Méridien et Riverfront, et tournez à droite dans le parking ; depuis la place Mê Linh, impossible de tourner à gauche vers le Lotte. Ensuite, passez devant l’entrée principale, traversez le hall et sortez vers la piscine."],
+  "r3.p":["Xe máy đi từ đường Ngô Văn Năm, hoặc chạy thẳng Tôn Đức Thắng từ phía Ba Son xuống, qua Le Méridien và Riverfront rồi quẹo phải vào bãi xe; từ hướng Công trường Mê Linh không quẹo trái vào Lotte được. Gửi xe xong, đi ngang cổng chính, qua sảnh rồi ra phía hồ bơi là tới khu tiệc.","By motorbike, come out of Ngô Văn Năm Street, or straight down Tôn Đức Thắng from the Ba Son side, pass Le Méridien and Riverfront, then turn right into the park; there is no left turn into Lotte coming from Me Linh Square. Once parked, walk past the main entrance, through the lobby and out towards the pool.","À moto, arrivez par la rue Ngô Văn Năm, ou tout droit par Tôn Đức Thắng depuis Ba Son, passez Le Méridien et Riverfront, et tournez à droite dans le parking ; depuis la place Mê Linh, impossible de tourner à gauche vers le Lotte. Ensuite, passez devant l’entrée principale, traversez le hall et sortez vers la piscine."],
   "z.stage":["Sân khấu","Stage","Scène"],
   "z.cocktail":["Bàn cocktail","Cocktail Tables","Mange-debout"],
   "z.play":["Chơi game nhận quà","Play a Game, Win a Gift","Jouez et gagnez un cadeau"],
@@ -799,7 +799,7 @@ const rampC=curve3(rampPts),sbC=curve3(sbPts),ebC=curve3(ebPts),wbC=curve3(wbPts
  flat(29.6,ZS-BEND,PAL.road,128.8,.03,(ZS+BEND)/2);flat(4.4,BEND-ZN+2,PAL.road,126.3,.09,(BEND+ZN)/2+1);
  {const nb=sbPts.filter(p=>p.z<BEND+4);ribbon(nb.map(p=>p.clone().setY(.1)),10,M(PAL.road,{}));ribbon(beside(nb,6.9).map(p=>p.clone().setY(.08)),4,M('#d9cdb8',{}));
   const dm=M('#f4f1e8',{map:rep(dashTex,1,.2/6),transparent:true,depthWrite:false});ribbon(nb.map(p=>p.clone().setY(.15)),.2,dm);for(const o of [-4.7,4.7])ribbon(beside(nb,o).map(p=>p.clone().setY(.15)),.2,M('#f4f1e8'))}
- grs(90,-ZN-175,107,.03,(ZN-175)/2);grs(8.6,-ZN-46,133,.05,(ZN-46)/2);                 // green around the bend, under the bridge and under the ramp
+ grs(90,BEND-ZN,107,.03,(ZN+BEND)/2);grs(48.5,-178-BEND,86.25,.03,(BEND-178)/2);grs(8.6,-ZN-46,133,.05,(ZN-46)/2);                 // green around the bend, under the bridge and under the ramp
  flat(4,ZS-BEND,'#d9cdb8',112.5,.035,(ZS+BEND)/2);
  flat(6,ZL,'#7f8292',140.6,.055,ZM);                                                    // the motorbike lane, a shade lighter
  paint(114.4,NVN+4,ZS);paint(114.4,BEND,NVN-6.4);for(const x of [124.1,124.5])paint(x,BEND,ZS,'#f0b040',.16);for(const x of [124.3,128])flat(.2,BEND-ZN,'#f4f1e8',x,.14,(BEND+ZN)/2);
@@ -865,7 +865,7 @@ const rampC=curve3(rampPts),sbC=curve3(sbPts),ebC=curve3(ebPts),wbC=curve3(wbPts
  /* street names, painted on the tarmac; turned to read from over the river */
  {const road=(t,h,x,z,ry)=>{const {g,m}=lettering([[t,'700 92px "Be Vietnam Pro",sans-serif']],h,{sp:'12px',glow:.5});g.rotateX(-Math.PI/2);g.rotateY(ry);const o=mesh(g,m,{x,y:.17,z,cast:false,recv:false});o.renderOrder=2};
   for(const z of [62,-8,-122])road('TÔN ĐỨC THẮNG',4.3,121.5,z,Math.PI/2);
-  road('TÔN ĐỨC THẮNG',4.6,84.6,-222.3,Math.PI-.29);
+  road('TÔN ĐỨC THẮNG',4.6,86,-226.6,Math.PI-.29);
   road('NGÔ VĂN NĂM',5.4,88.5,NVN-3.4,Math.PI)}
  flat(8.4,ZL,M('#fff',{map:rep(grassTex,1.4,28),roughness:1}),147.8,.03,ZM);flat(4,ZL,'#eadfca',154,.05,ZM);
  flat(XE-156,ZL,M(PAL.river,{roughness:.35}),(156+XE)/2,.03,ZM);
@@ -993,24 +993,29 @@ for(const k in ROUTES){const r=ROUTES[k];r.curve=new THREE.CatmullRomCurve3(r.pt
   r.walkers=[0,1].map(()=>{const p=peg(r.col,'hair',2.4,H);p.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.depthTest=false;o.material.transparent=true;o.renderOrder=8}});return p});
   const s=new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.4,.12,24),new THREE.MeshBasicMaterial({color:r.col,depthTest:false,transparent:true}));s.position.copy(r.pts[0]);s.renderOrder=6;H.add(s);r.start=s;r.t0=0}
 
-/* the way in by motorbike: out of Ngô Văn Năm, right onto Tôn Đức Thắng, right again into the park. A band on the road with chevrons running along it, and one rider */
-const RIDE={curve:new THREE.CatmullRomCurve3([[64,-167],[88,-167],[106,-167],[112.5,-166.2],[116.8,-163.2],[118.3,-157],[118.3,-95],[118.3,-78],[118.3,-66],[118.1,-57],[116.4,-52.6],[112.5,-51],[109.6,-52.2],[106.5,-54],[MOTO.x,MOTO.z]].map(([x,z])=>V3(x,.1,z)),false,'centripetal'),t0:0,n:38};
-RIDE.len=RIDE.curve.getLength();
+/* the two ways in by motorbike: out of Ngô Văn Năm, or straight down Tôn Đức Thắng from the Ba Son side; both go past the two towers and turn right into the park.
+   Each has a band on the road with chevrons running along it (the second one stops where it joins the first) and a rider who goes all the way */
+const RIDE_IN=[[118.3,-157],[118.3,-95],[118.3,-78],[118.3,-66],[118.1,-57],[116.4,-52.6],[112.5,-51],[109.6,-52.2],[106.5,-54],[MOTO.x,MOTO.z]];
+const RIDES=[{pts:[[64,-167],[88,-167],[106,-167],[112.5,-166.2],[116.8,-163.2]],y:.1,n:38,wait:0},
+ {pts:beside(sbPts,2.3).filter((p,i)=>p.z<-188&&i%8===2).map(p=>[p.x,p.z]).concat([[118.3,-178]]),y:.17,n:20,wait:1.6,join:-159}];
 {const r=ROUTES.r3,sh=new THREE.Shape();sh.moveTo(-.9,-1.25);sh.lineTo(0,-1.25);sh.lineTo(1.1,0);sh.lineTo(0,1.25);sh.lineTo(-.9,1.25);sh.lineTo(.2,0);sh.closePath();
  const g=new THREE.ShapeGeometry(sh);g.rotateX(-Math.PI/2);
- RIDE.band=ribbon(RIDE.curve.getSpacedPoints(220),2.9,new THREE.MeshBasicMaterial({color:r.hiCol,transparent:true,opacity:.6,depthWrite:false,side:THREE.DoubleSide}),{p:H});RIDE.band.receiveShadow=false;RIDE.count=RIDE.band.geometry.index.count;
- RIDE.chev=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({color:'#ffffff',side:THREE.DoubleSide}),RIDE.n);RIDE.chev.frustumCulled=false;H.add(RIDE.chev)}
+ for(const R of RIDES){R.curve=new THREE.CatmullRomCurve3(R.pts.concat(RIDE_IN).map(([x,z])=>V3(x,R.y,z)),false,'centripetal');R.len=R.curve.getLength();
+  let p=R.curve.getSpacedPoints(300);R.end=1;if(R.join){const k=p.findIndex(q=>q.x>117&&q.z>R.join);R.end=k/300;p=p.slice(0,k+1)}
+  R.band=ribbon(p,2.9,new THREE.MeshBasicMaterial({color:r.hiCol,transparent:true,opacity:.6,depthWrite:false,side:THREE.DoubleSide}),{p:H});R.band.receiveShadow=false;R.count=R.band.geometry.index.count;
+  R.chev=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({color:'#ffffff',side:THREE.DoubleSide}),R.n);R.chev.frustumCulled=false;H.add(R.chev)}}
+const RIDE_T=Math.max(...RIDES.map(R=>R.wait+R.len/13+2));
 const rideO=new THREE.Object3D();
 function rideTick(now,et){const on=!curRoute||curRoute==='r3',sel=curRoute==='r3',k=sel?Math.min(1,(now-ROUTES.r3.t0)/2000):1;
-  RIDE.band.visible=RIDE.chev.visible=RIDE.g.visible=on;if(!on)return;
-  RIDE.band.geometry.setDrawRange(0,Math.floor(RIDE.count*k/3)*3);RIDE.band.material.opacity=sel?.85+.1*Math.sin(et*3):.6;
-  for(let i=0;i<RIDE.n;i++){const u=(i/RIDE.n+et*4.5/RIDE.len)%1;RIDE.curve.getPointAt(u,tmp);RIDE.curve.getTangentAt(u,tmp2);
-    rideO.position.set(tmp.x,.18,tmp.z);rideO.rotation.y=Math.atan2(-tmp2.z,tmp2.x);rideO.scale.setScalar(u>k?.001:Math.max(.001,Math.min(1,u*14,(1-u)*14)));rideO.updateMatrix();RIDE.chev.setMatrixAt(i,rideO.matrix)}
-  RIDE.chev.instanceMatrix.needsUpdate=true;
-  /* one ride takes RIDE.len/13 s, slowing into the park, then a short stop before the next one */
-  const run=RIDE.len/13,t=(sel?(now-ROUTES.r3.t0)/1000:et)%(run+2),q=Math.min(1,t/run),u=q<.8?q*1.111:1-.1111*Math.pow((1-q)/.2,2);
-  RIDE.curve.getPointAt(Math.min(1,u),tmp);RIDE.curve.getTangentAt(Math.min(1,u),tmp2);
-  RIDE.g.position.set(tmp.x,.12,tmp.z);RIDE.g.rotation.y=Math.atan2(-tmp2.z,tmp2.x);RIDE.g.scale.setScalar(2.3*Math.max(.01,Math.min(1,t*2.5,(run+2-t)*2.5)))}
+ for(const R of RIDES){R.band.visible=R.chev.visible=R.g.visible=on;if(!on)continue;
+  R.band.geometry.setDrawRange(0,Math.floor(R.count*k/3)*3);R.band.material.opacity=sel?.85+.1*Math.sin(et*3):.6;
+  for(let i=0;i<R.n;i++){const u=(i/R.n+et*4.5/(R.len*R.end))%1;R.curve.getPointAt(u*R.end,tmp);R.curve.getTangentAt(u*R.end,tmp2);
+    rideO.position.set(tmp.x,R.y+.08,tmp.z);rideO.rotation.y=Math.atan2(-tmp2.z,tmp2.x);rideO.scale.setScalar(u>k?.001:Math.max(.001,Math.min(1,u*14,(1-u)*14)));rideO.updateMatrix();R.chev.setMatrixAt(i,rideO.matrix)}
+  R.chev.instanceMatrix.needsUpdate=true;
+  /* one ride takes len/13 s, slowing into the park, then a short stop; both riders share one clock, so they never run into each other */
+  const run=R.len/13,t=(sel?(now-ROUTES.r3.t0)/1000:et)%RIDE_T-R.wait,q=Math.max(0,Math.min(1,t/run)),u=q<.8?q*1.111:1-.1111*Math.pow((1-q)/.2,2);
+  R.curve.getPointAt(Math.min(1,u),tmp);R.curve.getTangentAt(Math.min(1,u),tmp2);
+  R.g.position.set(tmp.x,.12,tmp.z);R.g.rotation.y=Math.atan2(-tmp2.z,tmp2.x);R.g.scale.setScalar(2.3*Math.max(.01,Math.min(1,t*2.5,(run+2-t)*2.5)))}}
 
 /* ---------- find your seat: table numbers, a highlight on the chosen table(s) and a walking line from the party entrance ---------- */
 const SNAP={"ng":{"1":["VC chi Tu","Bao Han","chi Lan","Xu (con chi Lan)","chi Linh","Hoang Anh","VC Nhi","C Hải"],"2":["Phung","Me Phung","VC a Phung + Loan","Phuc Canada","VC Van + Long","Toc 3"],"3":["Bac Tuan","Bac Tai","Bac Toan","Bac Tu","Co Ty","Thơ Tony","chú Thư","dì Hạnh","Nhân"],"4":["Anh Tài","VC Phi Dieu","VC Chuong","VC Phi Van","VC Hải Diệp","Su Kem"],"5":["VC Anh Tri","C Hương","Hương","VC Anh Tran","a Kiệt","chị Lan anh Hoàng","Thầy Thành"],"6":["chị Huyền","anh Nam","chị Ngọc","chị Ngân","chị Thủy","chị Nghĩa + chồng","Cháu Thịnh"],"7":["Cô Chú Khiêm","cô Chú Nam","cô Thi","cô Thảo","bác Sang & cháu","Bà Ngoai"],"8":["B.Thủy","Lệ","Loan","K.Thủy","Hiếu","Đức","Trung","Thịnh","Định","Thắng"]},"nt":{"1":["Ông Nội","Bà Nội","Bà Lý Phương","ông Bà Quỳnh Lê","chị Sang (Cẩm Đăng)","Cẩm Hy","Cẩm Huân","bà Hạnh (mợ Hạnh)"],"2":["vc Nhật Mai (cô Đô)","vc Nhật Quỳnh (cô Na)","vc Nhật Minh (Lô)","vc Cẩm Hoán","vc Cẩm Nhân (Gô)"],"3":["vc Cẩm Lân","vc Cẩm Trang","gđ Cẩm Hằng","gđ Hứa Văn","gđ Hứa Dũng"],"4":["vc Cẩm Trâm","cô Chú Quỳnh Kiểu","chị Mừng (Thu Thủy)","vc cô Bé (Võ Oanh)","vc chú Cườm (Thanh Quang)","vc Thịnh bác sĩ"],"5":["chị Hương + Kim Chi","cô Hà","cô Nhiên hàng xóm + bé Thư","ông bà Hiểu hàng xóm","cô Nhung chú Nho"],"6":["Tuấn (bạn Ngân)","Ngân","Khoa","Kitty","Sunny","Candy","con bác Dũng","Mẹ Oanh","ba Phi"],"7":["Nhung Baker","Quan Anh Baker","Tuan Baker","Sơn cựu Baker","Tài","Nino","Thảo","a Quả","c Nhung","con a Quả"],"8":["Chương","Bách","Nam","Toàn","Hằng","Tuệ","Mai","Phương Anh","Lam","Phương"]}};                                       // fallback copy of the guest sheet (the live sheet is read below)
@@ -1386,7 +1391,7 @@ const street=[],venueBoats=[],ZL2=ZL-8;
  /* motorbikes go over the bridge too: the right-hand lane of the ramp and of both carriageways */
  [[rampC,9,1.6],[ebC,3,1.6],[wbC,3,1.6]].forEach(([c,n,off],k)=>{for(let i=0;i<n;i++){q++;const kind=['scooter','moto','vespa'][q%3],pal={scooter:SC,moto:MC2,vespa:VC}[kind],o={shirt:SH[(q*3+k)%8],hat:HT[(q*5+k)%6]};if(q%3===1)o.two=SH[(q+5)%8];
    V[kind](pal[q%pal.length],o);const g=new THREE.Group();g.add(melt());const l=new THREE.Mesh(lampG,mHead);l.position.set(.68,.92,0);l.scale.set(1,.7,.45);g.add(l);H.add(g);drive(g,c,(i+.25*Math.sin(q*2.1)+.3)/n,off+.7*Math.sin(q*1.7),9.5,1.2)}});
- V.scooter(PAL.accent,{shirt:'#fbf6ea',hat:PAL.mustard,two:'#d98fa0'});RIDE.g=new THREE.Group();RIDE.g.add(melt());{const l=new THREE.Mesh(lampG,mHead);l.position.set(.68,.92,0);l.scale.set(1,.7,.45);RIDE.g.add(l);headBeam(RIDE.g,.8,.05,5,2.6)}H.add(RIDE.g);
+ [[PAL.accent,{shirt:'#fbf6ea',hat:PAL.mustard,two:'#d98fa0'}],[PAL.slate,{shirt:'#d98fa0',hat:PAL.accent,two:'#fbf6ea'}]].forEach(([col,o],i)=>{V.scooter(col,o);const g=RIDES[i].g=new THREE.Group();g.add(melt());const l=new THREE.Mesh(lampG,mHead);l.position.set(.68,.92,0);l.scale.set(1,.7,.45);g.add(l);headBeam(g,.8,.05,5,2.6);H.add(g)});
 
  /* boats: the yellow river bus, a barge with containers, a dinner cruiser and two little wooden sampans; bow = +x */
  const mWin=new THREE.MeshStandardMaterial({color:'#3e4a5a',roughness:.3,emissive:'#000000'});boatWin.push(mWin);
