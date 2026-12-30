@@ -932,7 +932,7 @@ body{font:400 15.5px/1.75 var(--sans)}
 .lbcount{font:500 14px/1 var(--sans);letter-spacing:.12em;opacity:.85}
 .lbx{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 4px 0 14px;font:500 15px/1 var(--sans);letter-spacing:.06em;color:#fff}
 .lbx svg{width:26px;height:26px}
-.lbstage{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;padding:0 var(--gutR) 0 var(--gut)}
+.lbstage{position:relative;flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden;padding:0 var(--gutR) 0 var(--gut)}
 .lbstage img,.lbstage video{max-width:100%;max-height:100%;object-fit:contain;display:block;cursor:zoom-in;user-select:none;-webkit-user-select:none}
 .lbstage iframe{width:min(100%,1100px);height:min(100%,72vh);border:0;background:#000}
 .lbstage.zoom{display:block;overflow:auto;cursor:zoom-out;padding:0}
@@ -945,6 +945,27 @@ body{font:400 15.5px/1.75 var(--sans)}
 .lbprev{left:max(10px,env(safe-area-inset-left,0px))}.lbnext{right:max(10px,env(safe-area-inset-right,0px))}
 .lbhint{flex:none;text-align:center;font:400 13px/1.4 var(--sans);opacity:.7;padding:8px 16px calc(14px + env(safe-area-inset-bottom,0px))}
 @media (max-width:760px){.lbnav{top:auto;bottom:calc(46px + env(safe-area-inset-bottom,0px));transform:none;width:52px;height:52px}.lbstage{padding:0}}
+/* phone held sideways: the photo gets the whole screen, buttons float on top; the album hides the header and bottom menu */
+@media (orientation:landscape) and (max-height:520px) and (pointer:coarse){
+  .lbtop{position:absolute;top:0;left:0;right:0;z-index:3;pointer-events:none;padding:calc(6px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));text-shadow:0 1px 4px rgba(0,0,0,.7)}
+  .lbx{pointer-events:auto;min-height:42px;width:42px;padding:0;justify-content:center;border-radius:50%;background:rgba(0,0,0,.35)}.lbx span{display:none}.lbx svg{width:22px;height:22px}
+  .lbstage{padding:0}.lbstage iframe{height:100%}
+  .lbhint{display:none}
+  .lbnav{top:50%;bottom:auto;transform:translateY(-50%);width:42px;height:42px;background:rgba(0,0,0,.35)}
+  body.b53on .rail,body.b53on .ascroll,body.b53on>header,html.b53end .b53num{display:none}
+  body.b53on .wtabs{padding-top:0}body.b53on .wtabs button{padding:8px 2px 7px;font-size:10px}
+  :root{--b53b:50px;--b53p:44px}
+  .b53track{padding-top:10px}.b53track>*{height:calc(100% - 20px)}
+  .b53plus{width:44px;height:44px}.b53plus i{width:38px;height:7px;margin:-3.5px 0 0 -19px}
+  .b53ov li button{font-size:20px;line-height:1.3}
+}
+.roth{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top,0px));z-index:97;transform:translate(-50%,10px);display:flex;align-items:center;gap:12px;padding:10px 18px 10px 12px;border-radius:30px;background:rgba(14,13,12,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:500 13.5px/1.3 var(--sans);white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s,transform .4s,visibility 0s .4s}
+.roth.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .4s,transform .4s}
+.roth svg{width:34px;height:34px;flex:none}.roth svg g{transform-origin:17px 17px}
+.roth.on svg g{animation:rothint 2.2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes rothint{0%,18%{transform:none}55%,82%{transform:rotate(-90deg)}100%{transform:none}}
+@media (orientation:landscape){.roth{display:none}}
+@media (prefers-reduced-motion:reduce){.roth.on svg g{animation:none;transform:rotate(-90deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -1029,6 +1050,7 @@ body{font:400 15.5px/1.75 var(--sans)}
   <div class="gend"><p id="gnextT"></p><button class="pill" id="gnext"></button></div>
 </div>
 
+<div class="roth" id="roth" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.8"><g><rect x="10" y="4" width="14" height="26" rx="3"/><path d="M15.5 26.5h3" stroke-linecap="round"/></g></svg><span data-t="lb.rot">Xoay ngang để xem trọn ảnh</span></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo" hidden>
   <div class="lbtop"><span class="lbcount" id="lbcount"></span><button class="lbx" id="lbx"><span data-t="lb.close">Đóng</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="lbstage" id="lbstage"></div>
@@ -1661,6 +1683,7 @@ var T={
 "ha.2":["Lễ Thành Hôn","Wedding ceremony","Cérémonie de mariage"],
 "ha.1s":["Ảnh ngày cưới sẽ có ở đây sau 29.12","Wedding day photos will be here after 29.12","Les photos du mariage seront ici après le 29.12"],
 "ha.2s":["Ảnh Lễ Thành Hôn sẽ có ở đây sau 28.12","Wedding ceremony photos will be here after 28.12","Les photos de la cérémonie de mariage seront ici après le 28.12"],
+"lb.rot":["Xoay ngang để xem trọn ảnh","Turn your phone to see it all","Tournez le téléphone pour tout voir"],
 "lb.close":["Đóng","Close","Fermer"],
 "lb.prev":["Ảnh trước","Previous photo","Photo précédente"],
 "lb.next":["Ảnh sau","Next photo","Photo suivante"],
@@ -1775,6 +1798,11 @@ document.addEventListener("click",function(e){
 });
 
 
+/* ---------- phones: "turn your phone" hint on wide photos (stops once the visitor has turned it) ---------- */
+var ROT={t:0,k:null,done:false,land:matchMedia("(orientation:landscape) and (max-height:520px) and (pointer:coarse)"),port:matchMedia("(orientation:portrait) and (max-width:760px) and (pointer:coarse)")};
+function rotHint(im){var el=$("#roth"),k=im?(im.currentSrc||im.src):null;
+  if(!im||ROT.done||!ROT.port.matches||im.naturalWidth<im.naturalHeight*1.15){clearTimeout(ROT.t);ROT.k=null;el.classList.remove("on");return}
+  if(ROT.k===k)return;ROT.k=k;clearTimeout(ROT.t);el.classList.add("on");ROT.t=setTimeout(function(){el.classList.remove("on")},4400)}
 /* ---------- lightbox: tap a photo to see it big ---------- */
 var LB=(function(){
   var box=$("#lb"),stage=$("#lbstage"),cnt=$("#lbcount"),items=[],i=0,isOpen=false,pushed=false,down=null,moved=false;
@@ -1785,7 +1813,7 @@ var LB=(function(){
     return {t:"img",src:el.dataset.full||el.currentSrc||el.getAttribute("src")||el.dataset.src,alt:el.alt||""}}
   function render(){var it=items[i],n;stage.classList.remove("zoom");$$("video",stage).forEach(clipFree);stage.innerHTML="";
     if(it.t==="frame")clipHold("lb");else clipFree("lb");
-    if(it.t==="img"){n=new Image();n.alt=it.alt;n.decoding="async";n.src=it.src}
+    rotHint(null);if(it.t==="img"){n=new Image();n.alt=it.alt;n.decoding="async";n.onload=function(){if(isOpen&&n.isConnected)rotHint(n)};n.src=it.src}
     else if(it.t==="vid"){n=document.createElement("video");n.controls=true;n.playsInline=true;n.setAttribute("playsinline","");n.autoplay=true;n.src=it.src}
     else if(it.t==="frame"){n=document.createElement("iframe");n.allow="autoplay; fullscreen";n.setAttribute("allowfullscreen","");n.src=it.src}
     else{n=document.createElement("div");n.className="lbnode";n.appendChild(it.el.cloneNode(true))}
@@ -1800,7 +1828,7 @@ var LB=(function(){
     document.documentElement.classList.add("lbon");
     try{var st={};var h=history.state||{};for(var key in h)st[key]=h[key];st.lb=1;history.pushState(st,"");pushed=true}catch(e){pushed=false}
     $("#lbx").focus({preventScroll:true})}
-  function close(fromPop){if(!isOpen)return;isOpen=false;box.hidden=true;$$("video",stage).forEach(clipFree);stage.innerHTML="";clipFree("lb");document.documentElement.classList.remove("lbon");
+  function close(fromPop,fromTurn){if(!isOpen)return;isOpen=false;rotHint(null);box.hidden=true;$$("video",stage).forEach(clipFree);stage.innerHTML="";clipFree("lb");document.documentElement.classList.remove("lbon");if(!fromTurn&&window.lbClosed)lbClosed(i);
     if(pushed&&!fromPop){pushed=false;history.back()}pushed=false}
   function zoomAt(img,e){if(stage.classList.contains("zoom")){stage.classList.remove("zoom");img.style.width="";return}
     var r=img.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height,w=Math.max(r.width*2.2,Math.min(img.naturalWidth||0,r.width*3));
@@ -1839,13 +1867,13 @@ var LB=(function(){
     if(!el){var map=e.target.closest(".ilwrap");if(map&&!e.target.closest(".maplink")&&innerWidth<=760){show([{t:"node",el:map.querySelector("svg")}],0)}return}
     var g=groupFor(el);if(!g||!g.length)return;var k=g.indexOf(el);if(k<0)return;
     e.preventDefault();e.stopPropagation();show(g,k)});
-  return {show:show,close:close,open:function(){return isOpen}};
+  return {show:show,close:close,open:function(){return isOpen},index:function(){return i}};
 })();
 
 /* ---------- music ---------- */
 /* the 38-minute album is split into 3 parts; each visit starts at a random moment, and entering Wedding jumps to another */
-var PARTS=[{u:"assets/music/part0.mp4?v=2",d:780},{u:"assets/music/part1.mp4?v=2",d:780},{u:"assets/music/part2.mp4?v=2",d:721}];
-var au=$("#music"),snd=$("#snd"),hasMusic=true,VOL=.2/* iPhone ignores this value, so the files themselves were also turned down to 30% (30.12) */,partI=0,fadeT=0;
+var PARTS=[{u:"assets/music/part0.mp4?v=3",d:780},{u:"assets/music/part1.mp4?v=3",d:780},{u:"assets/music/part2.mp4?v=3",d:721}];
+var au=$("#music"),snd=$("#snd"),hasMusic=true,VOL=1/* iPhone ignores volume, so the files themselves are quiet (6% of the originals, 30.12): phones and desktop play equally soft */,partI=0,fadeT=0;
 function seekWhenReady(t){if(au.readyState>=1){try{au.currentTime=t}catch(e){}}else au.addEventListener("loadedmetadata",function h(){au.removeEventListener("loadedmetadata",h);try{au.currentTime=t}catch(e){}})}
 function pickRandom(){var tot=PARTS.reduce(function(s,p){return s+p.d},0),r=Math.random()*tot;for(var i=0;i<PARTS.length;i++){if(r<PARTS[i].d||i===PARTS.length-1){return [i,Math.max(0,Math.min(PARTS[i].d-90,r))]}r-=PARTS[i].d}}
 function loadAt(i,t){partI=i;if(au.getAttribute("src")!==PARTS[i].u){au.src=PARTS[i].u;au.load()}seekWhenReady(t)}
@@ -1995,7 +2023,8 @@ function b53lay(){var g=null;$$(".b53grid.strip").forEach(function(e){if(e.offse
 function b53relay(){if(!b53S.lay)b53S.lay=requestAnimationFrame(function(){b53S.lay=0;b53lay()})}
 function b53tick(jump){var S=b53S,g=S.g;S.raf=0;if(!g||!g.isConnected||!g.offsetParent)return;
   var m=matchMedia("(max-width:760px)").matches,r=g.getBoundingClientRect(),figs=g._figs,n=figs.length,i=0;
-  if(m)i=Math.round((g._top-r.top)/(figs[0].offsetHeight||1))-1;
+  if(m){i=Math.round((g._top-r.top)/(figs[0].offsetHeight||1))-1;
+    if(ROT.port.matches){S.pi=i;if(!LB.open()){var ci=figs[i]&&figs[i].querySelector("img");rotHint(ci&&ci.naturalWidth&&!ci.dataset.lbVid?ci:null)}}}
   else{S.tx=Math.min(g._ex,Math.max(0,(g._top-r.top)*B53K));S.x=jump?S.tx:S.x+(S.tx-S.x)*.16;if(Math.abs(S.tx-S.x)<.4)S.x=S.tx;
     g._track.style.transform="translate3d("+(-S.x).toFixed(1)+"px,0,0)";
     var c=S.x+innerWidth/2;for(var k=0;k<n;k++)if(figs[k].offsetLeft<=c)i=k;
@@ -2003,6 +2032,17 @@ function b53tick(jump){var S=b53S,g=S.g;S.raf=0;if(!g||!g.isConnected||!g.offset
   i=Math.max(0,Math.min(n-1,i));if(i!==S.i){S.i=i;g._num.style.transform="translateX("+(i*(g._num.firstChild.offsetWidth||34))+"px)"}}
 addEventListener("scroll",function(){if(b53S.g&&!b53S.raf)b53S.raf=requestAnimationFrame(function(){b53tick()})},{passive:true});
 addEventListener("resize",b53relay);
+/* phone turned sideways inside an album: open the photo on screen full size; turned back: return to that photo */
+(function(){var auto=false;
+  /* closed with × while still sideways: the strip stops at the photo that was open */
+  window.lbClosed=function(k){var g=b53S.g;if(!auto||!g)return;auto=false;[60,420].forEach(function(ms){setTimeout(function(){b53lay();var f=g._figs[k];if(!f||!ROT.land.matches||!g._ex)return;
+    window.scrollTo(0,Math.round(g.getBoundingClientRect().top+scrollY-g._top+Math.min(g._ex,Math.max(0,f.offsetLeft+f.offsetWidth/2-innerWidth/2))/B53K))},ms)})};
+  function on(){var S=b53S,g=S.g;
+    if(ROT.land.matches){ROT.done=true;rotHint(null);
+      if(g&&g.offsetParent&&!LB.open()&&!document.querySelector(".b53ov:not([hidden])")&&S.pi>=0&&S.pi<g._figs.length){auto=true;LB.show($$("img",g),S.pi)}}
+    else if(auto){auto=false;if(!LB.open())return;var k=LB.index();LB.close(false,true);
+      if(g)[60,420].forEach(function(ms){setTimeout(function(){b53lay();var f=g._figs[k];if(f&&ROT.port.matches)window.scrollTo(0,Math.round(f.getBoundingClientRect().top+scrollY-g._top))},ms)})}}
+  if(ROT.land.addEventListener)ROT.land.addEventListener("change",on);else ROT.land.addListener(on)})();
 function b53open(box,on){var ov=$(".b53ov",box),pl=$(".b53plus",box);ov.hidden=!on;pl.classList.toggle("open",on);box.classList.toggle("isopen",on);pl.setAttribute("aria-expanded",on?"true":"false");pl.setAttribute("aria-label",tr(on?"b.close":"b.menu"));if(on){var f=$(".b53ov li button",box);if(f)f.focus()}}
 $$(".b53").forEach(function(box){var key=box.dataset.set;b53render(key);
   $(".b53plus",box).addEventListener("click",function(){b53open(box,$(".b53ov",box).hidden)});
